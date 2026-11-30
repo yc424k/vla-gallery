@@ -373,5 +373,14 @@
   "https://huggingface.co/RLWRLD/RLDX-1-VLM",
   "https://huggingface.co/RLWRLD/RLDX-1.1-PT",
   "https://huggingface.co/RLWRLD/RLDX-1.1-PT-IMG"
+ ],
+ "wall-oss-1-0": [
+  "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo",
+  "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base"
+ ],
+ "neurovla": [
+  "https://huggingface.co/AlphaBrainGroup/neurovla-libero-all4suite",
+  "https://huggingface.co/AlphaBrainGroup/neurovla-cl-libero-goal",
+  "https://huggingface.co/AlphaBrainGroup/neurovla-cl-lora-libero-goal"
  ]
 }

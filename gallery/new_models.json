@@ -9137,5 +9137,369 @@ null
 "url": "https://github.com/RLWRLD/RLDX-1/tree/v1.0.2"
 }
 ]
+},
+{
+"row": {
+"모델": "WALL-OSS-1.0",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "범용 매니퓰레이션(양팔·도구 사용·장기 과제, 물류 소포 분류)",
+"발표": "2026-11",
+"기관": "X Square Robot (自变量机器人)",
+"가중치 공개": "일부",
+"아키텍처": "트랜스포머",
+"백본·액션 표현": "Qwen3.5 base에서 출발한 네이티브 VLA: 1단계는 비전 인코더·투영·백본을 언어·비전-언어·로봇 액션 데이터로 공동 다음 토큰 예측 학습(개선 X-Tokenizer 이산 액션 토큰, 토크나이저 동결) → 다음 단계에서 MoT 구조의 flow matching Action Expert를 붙여 VL 문맥에서 연속 액션 청크 생성(상태·명령 2스트림, RTC용 무잡음 접두 조건); Lite 공개판은 Qwen3.5-4B(hidden 2560, 32층) + action hidden 1280 전문가, 청크 32·flow 10스텝 + residual refiner 4회",
+"핵심 특징": "VLM을 먼저 만든 뒤 액션을 덧붙이는 대신 Qwen3.5 base부터 언어·비전-언어·이산 액션 토큰을 한 다음 토큰 예측 목표로 함께 학습하고, 액션 이해·평가·교정 과제와 4단계(과제~세그먼트) 언어 주석을 더한 뒤 flow matching Action Expert로 연속 제어를 내는 VLA다. 과제별 파인튜닝 없이 실로봇 자유 선택 312과제 zero-shot 성공률 55.1%, ManipArena 15과제 1,101/1,500점(성공률 50.67%, WALL-OSS-0.5 19.33%·π0.5 24.0%)을 보고했다.",
+"파라미터": "미공개(플래그십 총합 미기재); 패밀리 Lite 4B·Nano 2B(블로그), Gen·AR 크기 미기재",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "미공개",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개)",
+"파인튜닝 가속기·시간": "ManipArena·312과제 평가는 파인튜닝 없음; X2Real은 시뮬 데이터 1 epoch 파인튜닝; 소포 분류는 과제 데이터 약 10시간으로 사용 가능 수준(사전학습 없이 1,000시간 초과); RoboDojo Lite 공개판 config: 20,768스텝·6 epoch·GPU당 배치 1·DMuon lr 3e-5·FSDP, GPU 수·시간 미공개",
+"추론": "flow matching Action Expert + RTC(커밋된 명령 실행 중 다음 청크 생성); 커널 최적화·양자화로 배포 구성에서 4배 이상 가속, 공유 GPU 서빙; Nano BF16 RTX 5090 요청당 P50 20.1 ms(MXFP8 15.1 ms), 청크 16스텝×14차원, GPU 1장 14대(MXFP8 25대) 서빙(XInfer README) vs Blackwell GPU 1장 18대(블로그·보도자료) A/B; Lite RoboDojo 서버 프로세스 1개 약 19 GB(환경 10개 배치); Jetson Thor·Huixi ASIC 지원 개발 중",
+"태스크·벤치마크": "실로봇 자유 선택 312과제(377회 평가, 47 클러스터) zero-shot 성공률 55.1%·평균 6.45/10; ManipArena 15과제 1,101/1,500점·성공률 50.67%(WALL-OSS-0.5 722점·19.33%, 다과제 파인튜닝 π0.5 644.5점·24.0%), 의미 과제 성공률 78%(π0.5 44%), 14/15과제 1위 또는 공동 1위; X2Real 시뮬 40여 과제 67.55/100(Lingbot-VLA-2.0 40.94), 모바일 매니퓰레이션 3과제 OOD 평균 44.17(π0.5 24.83); RoboDojo 시뮬(에이전트 없는 정책) Lite 1위 42.59(2026-11-05 기준); VLA–VLM 벤치마크 8종 1단계 모델 79.2%(베이스 79.4%)",
+"로봇·엠바디먼트": "단일 팔·양팔·모바일 베이스 시스템(교차 엠바디먼트 액션 표현); 공개 경로는 데스크톱 양팔(Nano, 3카메라)·ARX X5 양팔(Lite, RoboDojo 시뮬); 고자유도 정교 손(Gen); 개별 실로봇 기종명 미기재",
+"데이터 종류": "실로봇 텔레옵 / 사람 시연(UMI 핸드헬드) / 실로봇 개입(테이크오버) / 웹 비전-언어 / 사람 영상(Gen)",
+"데이터 규모": "시간·에피소드 수 미공개(블로그 그림은 수치 생략); 과제 15종·장면 32종·물체 110종 범주, UMI(XRZero-G0)·로봇 시연·정책 개입·오픈소스 데이터 혼합, UMI 20개 이상 자동 품질 검사",
+"데이터 시간(h)": null,
+"주요 데이터셋": "자체 UMI(XRZero-G0)·로봇 시연·테이크오버 데이터; 오픈소스 데이터셋(이름 미기재); 언어·비전-언어 사전학습 데이터",
+"비고": "이전 버전 WALL-OSS(2025-09)와 차이: 백본 Qwen2.5-VL-3B → Qwen3.5 base, VLM 위 후속 학습 대신 1단계부터 언어·VL·이산 액션 공동 다음 토큰 예측(네이티브 VLA 사전학습), Uni-CoT 대신 액션 이해·평가·교정 과제와 4단계 언어 주석, flow 헤드를 MoT Action Expert + RTC로 바꾸고, Lite·Nano·Gen(생성 감독·학습 전용 WAM으로 사람 영상 학습)·AR(잔차 코드 자기회귀 직접 생성) 패밀리로 확장; ManipArena에서 WALL-OSS-0.5 대비 52.5% 높은 점수. 플래그십 코드·가중치는 '곧 공개'(보도자료), 현재 HF에는 RoboDojo 파인튜닝 Lite(Apache-2.0, F32 약 24.4 GB)와 그 시작점인 Lite 미리보기 base(bf16 약 21.3 GB, 정식 Lite와 학습 반복 수가 다름)만 있음; XInfer는 추론 코드만, Nano 체크포인트는 별도 제공. WALL-API-1.0으로 API 접근, 상위 계획용 XR Harness(System 2·1·0, RAP) 개발자 미리보기 공개. 소포 분류 현장 간 이전 시 속도·성공률 90% 이상 유지(사전학습 없는 정책은 성공률 90% 이상 하락). 학습 분산 최적화는 DMuon-2(논문 실험 H100 최대 256장, WALL-OSS-1.0 학습 구성은 미기재). 기술 보고서·arXiv 판 없음(블로그 기준). 기반: WALL-OSS·WALL-OSS-0.5(블로그 명시)",
+"검증": "부분 확인",
+"1차 출처 URL": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+"fields": {
+"v": "Qwen3.5 비전 인코더 + 멀티모달 투영(1단계에서 공동 학습; Lite 24층 폭 1024, 시점당 448²)",
+"l": "Qwen3.5 base(플래그십 크기 미공개; Lite는 Qwen3.5-4B)",
+"lb": null,
+"fam": "Qwen",
+"t": "공유 백본에 이산 액션 어휘(개선 X-Tokenizer, 동결) 추가, 언어·VL·액션 다음 토큰 예측 + 액션 이해·평가·교정 과제",
+"h": "MoT flow matching Action Expert(상태·명령 2스트림, 하드웨어 문맥 조건) → 연속 액션 청크",
+"hk": "flow matching",
+"ck": "Nano 16스텝, Lite RoboDojo 32스텝(RTC로 앞 청크 접두 고정)",
+"dep": "GPU 서버 공유 서빙(XInfer; RTX 5090·Ascend 950DT, Jetson Thor·Huixi ASIC 개발 중)",
+"inp": "다시점 RGB(머리·양 손목) · 언어 지시 · 로봇 상태",
+"pipe": [
+[
+"in",
+"RGB 3시점 · 언어 · 상태",
+"4단계 언어 지시(과제~세그먼트)"
+],
+[
+"vis",
+"Qwen3.5 비전 인코더",
+"1단계 공동 학습"
+],
+[
+"llm",
+"Qwen3.5 base 백본",
+"언어·VL·이산 액션 다음 토큰 예측"
+],
+[
+"txt",
+"X-Tokenizer 이산 액션",
+"교차 엠바디먼트 공유 어휘(동결)"
+],
+[
+"head",
+"flow matching Action Expert",
+"MoT · RTC 접두 조건"
+],
+[
+"out",
+"연속 액션 청크",
+"양팔 EE·그리퍼(엠바디먼트별)"
+]
+],
+"tags": [
+"네이티브 VLA 사전학습",
+"MoT",
+"flow matching",
+"이산 액션 토큰",
+"RTC",
+"zero-shot"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"이산 액션 다음 토큰 예측·flow matching 모방학습에 선호 감독·합성 액션 교란·사람 테이크오버 궤적으로 액션 평가·교정 학습; 정책 RL 미기재(RL은 주석용 세그먼트 분할 모델에만 사용)",
+null
+],
+"paper": {
+"k": "보고서",
+"id": null,
+"t": "WALL-OSS-1.0: Understand More, Act Better",
+"u": "https://x2robot.com/blogs/wall-oss-1-en/",
+"n": "X Square Robot 웹 기술 블로그(2026-11-23); 기술 보고서 PDF·arXiv 판 없음"
+},
+"prel": null,
+"base": {
+"types": [
+"고정",
+"시뮬 전용"
+],
+"how": "실로봇 평가(ManipArena·312과제·소포 분류)는 고정 양팔 탁상 작업; 모바일 베이스는 X2Real 시뮬 모바일 매니퓰레이션 3과제에서만 평가, 베이스 행동 출력 형식은 블로그에 미기재(Lite 공개 config 출력 키에 velocity_decomposed 3·height 1 포함)",
+"cat": "형식 미기재"
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "Starting from a Qwen3.5 base model, X Square Robot jointly incorporates language, vision-language, and robot-action data into a unified training process.",
+"url": "https://www.globenewswire.com/news-release/2026/11/23/3408046/0/en/x-square-robot-introduces-wall-oss-1-0-understand-more-act-better-a-native-foundation-model-for-the-physical-world.html"
+},
+{
+"field": "백본·액션 표현",
+"quote": "we convert continuous trajectories into compact sequences of discrete action tokens using an improved version of our previously developed X-Tokenizer",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We extend the pretrained VLA into a MoT architecture with a flow-matching Action Expert that generates continuous action chunks from the backbone's vision–language context.",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "파라미터",
+"quote": "WALL-OSS-1.0-Lite (4B) and Nano (2B) extend the model family to smaller sizes",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "fields.l",
+"quote": "The tokenizer and the chat template are `Qwen/Qwen3.5-4B`'s.",
+"url": "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "WALL-OSS-1.0 achieves an overall mean score of 6.45 / 10 (64.5 / 100) and a 55.1% zero-shot success rate.",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Overall success reaches 50.67%, up from 19.33% for WALL-OSS-0.5 and 24.0% for π0.5.",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "WALL-OSS-1.0-Lite ranks first among policies without agent systems on the simulation track of the official leaderboard 21 as of November 5, 2026, with an overall score of 42.59.",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "데이터 규모",
+"quote": "Our dataset spans 15 task categories, 32 scene categories, and 110 object categories",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "Fine-tuning from the pretrained model takes approximately 10 hours of task data to reach a usable level, compared with more than 1,000 hours without pretraining.",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "추론",
+"quote": "WALL-OSS-1.0-Nano in BF16 measured 20.1 ms P50 per request on an RTX 5090.",
+"url": "https://github.com/X-Square-Robot/xinfer"
+},
+{
+"field": "추론",
+"quote": "WALL-OSS-1.0-Nano supports 18 robots on a single Blackwell consumer GPU",
+"url": "https://x2robot.com/blogs/wall-oss-1-en/"
+},
+{
+"field": "추론",
+"quote": "Each call predicts 16 steps for both arms.",
+"url": "https://github.com/X-Square-Robot/xinfer/blob/main/docs/models/wall_oss_1_0_nano.md"
+},
+{
+"field": "가중치 공개",
+"quote": "the code and model weights will open-source soon",
+"url": "https://www.globenewswire.com/news-release/2026/11/23/3408046/0/en/x-square-robot-introduces-wall-oss-1-0-understand-more-act-better-a-native-foundation-model-for-the-physical-world.html"
+},
+{
+"field": "가중치 공개",
+"quote": "It is a preview of Wall-OSS-1.0-lite, published ahead of that release and not identical to it",
+"url": "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base"
+}
+]
+},
+{
+"row": {
+"모델": "NeuroVLA",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "양팔 매니퓰레이션(고빈도 고유감각·힘 피드백, 충돌 반사)",
+"발표": "2026-01",
+"기관": "HKUST (Guangzhou)·AI² Robotics(智平方)·HKUST·Shenzhen Institutes of Advanced Technology (CAS)",
+"가중치 공개": "예",
+"아키텍처": "트랜스포머 + GRU + 스파이킹 신경망(SNN)",
+"백본·액션 표현": "피질: Qwen2.5-VL-3B-Instruct VLM(README·모델 카드; 논문은 'Qwen-VL') 은닉 상태를 층별 Q-Former(36~37층, 쿼리 토큰 8개, 출력 768)로 압축한 의도 잠재 → 소뇌: GRU가 관절 각·속도·6-DoF 힘/토크 이력을 요약해 Gated FiLM으로 잠재 변조(반복 정제 K=2) → 척수: 상태 유지 LIF 스파이킹 MLP-ResNet(비리셋 적분 출력 뉴런)이 L1 회귀로 연속 행동 출력(LIBERO 7차원 delta EE, 청크 16)",
+"핵심 특징": "VLM 피질·GRU 소뇌·스파이킹 척수의 3단 뇌 모방 구조로, 고빈도 고유감각·힘 피드백과 막전위 상태를 써서 피질 추론 없이도 동작을 안정화하고 충돌에 국소 반사한다. 소뇌 모듈로 지령 jerk를 75.6% 줄이고 충돌 복구율 54.8%(비교 VLA 0.0%)를 냈으며, FPGA 뉴로모픽 프로세서에서 척수 제어기가 2.19 ms·0.87 mJ로 추론한다.",
+"파라미터": "약 3.0B(HF 모델 카드, Qwen2.5-VL-3B + Q-Former + SNN 헤드)",
+"파라미터(B)": 3.0,
+"사전학습 가속기": "없음(사전학습된 VLM 가중치에서 바로 하류 학습, 논문 v1); LIBERO 학습 A800 80GB 2장(모델 카드)/4장(resume_meta) A/B",
+"사전학습 기간": "미공개(모델 카드 '2 × A800에서 수일' 표현만)",
+"사전학습 스텝·배치": "LIBERO 4개 스위트 공동 학습 50,000 스텝, GPU당 배치 16(유효 배치 64, resume_meta), AdamW lr 2.5e-5 cosine·warmup 5,000; README 학습 규칙 비교는 배치 32·50k 스텝",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (기간 미공개, 장수 2장/4장 A/B)",
+"파인튜닝 가속기·시간": "실로봇 과제는 수백 개 하류 샘플로 파인튜닝(논문 v1, 장치 미공개); AlphaBrain 파이프라인 R-STDP 하이브리드 미세조정 10,000 스텝(기본 GPU 4장, A800 80GB 기본 설정); 연속학습 체크포인트 A800-SXM4-80GB(장수 미기재); 시간 미공개",
+"추론": "피질·소뇌는 CUDA GPU, 척수 SNN은 FPGA 뉴로모픽 프로세서(20 MHz)에서 추론 2.19 ms·0.87 mJ(약 0.4 W, 피질·소뇌·센싱 제외); 소뇌 고유감각 200 Hz 통합, 힘 스트림 200 Hz 초과; 충돌 철회 반응 50 ms 미만(v2) / 20 ms 미만(v1·README) A/B, 피질 루프 200 ms 초과; GPU 기종·종단 지연 미기재; bf16 정책 서버(HF)",
+"태스크·벤치마크": "LIBERO 4개 스위트(README, AlphaBrain 파이프라인): PLIF 헤드 평균 95.0%(Goal 96·Spatial 90·Object 99·Long 95), LIF 94.0%, ALIF 94.5%, e-prop 학습 95.5%(BPTT 93.75%); 실로봇 5과제(시험관 옮기기·붓기·실험 기구 정리·플라스크 흔들기·시험관 버리기)에서 OpenVLA·OpenVLA-OFT·UniVLA·WorldVLA보다 높은 성공률(수치는 그림만); 충돌 후 복구 54.8%(기준 0.0%); jerk 75.6%·가속도 32.8~58.0% 감소; LIBERO-Plus 잡음 관측 강건성",
+"로봇·엠바디먼트": "LIBERO 시뮬(Franka); 실험실 양팔 휴머노이드 플랫폼(논문 Fig. 8a, 기종 미기재) + 6-DoF 힘/토크 센서",
+"데이터 종류": "시뮬레이션·합성 / 실로봇 시연(수집 방식 미기재)",
+"데이터 규모": "대규모 로봇 사전학습 없음; LIBERO·LIBERO-Plus 시뮬 데이터 + 실로봇 하류 샘플 수백 개(논문 v1 'a few hundred downstream samples'); 실로봇 데이터는 요청 시 제공",
+"데이터 시간(h)": null,
+"주요 데이터셋": "LIBERO; LIBERO-Plus",
+"비고": "공개: AlphaBrain(MIT) 안에 NeuroVLA 모듈·학습/평가 스크립트, 논문 코드 저장소 guoweiyu/NeuroVLA(AGPL-3.0, 참조 구현은 AlphaBrain으로 이관), HF 가중치 neurovla-libero-all4suite(약 8.2 GB)·neurovla-cl-libero-goal·neurovla-cl-lora-libero-goal(MIT, 2026-04-22 업로드). 2026-04 AlphaBrain Platform 공개는 智平方 발표(2차), WAIC 2026(2026-07)에서 NeuroVLA 전시(2차, '주동 감지·고장 자가 복구·시계열 기억' 기능 서술, 업그레이드 세부 수치 없음). 논문 v2(2026-10-13)에서 서술 수정. HF 모델 카드 표의 'Action head: DiT-based'와 설정의 repeated_diffusion_steps는 코드(L1 회귀 SNN 헤드)와 다름; 논문 백본 크기 미기재('Qwen-VL'). 학습: 오프라인 행동 복제 + surrogate gradient BPTT, 선택적으로 e-prop·R-STDP. 기반: StarVLA 코드(README 명시)",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2601.14628"
+},
+"fields": {
+"v": "Qwen2.5-VL 내장 비전(224² 단일 카메라 image_0, LIBERO 설정)",
+"l": "Qwen2.5-VL-3B-Instruct",
+"lb": 3,
+"fam": "Qwen",
+"t": "층별 Q-Former(36~37층, 쿼리 8개, 768차원) → GRU 소뇌 Gated FiLM 변조(반복 2회)",
+"h": "스파이킹 MLP-ResNet(LIF, 비리셋 적분 출력) L1 회귀 → 7차원 delta EE",
+"hk": "회귀",
+"ck": "16스텝(LIBERO 설정)",
+"dep": "피질·소뇌 CUDA GPU(기종 미기재) + 척수 SNN FPGA 뉴로모픽 프로세서(20 MHz)",
+"inp": "RGB · 언어 · 관절 각·속도 · 6-DoF 힘/토크 이력",
+"pipe": [
+[
+"in",
+"RGB · 언어",
+"관절·힘/토크 이력"
+],
+[
+"vis",
+"Qwen2.5-VL 비전",
+"224²"
+],
+[
+"llm",
+"Qwen2.5-VL-3B (피질)",
+"층별 은닉 상태"
+],
+[
+"txt",
+"Q-Former + GRU 소뇌",
+"쿼리 8 · Gated FiLM"
+],
+[
+"head",
+"스파이킹 척수 SNN",
+"LIF MLP-ResNet · L1 회귀"
+],
+[
+"out",
+"양팔 / LIBERO 팔",
+"7차원 delta EE"
+]
+],
+"tags": [
+"뇌 모방",
+"스파이킹 신경망",
+"뉴로모픽",
+"힘 피드백",
+"충돌 반사"
+]
+},
+"rl": [
+"사용",
+"VLA RL 사후학습",
+"주 학습은 오프라인 행동 복제(논문); AlphaBrain 파이프라인에서 SNN 헤드를 보상 변조 STDP(R-STDP)로 미세조정하고 배포 중 자기 지도 보상으로 온라인 R-STDP 적응(역전파 없음)",
+"https://github.com/AlphaBrainGroup/AlphaBrain"
+],
+"paper": {
+"k": "논문",
+"id": "2601.14628",
+"t": "NeuroVLA: A Brain-inspired Embodied Intelligence for Fluid and Fast Reflexive Robotics Control",
+"u": "https://arxiv.org/abs/2601.14628",
+"n": "v1 2026-01-21, v2 2026-10-13"
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "논문은 실험실 '양팔 휴머노이드 플랫폼'으로만 적고 이동 베이스·보행 제어 언급 없음; 탁상 과제와 LIBERO 고정 팔",
+"cat": null
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "a brain-inspired architecture that couples a cortical vision-language planner to recurrent cerebellar modulation and a stateful spiking spinal controller",
+"url": "https://arxiv.org/html/2601.14628v2"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We leverage a pre-trained Large Vision-Language Model (VLM), specifically Qwen-VL",
+"url": "https://arxiv.org/html/2601.14628v2"
+},
+{
+"field": "백본·액션 표현",
+"quote": "NeuroVLA (Qwen2.5-VL-3B + layer-wise Q-Former + SNN head)",
+"url": "https://huggingface.co/AlphaBrainGroup/neurovla-libero-all4suite"
+},
+{
+"field": "백본·액션 표현",
+"quote": "SNN-based action head for continuous action prediction via L1 regression.",
+"url": "https://github.com/AlphaBrainGroup/AlphaBrain/blob/main/AlphaBrain/model/modules/action_model/spike_action_model_multitimestep.py"
+},
+{
+"field": "파라미터",
+"quote": "~3.0 B (all trainable)",
+"url": "https://huggingface.co/AlphaBrainGroup/neurovla-cl-libero-goal"
+},
+{
+"field": "추론",
+"quote": "the processor achieved 2.19 ms inference latency and 0.87 mJ per inference, corresponding to approximately 0.4 W during inference",
+"url": "https://arxiv.org/html/2601.14628v2"
+},
+{
+"field": "추론",
+"quote": "the local cerebellar–spinal pathway generated a withdrawal response with a reported latency below 50 ms, bypassing the cortical inference loop ( > 200 ms)",
+"url": "https://arxiv.org/html/2601.14628v2"
+},
+{
+"field": "추론",
+"quote": "the cerebellar-spinal loops trigger rapid withdrawal reflexes in < 20 ms",
+"url": "https://github.com/guoweiyu/NeuroVLA"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "the cerebellar module reduces mean commanded jerk by 75.6%, and NeuroVLA achieves a 54.8% collision-recovery rate compared with 0.0% for the evaluated VLA baselines",
+"url": "https://arxiv.org/html/2601.14628v2"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "PLIF (best) | 96 | 90 | 99 | 95 | 95.0",
+"url": "https://github.com/guoweiyu/NeuroVLA"
+},
+{
+"field": "사전학습 가속기",
+"quote": "Hardware / batch | 2 × A800 80 GB · `per_device_batch_size = 16`",
+"url": "https://huggingface.co/AlphaBrainGroup/neurovla-libero-all4suite"
+},
+{
+"field": "사전학습 가속기",
+"quote": "\"completed_steps\": 50000, \"num_gpus\": 4",
+"url": "https://huggingface.co/AlphaBrainGroup/neurovla-libero-all4suite"
+},
+{
+"field": "데이터 규모",
+"quote": "we utilized only the pretrained weights of a Vision-Language Model (VLM) and fine-tuned on a limited set of a few hundred downstream samples",
+"url": "https://arxiv.org/html/2601.14628v1"
+},
+{
+"field": "강화학습",
+"quote": "Online STDP — Test-time adaptation with zero backpropagation, using self-supervised reward signals from environment interaction.",
+"url": "https://github.com/AlphaBrainGroup/AlphaBrain"
+},
+{
+"field": "비고",
+"quote": "2026年4月，智平方推出具身智能模型开源社区AlphaBrain Platform (2차)",
+"url": "https://www.caiwennews.com/article/1520425.shtml"
+}
+]
 }
 ]
