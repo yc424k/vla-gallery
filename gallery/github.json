@@ -487,5 +487,14 @@
  ],
  "rldx-1": [
   "https://github.com/RLWRLD/RLDX-1"
+ ],
+ "wall-oss-1-0": [
+  "https://github.com/X-Square-Robot/wall-x",
+  "https://github.com/X-Square-Robot/xinfer",
+  "https://github.com/X-Square-Robot/xr_harness"
+ ],
+ "neurovla": [
+  "https://github.com/AlphaBrainGroup/AlphaBrain",
+  "https://github.com/guoweiyu/NeuroVLA"
  ]
 }
