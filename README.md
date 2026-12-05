@@ -19,3 +19,10 @@
 - 수치는 각 모델의 논문, 공식 README, 모델 카드, 공식 블로그에서 가져왔고, 출처 725건은 엑셀 '출처' 시트에 있습니다.
 - 값이 없으면 '미공개'로 두고 추정하지 않았습니다. 2차 출처 값에는 '(2차)'를 붙였습니다.
 - '내 장치' 속도는 실측이 아니라 계산값입니다. 실측 37건과 비교한 오차는 중앙값 약 1.4배입니다.
+
+## 라이선스 (License)
+- **코드**(`build/`, `build.sh`, `gallery/template.html`, `gallery/*.py`): [MIT](LICENSE)
+- **데이터·문서**(`gallery/*.json`, `parts/`, `i18n/`, `reports/`, `docs/`에 실린 비교 데이터와 설명): [CC BY 4.0](LICENSE-DATA). 쓸 때는 출처로 이 저장소나 https://vla-gallery.is-a.dev/ 를 밝혀 주세요.
+- 각 모델의 논문·구조·수치에 대한 권리는 원저작자에게 있고, 이 저장소는 그 내용을 출처와 함께 정리한 것입니다.
+
+Code is licensed under MIT; the comparison data and documentation are licensed under CC BY 4.0.
