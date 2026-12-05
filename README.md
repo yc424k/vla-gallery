@@ -1,8 +1,9 @@
 # Robot VLA Gallery
 
-**A source-cited comparison of 229 robot Vision-Language-Action (VLA) and Vision-Action (VA) models, 2022–2026.**
+**Comparison gallery of 229 robot Vision-Language-Action (VLA) models, 2022–2026: architecture, backbone LLM, action head, training compute, inference memory. EN/KO/JA/ZH.**
 
-Live site: **https://vla-gallery.is-a.dev/** · [한국어](https://vla-gallery.is-a.dev/ko/) · [日本語](https://vla-gallery.is-a.dev/ja/) · [中文](https://vla-gallery.is-a.dev/zh/)
+- **Website:** https://vla-gallery.is-a.dev/ · [한국어](https://vla-gallery.is-a.dev/ko/) · [日本語](https://vla-gallery.is-a.dev/ja/) · [中文](https://vla-gallery.is-a.dev/zh/)
+- **Topics:** `vla` · `vision-language-action` · `robotics` · `embodied-ai` · `robot-learning` · `robot-manipulation` · `humanoid` · `foundation-models`
 
 [![Robot VLA Gallery](docs/assets/og-en.png)](https://vla-gallery.is-a.dev/)
 
