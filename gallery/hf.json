@@ -382,5 +382,24 @@
   "https://huggingface.co/AlphaBrainGroup/neurovla-libero-all4suite",
   "https://huggingface.co/AlphaBrainGroup/neurovla-cl-libero-goal",
   "https://huggingface.co/AlphaBrainGroup/neurovla-cl-lora-libero-goal"
+ ],
+ "green-vla": [
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-2b-base",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-base-stride-1",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-base-stride-4",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-stride-1-R1-bridge",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-stride-1-R2-bridge",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-stride-4-R1-fractal",
+  "https://huggingface.co/SberRoboticsCenter/GreenVLA-5b-stride-4-R2-calvin"
+ ],
+ "greenwam": [
+  "https://huggingface.co/SberRoboticsCenter/GreenWAM"
+ ],
+ "open-humanwam": [
+  "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-Base",
+  "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-RoboTwin",
+  "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-Base",
+  "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-RoboTwin",
+  "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-Exploration"
  ]
 }

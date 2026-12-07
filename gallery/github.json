@@ -496,5 +496,14 @@
  "neurovla": [
   "https://github.com/AlphaBrainGroup/AlphaBrain",
   "https://github.com/guoweiyu/NeuroVLA"
+ ],
+ "green-vla": [
+  "https://github.com/greenvla/GreenVLA"
+ ],
+ "greenwam": [
+  "https://github.com/greenvla/GreenWAM"
+ ],
+ "open-humanwam": [
+  "https://github.com/DAGroup-PKU/HumanNet"
  ]
 }
