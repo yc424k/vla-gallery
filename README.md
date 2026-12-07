@@ -1,6 +1,6 @@
 # Robot VLA Gallery
 
-**Comparison gallery of 229 robot Vision-Language-Action (VLA) models, 2022–2026: architecture, backbone LLM, action head, training compute, inference memory. EN/KO/JA/ZH.**
+**Comparison gallery of 233 robot Vision-Language-Action (VLA) models, 2022–2026: architecture, backbone LLM, action head, training compute, inference memory. EN/KO/JA/ZH.**
 
 - **Website:** https://vla-gallery.is-a.dev/ · [한국어](https://vla-gallery.is-a.dev/ko/) · [日本語](https://vla-gallery.is-a.dev/ja/) · [中文](https://vla-gallery.is-a.dev/zh/)
 - **Topics:** `vla` · `vision-language-action` · `robotics` · `embodied-ai` · `robot-learning` · `robot-manipulation` · `humanoid` · `foundation-models`
@@ -13,7 +13,7 @@ Interest in VLA models is growing fast, but the practical facts are scattered ac
 
 ## What you can do
 
-- **Compare models.** Each of the 229 models has a card with an architecture diagram, backbone LLM, action head, paper link, official GitHub and Hugging Face repositories.
+- **Compare models.** Each of the 233 models has a card with an architecture diagram, backbone LLM, action head, paper link, official GitHub and Hugging Face repositories.
 - **Check training cost.** Training accelerators, GPU count, duration, GPU-hours, steps and dataset size, with filters by GPU type and training stage.
 - **Check inference cost.** Reported device, speed and memory, plus a memory calculator for different precisions.
 - **Find models for your hardware.** Pick a device (24 GPUs and Jetson boards) and a target Hz to see which models can run on it, or which you can fine-tune with full, LoRA, QLoRA or head-only training.
@@ -61,7 +61,7 @@ Requires `python3` and `openpyxl`. The build merges the source files into `galle
 
 ## 한국어
 
-2022~2026년 로봇 VA·VLA 모델 229개를 구조도 카드로 비교하는 정적 웹페이지와 엑셀 비교표입니다. 매니퓰레이션, 휴머노이드 전신 제어, 모바일 매니퓰레이션, 내비게이션 모델을 다룹니다.
+2022~2026년 로봇 VA·VLA 모델 233개를 구조도 카드로 비교하는 정적 웹페이지와 엑셀 비교표입니다. 매니퓰레이션, 휴머노이드 전신 제어, 모바일 매니퓰레이션, 내비게이션 모델을 다룹니다.
 
 - **페이지:** https://vla-gallery.is-a.dev/ko/
 - **엑셀 비교표:** `reports/로봇 VA VLA 모델 비교표.xlsx`

@@ -9501,5 +9501,729 @@ null
 "url": "https://www.caiwennews.com/article/1520425.shtml"
 }
 ]
+},
+{
+"row": {
+"모델": "Green-VLA",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "교차 엠바디먼트 매니퓰레이션(휴머노이드 상체·양팔·단일 팔)",
+"발표": "2026-02",
+"기관": "Sber Robotics Center (Manipulation Team)",
+"가중치 공개": "예",
+"아키텍처": "트랜스포머",
+"백본·액션 표현": "Qwen3-VL-4B-Instruct VLM(초기판 PaliGemma 3B) → flow matching 행동 전문가(stride-1은 VLM과 같은 층 수, stride-4는 1/4 층) + 경량 헤드(에피소드 진행도·FAST 토큰 자기회귀 예측) → 64차원 통합 행동 공간 A_u(로봇별 슬롯 마스크, 마스크 BC 손실) 청크; 팔 수·손 종류·관절/카테시안·이동/고정을 토큰으로 넣는 엠바디먼트·제어 방식 프롬프트, 속도 조건 RMSNorm 변조(v), GMM 기반 OOD 상태 보정, JPM(포인팅 VLM + 깊이 리프팅 + IK) 목표점으로 ΠGDM guidance; 상위 GigaVision(GigaChat 기반, 동결) 과제 계획기",
+"핵심 특징": "L0 기반 VLM → L1 웹 멀티모달 접지 → R0 다중 엠바디먼트 사전학습 → R1 엠바디먼트 SFT → R2 RL 정렬의 5단계 커리큘럼과 64차원 통합 행동 공간·DataQA 필터·광학 흐름 속도 정렬로 휴머노이드·양팔·단일 팔을 정책 하나로 제어하는 VLA다. Green humanoid 상체 32 DoF를 12 Hz로 제어하며, R2 RL 정렬로 SimplerEnv WidowX 성공률을 72.9%에서 80.5%로, CALVIN ABC→D 평균 길이를 4.57까지 올렸다.",
+"파라미터": "약 5B(논문 '∼5B', Qwen3-VL-4B + 행동 전문가·경량 헤드) / 약 4B(README 개요) A/B; 초기 PaliGemma 3B판 약 4B; 공개 경량판 GreenVLA-2b-base 약 2B(Qwen3-VL-2B)",
+"파라미터(B)": 5,
+"사전학습 가속기": "H100 64장(R0 로보틱스 사전학습)",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "R0 10^5 스텝 이상(논문 'over 10^5 optimization steps'); 전역 배치 미공개(README: 80GB GPU 1장당 배치 stride-1 5·stride-4 6); 데이터셋 가중치는 균등→목표 분포로 점차 바꾸는 스케줄 혼합",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (기간 미공개)",
+"파인튜닝 가속기·시간": "R1 엠바디먼트 SFT(Bridge·Fractal·CALVIN·Green humanoid·e-commerce)와 R2 RL 정렬(IQL critic 학습·궤적 최적화 후 R1 재학습, 노이즈 actor 온라인 학습) 모두 장치 수·시간·스텝 미공개; 비교 기준 모델은 ALOHA 테이블 정리 데이터로 20,000 iteration 파인튜닝",
+"추론": "flow matching 디노이징 10스텝(공개 config num_steps 10, 논문 '디노이징 스텝 축소'), SDPA 어텐션; Green humanoid 정책 12 Hz·제어 50 Hz; README 4B 기준 forward 1회 stride-1 0.273 s(컴파일 0.181 s)·stride-4 0.124 s(0.098 s), 추론 VRAM 약 12.5 GB·11.1 GB(GPU 기종 미기재); SimplerEnv Bridge는 action_horizon 2; 에피소드 종료 확률 0.98 초과 시 계획기가 완료 검증",
+"태스크·벤치마크": "SimplerEnv WidowX 전체 성공률 R1 72.9% → R2 80.5%(부분 94.5%); SimplerEnv Google Robot R1 Overall 71.8%(VM 77.0%·VA 66.7%); CALVIN ABC→D 평균 길이 R2 4.57(README, stride-4; 논문은 π0·Flower 대비 R2 향상 그림 제시); ALOHA 테이블 정리(R0, 파인튜닝 없음) 첫 물체 SR 69.5%·평균 1분 35초(π0 35.6%·2분 59초); e-commerce 선반 JPM guidance로 ID SKU·OOD 정확도 향상; Green humanoid 지시 조건 과제 평균 성공률 그림 제시",
+"로봇·엠바디먼트": "Green humanoid(Sber, 머리·몸통·양팔·정교 손 상체 32 DoF, 어안 카메라 3대); AgileX Cobot Magic(ALOHA 계열 양팔); 시뮬 WidowX(Bridge)·Google Robot(Fractal)·CALVIN; 사전학습 데이터에 AgiBot A2D·Franka·Galaxea R1 Lite·Fourier·ALOHA 등 포함",
+"데이터 종류": "실로봇 텔레옵 / 웹 비전-언어 / 시뮬레이션·합성",
+"데이터 규모": "L1 웹 멀티모달 2,400만 샘플(RefSpatial·AgibotWorld VQA·RoboPoint·ShareRobot·Robo2VLM·PixMo-Points·MS COCO·A-OKVQA·OpenSpaces·SUN RGB-D); R0 로보틱스 1억 8,400만 샘플·3,000시간 이상(표 1: AgiBot twofinger 774h·DROID 501h·Galaxea 477h·Fractal 351h·Green Humanoid 167h(실측 48h를 좌우 대칭·시간 역전으로 확장)·ActionNet 143h·Bridge 105h·AgiBot dexhand 82h·RDT 59h·RoboMind 33h·BiPlay 31h·ALOHA any_pick 11h)",
+"데이터 시간(h)": 3000,
+"주요 데이터셋": "AgiBot World; DROID; Galaxea Open-World; Fractal; Bridge; Fourier ActionNet; Green Humanoid(사내)",
+"비고": "arXiv v1 2026-01-31 제출(논문 표기 'February 2026'), v2 2026-03-07; R2는 IQL critic의 ∇aQ로 궤적을 고쳐 실환경 검증 후 R1 데이터에 추가하는 PARL식 방법과, 노이즈 분포를 바꾸는 actor를 학습하는 방법(DSRL식) 두 가지로 기반 가중치를 직접 RL 갱신하지 않음; CALVIN에서는 통합 행동 공간 미사용; 공개 가중치는 GreenVLA-2b-base·5b-base(stride-1·stride-4)·R1-bridge·R2-bridge·R1-fractal·R2-calvin(Apache-2.0, HF)과 코드(GitHub, LeRobot 포크), Green humanoid·e-commerce 체크포인트와 사내 데이터는 미공개; 상위 계획기 GigaVision은 별도·동결. 후속작 GreenWAM(arXiv 2610.18774, 같은 Sber Robotics Center, Cosmos 3 Edge 기반 world action model)이 Green humanoid를 이어 사용",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2602.00919"
+},
+"fields": {
+"v": "Qwen3-VL 내장 비전(448², 머리·양 손목 3뷰)",
+"l": "Qwen3-VL-4B-Instruct",
+"lb": 4,
+"fam": "Qwen",
+"t": "VLM 층 KV를 공유하는 flow matching 행동 전문가(stride-1: VLM과 같은 층 수, stride-4: 1/4) + 엠바디먼트·제어 방식 프롬프트 토큰",
+"h": "flow matching 행동 전문가(디노이징 10스텝) → 64차원 통합 행동 공간 청크(로봇별 슬롯 마스크) + 에피소드 진행도",
+"hk": "flow matching",
+"ck": "공개 config n_action_steps 10(Bridge 평가 action_horizon 2)",
+"dep": "GPU 1장(기종 미기재, 추론 VRAM 약 11~12.5 GB); 휴머노이드 정책 12 Hz·제어 50 Hz",
+"inp": "머리·양 손목 RGB · 언어 · 고유 감각 · 엠바디먼트 프롬프트",
+"pipe": [
+[
+"in",
+"RGB(머리·손목) · 언어 · 상태",
+"엠바디먼트·제어 프롬프트"
+],
+[
+"vis",
+"Qwen3-VL 비전",
+"448² × 3뷰"
+],
+[
+"llm",
+"Qwen3-VL-4B",
+"L1 웹 접지 · R0 로봇 사전학습"
+],
+[
+"txt",
+"GigaVision 계획기·JPM",
+"하위 과제 분해 · 목표점 guidance"
+],
+[
+"head",
+"flow matching 행동 전문가",
+"디노이징 10스텝 · 속도 조건 v"
+],
+[
+"out",
+"통합 행동 공간 64차원",
+"휴머노이드·양팔·단일 팔"
+]
+],
+"tags": [
+"다중 엠바디먼트",
+"통합 행동 공간",
+"휴머노이드",
+"RL 정렬",
+"flow matching"
+]
+},
+"rl": [
+"사용",
+"VLA RL 사후학습",
+"R2 단계: IQL critic의 Q 기울기로 롤아웃 궤적을 개선·검증해 R1 데이터에 넣고 재학습(PARL식), 이어서 flow matching 입력 노이즈를 고르는 소형 actor를 actor-critic으로 온라인 학습(기반 가중치 고정); CALVIN·SimplerEnv WidowX·e-commerce 선반 집기에 적용",
+"https://arxiv.org/pdf/2602.00919v2"
+],
+"paper": {
+"k": "논문",
+"id": "2602.00919",
+"t": "Green-VLA: Staged Vision-Language-Action Model for Generalist Robots",
+"u": "https://arxiv.org/abs/2602.00919",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "Green humanoid는 상체(머리·몸통·양팔·정교 손 32 DoF)만 제어하고 이동 실험 없음; 통합 행동 공간에 베이스 슬롯과 이동/고정 프롬프트가 있고 사전학습 데이터에 이동형 플랫폼(Galaxea R1 Lite, 차동 구동 ALOHA)이 있으나 베이스 제어 평가는 없음",
+"cat": null
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "We use Qwen3-VL-4B-Instruct as the primary vision–language backbone due to its higher VLM quality, and couple it with a dedicated flow-matching action expert and lightweight heads",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "파라미터",
+"quote": "Overall, Green-VLA is a mid-scale ∼5B-parameter VLA model in its latest configuration.",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "파라미터",
+"quote": "Green-VLA is a ~4B-parameter Vision-Language-Action model built on a staged curriculum",
+"url": "https://github.com/greenvla/GreenVLA"
+},
+{
+"field": "사전학습 가속기",
+"quote": "on a cluster of 64 H100 GPUs, which is sufficient to fully saturate the unified multi-embodiment robotic dataset",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "백본·액션 표현",
+"quote": "Green-VLA replaces naive padding with a unified action space A𝑢 ⊂ R64 with a fixed semantic layout",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "데이터 규모",
+"quote": "For R0, we pretrain on 184M robotics-domain samples overall > 3,000 hours across humanoids and manipulators",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "데이터 규모",
+"quote": "For L1 we use 24M non-robotics, internet-scale multimodal samples",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "로봇·엠바디먼트",
+"quote": "we control 32 DoF of the full upper body (head, torso, dual arms, and dexterous hands) through the unified action interface",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "추론",
+"quote": "Policy freq: 12 Hz Control freq: 50 Hz",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "추론",
+"quote": "Inference VRAM | ~12.5 GB | ~11.1 GB",
+"url": "https://github.com/greenvla/GreenVLA"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Green-VLA stride-1 R2 | 94.5% | 80.5%",
+"url": "https://github.com/greenvla/GreenVLA"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Green-VLA stride-4 R2 | 4.57",
+"url": "https://github.com/greenvla/GreenVLA"
+},
+{
+"field": "강화학습",
+"quote": "A small separate critic estimating state–action pair value (the Q-function) is trained on the R1 dataset with sparse rewards. We use Implicit Q-Learning",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "강화학습",
+"quote": "we train a small separate actor network that generates the random noise fed into the base model, which maximizes the return obtained by the base model in the environment",
+"url": "https://arxiv.org/pdf/2602.00919v2"
+},
+{
+"field": "가중치 공개",
+"quote": "We release model checkpoints spanning base pretrained models and embodiment-adapted variants",
+"url": "https://github.com/greenvla/GreenVLA"
+}
+]
+},
+{
+"row": {
+"모델": "WALL-B",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "가정용 범용 매니퓰레이션·모바일 매니퓰레이션(가정 서비스·물류 소포 분류·정교 손 조작)",
+"발표": "2026-04",
+"기관": "X Square Robot (自变量机器人)",
+"가중치 공개": "아니오",
+"아키텍처": "트랜스포머(미공개; 단일 통합 네트워크라고만 기재)",
+"백본·액션 표현": "World Unified Model(WUM, 世界统一模型) 첫 완전 구현: 시각·언어·행동·물리 예측(힘·마찰·충돌 동역학)을 처음부터 한 네트워크에서 공동 학습(공식 보도자료), '多模态进 多模态出'(공식 홈페이지); 청각·촉각까지 같은 네트워크에 넣는다는 서술은 (2차); 백본 LLM·비전 인코더·액션 헤드·액션 표현·청크 미공개",
+"핵심 특징": "인식·언어·제어를 따로 학습해 잇는 모듈형 VLA 대신 시각·언어·행동·물리 예측을 처음부터 한 네트워크에서 함께 학습하는 World Unified Model 구조의 첫 구현으로, 행동 전에 물리 결과를 예측하는 메커니즘과 연출하지 않은 실제 가정 환경 데이터를 두 축으로 내세운 가정용 로봇 기반 모델이다. 실패 후 재시도·자가 갱신(공식 홈페이지)과 실환경 상호작용에서의 지속 학습을 표방하며, 물류 라인에서 시간당 1,816개(정확도 98% 이상), WRC 2026에서 소포 1만 개를 5시간 14분 1초(시간당 1,911개)에 분류한 시연을 공개했다.",
+"파라미터": "미공개",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "미공개",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개)",
+"파인튜닝 가속기·시간": "미공개",
+"추론": "미공개(추론 장치·지연·제어 Hz 미기재); 가정 배치 시 오류에 원격 개입이 필요하다고 공식 보도자료에 기재",
+"태스크·벤치마크": "표준 벤치마크 결과 미공개; 공식 시연: 물류 소포 투입·분류 라이브(2026-08-12) 시간당 1,816개·정확도 98% 이상, WRC 2026 챌린지 1만 개 5시간 14분 1초(시간당 1,911개, 개당 약 1.88초); 가정 정리·물건 전달·청소·화분 물주기(바퀴형 휴머노이드 2대, 음성 명령), 22자유도 오지 손 선풍기 개봉, 양팔 꽃꽂이(재계획), TwinDEX 장기 정교 조작·종이 자르기",
+"로봇·엠바디먼트": "바퀴형 휴머노이드(양팔, 가정 시연)·자체 High-Performance 6-Axis Robot Arm(물류)·22자유도 오지 정교 손·양팔 시스템·TwinDEX 시스템; 개별 기종명은 보도자료에 미기재",
+"데이터 종류": "실로봇 실환경 데이터(연출 없는 실제 가정, 수집 방식 미공개)",
+"데이터 규모": "미공개; 실제 가정 환경 중심 데이터 전략(공식), 가정 100곳(2차, 量子位) vs 지원자 가정 수백 곳(2차, 爱范儿) A/B",
+"데이터 시간(h)": null,
+"주요 데이터셋": "미공개(자체 실가정 데이터)",
+"비고": "같은 회사 WALL-OSS-1.0(2026-11, Qwen3.5 base 네이티브 VLA + flow matching Action Expert, 일부 가중치 공개·블로그로 구조 공개)과 달리 WALL-B는 비공개 자사 플래그십으로 구조·크기·학습 정보를 공개하지 않음; WALL-OSS-1.0 블로그는 WALL-B·WUM을 언급하지 않음. 1세대 WALL-A(VLA)의 후속(2차, 爱范儿). 회사는 WALL-OSS-0.5(행동 모델)·WALL-WM(월드 모델)을 WUM 방향의 층으로 소개하며 둘은 코드베이스를 공유하는 독립 모델 계열(IEEE Spectrum 후원 기사). 발표 행사 'Born to Bot, Bot to Family'(2026-04-21)에서 35일 안에 실제 가정 배치 예고, 2026-05부터 'X Family Member Program'으로 가정 배치(WRC 보도자료). '全球首个'(공식) vs '中国首个'(2차, BAAI) 표현 차이. 기술 보고서·논문·코드·가중치 없음(공식 보도자료·홈페이지만)",
+"검증": "부분 확인",
+"1차 출처 URL": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+},
+"fields": {
+"v": "미공개",
+"l": "미공개",
+"lb": null,
+"fam": "미공개",
+"t": "World Unified Model 단일 네트워크(시각·언어·행동·물리 예측 공동 학습, 세부 구조 미공개)",
+"h": "미공개(통합 네트워크가 행동 직접 생성이라고만 기재)",
+"hk": "미공개",
+"ck": "미공개",
+"dep": "미공개",
+"inp": "RGB · 언어(음성 명령) · 촉각·청각(2차) · 로봇 상태(미기재)",
+"pipe": [
+[
+"in",
+"시각 · 언어 · 고유감각",
+"촉각·청각(2차)"
+],
+[
+"llm",
+"World Unified Model",
+"단일 네트워크 공동 학습(구조 미공개)"
+],
+[
+"world",
+"물리 예측",
+"힘·마찰·충돌 동역학 예측"
+],
+[
+"head",
+"행동 생성",
+"형식 미공개"
+],
+[
+"out",
+"양팔·정교 손·바퀴형 휴머노이드",
+"출력 형식 미공개"
+]
+],
+"tags": [
+"World Unified Model",
+"물리 예측",
+"가정 로봇",
+"지속 학습",
+"비공개"
+]
+},
+"rl": [
+"미공개",
+"미공개",
+"실패 후 재시도·자가 조정, 자동 학습·자가 갱신(공식 홈페이지)과 실환경 상호작용 지속 학습을 표방하나 강화학습 사용 여부·알고리즘 미기재",
+null
+],
+"paper": {
+"k": "없음",
+"id": null,
+"t": null,
+"u": null,
+"n": "공식 보도자료·홈페이지로만 공개(기술 보고서·논문·모델 카드 없음)"
+},
+"prel": null,
+"base": {
+"types": [
+"고정",
+"바퀴형"
+],
+"how": "물류 분류는 고정 6축 팔, 가정 시연은 바퀴형 휴머노이드가 방 사이를 이동하며 장애물 회피·양팔 조작(WRC 보도자료); 베이스 행동 출력 형식은 미기재",
+"cat": "형식 미기재"
+},
+"evidence": [
+{
+"field": "row.모델",
+"quote": "X Square Robot on Tuesday unveiled Wall-B, a new embodied AI foundation model designed for deployment in real-world homes",
+"url": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+},
+{
+"field": "백본·액션 표현",
+"quote": "the company also introduced its World Unified Model (WUM) architecture, a training framework that combines vision, language, action and physical prediction within a single system from the outset.",
+"url": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+},
+{
+"field": "백본·액션 표현",
+"quote": "The company said that allows physical prediction — including force, friction and collision dynamics — to emerge as part of the model itself, rather than being layered on afterward.",
+"url": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+},
+{
+"field": "핵심 특징",
+"quote": "Unlike modular VLA approaches that connect separate vision, language and action components, WALL-B trains perception, language, action and physical prediction within a unified network, enabling stronger multimodal understanding, spatial reasoning and continual learning from real-world interactions.",
+"url": "https://x2robot.com/en/news/6a44b3d9af85192fc0a3abd8"
+},
+{
+"field": "핵심 특징",
+"quote": "全球首个基于世界统一模型架构的具身智能基础模型WALL-B  世界统一模型架构（World Unified Model) 从“VLA“到”原生多模态融合架构“，单模型适配全模态，全任务",
+"url": "https://x2robot.com/"
+},
+{
+"field": "rl",
+"quote": "失败再试，自我调整 自动训练，自我更新",
+"url": "https://x2robot.com/"
+},
+{
+"field": "데이터 종류",
+"quote": "The first is a data strategy centered on real, non-staged home environments",
+"url": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+},
+{
+"field": "데이터 규모 (2차)",
+"quote": "自变量团队，真就把机器人带进了100个家庭里了。",
+"url": "https://www.qbitai.com/2026/04/404446.html"
+},
+{
+"field": "백본·액션 표현 (2차)",
+"quote": "将机器人的视觉、听觉、语言、触觉等能力放进同一个网络里进行同步训练",
+"url": "https://www.qbitai.com/2026/04/404446.html"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "In a livestreamed demonstration on August 12, the system achieved 1,816 parcels per hour with over 98% accuracy",
+"url": "https://x2robot.com/en/news/6a85d5004dd82e1d55372748"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "the WALL-B-powered system sorted 10,000 parcels in 5 hours, 14 minutes and 1 second",
+"url": "https://x2robot.com/en/news/6a8c1837d07c06214ff3bc97"
+},
+{
+"field": "base",
+"quote": "In a home environment, two wheeled humanoid robots responded to spoken commands.",
+"url": "https://x2robot.com/en/news/6a8c1837d07c06214ff3bc97"
+},
+{
+"field": "로봇·엠바디먼트",
+"quote": "a 22-degree-of-freedom, five-fingered dexterous hand completed a multi-stage fan-unboxing task powered by WALL-B.",
+"url": "https://x2robot.com/en/news/6a8c1837d07c06214ff3bc97"
+},
+{
+"field": "로봇·엠바디먼트",
+"quote": "the company's proprietary WALL-B AI foundation model worked with its self-developed High-Performance 6-Axis Robot Arm",
+"url": "https://x2robot.com/en/news/6a7d67be4dd82e1d55074f8a"
+},
+{
+"field": "추론",
+"quote": "Wang said current systems can make mistakes that require remote intervention",
+"url": "https://x2robot.com/en/news/69f3112631fe0538d4646e28"
+}
+]
+},
+{
+"row": {
+"모델": "GreenWAM",
+"구분": "2026 신규",
+"유형": "기타",
+"도메인": "교차 엠바디먼트 world action model(양팔·휴머노이드 매니퓰레이션 정책 + 행동 조건 영상 예측)",
+"발표": "2026-10",
+"기관": "Sber Robotics Center (Brain Team)",
+"가중치 공개": "일부",
+"아키텍처": "트랜스포머(Mixture-of-Transformers: reasoner + generator + 행동 전문가)",
+"백본·액션 표현": "Cosmos 3 Edge 4B에서 초기화한 Mixture-of-Transformers: 동결 reasoner(자기회귀, Cosmos 3 JSON 프롬프트 최대 768토큰) + 학습 generator(영상 잠재·상태 토큰, rectified flow) + 동결 causal 영상 VAE(공개 코드는 Wan2.2 VAE); 로봇별 codec이 고유 관절을 79슬롯 공통 해부학적 행동 공간(다리 12·몸통 23·팔 18·손 26)으로 옮겨 공유 입출력 projector 하나로 20개 계열 처리; 정책 적응 때 generator 타워를 복사한 행동 전문가를 분리해 매 층 공동 어텐션 → 미래 영상과 q0 기준 상태 오프셋 청크(16스텝, 약 1.07초)를 함께 디노이징",
+"핵심 특징": "20개 양팔 로봇 계열을 79슬롯 공통 해부학적 행동 공간으로 묶고 영상·행동 조건·world-action 7개 모드로 함께 학습해, 체크포인트 하나를 world model과 정책 양쪽에 쓰는 world foundation model이다. RoboTwin 2.0 리더보드 평균 67.54%, LIBERO-plus 제로샷 86.8%, Green humanoid 실험 ID 95.6%(π0.5 84.4%)를 냈고, 1스텝 일관성 증류 정책은 RTX 4090에서 35.4 ms(28.3 Hz)로 답한다.",
+"파라미터": "4.78B(공개 정책 체크포인트 total_parameters 4,779,812,623; 텐서 합산 reasoner 약 1.95B(임베딩 포함) + generator 1.41B + 행동 전문가 1.41B); world model 체크포인트 3.37B(행동 전문가 없음); 출발점 Cosmos 3 Edge 4B; Wan2.2 VAE 별도",
+"파라미터(B)": 4.78,
+"사전학습 가속기": "H100 64장(노드 8장 내 파라미터 샤딩·노드 간 복제, 선택적 어텐션 체크포인팅); Cosmos 3 Edge 4B에서 이어 학습한 로보틱스 단계",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "36,500 스텝(샘플 934만 개), 전역 배치 256(64 GPU × 패킹 4), AdamW β(0.9, 0.99)·wd 0.05, lr 2.83e-5(행동 projection·임베딩 ×5), warmup 500 후 선형 감소; reasoner·VAE 동결",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (기간 미공개)",
+"파인튜닝 가속기·시간": "벤치마크별 사후학습: RoboTwin 2.0 깨끗한 시연 2,500개(WAM 0.9 모드 혼합, 단계별 학습, 행동 전문가 포함), WorldArena 10,000 스텝·배치 64, RoboDojo 60,000 스텝·배치 352, LIBERO·CALVIN 스텝 미기재; Green humanoid 적응과 일관성 증류(EMA 0.995) 스텝 미기재; 장치 수·시간 모두 미공개",
+"추론": "정책 호출당 16스텝 예측 후 재계획(RoboTwin 8디노이징 스텝 무 guidance, CALVIN 20스텝 예측·UniPC 4스텝·앞 10스텝 실행); RTX 4090 1장 중앙값 지연: 미최적화 435.9 ms(2.3 Hz) → 캐싱·guidance 패킹·첫 프레임 VAE·컴파일·W8A8 134.6 ms(7.4 Hz) → 1스텝 일관성 증류 35.4 ms(28.3 Hz, 첫 행동까지 48.8 ms); 로봇 탑재 컴퓨터 실행은 향후 과제",
+"태스크·벤치마크": "RoboTwin 2.0 50과제(리더보드 프로토콜) clean 86.98%·randomized 48.10%·평균 67.54%; CALVIN ABC→D 평균 길이 4.64(FLOWER 4.53); RoboDojo 점수 16.12·성공률 10.49%; LIBERO 평균 97.4%; LIBERO-plus 제로샷 86.8%(비교 최고); WorldArena 1.0 트랙 1 EWMScore 63.31(궤적·깊이·3D 정확도 최고); Green humanoid 포장 과제 ID 95.6%·OOD 84.0%(Cosmos 3 Edge 적응 88.9%·80.0%, π0.5 84.4%·76.0%), 증류 정책 91.1%·80.0%",
+"로봇·엠바디먼트": "실로봇: Green humanoid(Sber, 정교 손, 상체 조작); 학습 20개 계열: AgiBot G2A·G1, Piper/Cobot Magic, Unitree G1·H1, Fourier GR1T1·GR1T2, Galaxea R1Pro·R1Lite, Worker/ARX5, ARX R5a/Lift-2, TienKung, RealMan AIDAL, Leju, AIRBOT MMK2 등; 벤치마크 ARX5 양팔(RoboTwin·RoboDojo), Franka 단일 팔(CALVIN·LIBERO, 학습 코퍼스에 없음)",
+"데이터 종류": "실로봇 텔레옵 / 시뮬레이션·합성",
+"데이터 규모": "데이터셋 1,217개, 20개 계열 1,688.5시간(서브태스크 클립 144만 개, 실데이터 74%) → 품질 필터 후 143만 개·1,674.7시간, 명령문 확보 119만 개; 계열별 AgiBot G2A 256.0h·Piper/Cobot Magic 227.2h·Green humanoid 214.8h·Unitree G1 204.9h",
+"데이터 시간(h)": 1688.5,
+"주요 데이터셋": "InternData-A1; Green humanoid(사내); RoboCOIN; GM100; AgiBotWorld-2026; GR00T-Teleop-GR1; BEHAVIOR-1K; Genie Sim 3.0; RoboMIND; Humanoid Everyday; HIW-500",
+"비고": "학습 모드 비율 text-to-video 20·image-to-video 10·이력 포함 image-to-video 10·forward dynamics 15·이력 포함 forward dynamics 20·inverse dynamics 10·WAM 15(%); 캡션·명령문은 Qwen3.8-27B 캡셔너로 생성; 행동 전문가는 학습 스텝 시간 약 8% 증가; 통제 실험에서 로봇 특화 시작점이 RoboTwin 성공률 +5.4%(전문가 포함 +8.4%), 적응 초기 전문가 분리 +3.3%, world model 모드 유지가 randomized +8.0%; 가중치는 벤치마크 체크포인트 4개(RoboTwin·LIBERO·CALVIN 정책 각 약 4.78B, WorldArena world model, bf16 EMA)와 평가 코드만 공개(OpenMDW 1.1), 로보틱스 단계 기본 체크포인트·휴머노이드 정책·학습 코드·학습 데이터는 미공개. 기반: Cosmos 3 Edge (NVIDIA) — 4B 체크포인트에서 초기화(논문 명시); 같은 팀 전작 Green-VLA (arXiv 2602.00919)",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2610.18774"
+},
+"fields": {
+"v": "동결 causal 영상 VAE(공개 코드 Wan2.2 VAE), 머리 + 양 손목 3시점을 480p 캔버스 하나로 합성",
+"l": "Cosmos 3 Edge reasoner(동결, 자기회귀 트랜스포머)",
+"lb": null,
+"fam": "기타",
+"t": "Mixture-of-Transformers: reasoner(인과) + generator(영상) + 행동 전문가(상태·행동), 매 층 공유 멀티모달 어텐션",
+"h": "generator 타워 복사로 초기화한 행동 전문가가 미래 영상과 함께 79슬롯 상태 오프셋 청크를 rectified flow로 디노이징; 배포용 1스텝 일관성 증류",
+"hk": "flow matching",
+"ck": "16스텝(약 1.07초, RoboTwin·Green humanoid); CALVIN 20스텝 중 10 실행",
+"dep": "정책 서버(RTX 4090 1장 지연 측정, H100 재현) – 벤치마크·로봇 클라이언트",
+"inp": "RGB 1~3시점 캔버스(머리·양 손목) · 언어 지시 · 측정 관절 상태 q0",
+"pipe": [
+[
+"in",
+"RGB 캔버스 · 언어 · 관절 상태",
+"79슬롯 해부학적 codec"
+],
+[
+"vis",
+"영상 VAE(동결)",
+"Wan2.2 VAE"
+],
+[
+"llm",
+"Cosmos 3 Edge reasoner",
+"동결 · 지시문 KV"
+],
+[
+"world",
+"Cosmos 3 Edge generator",
+"영상 잠재 rectified flow"
+],
+[
+"head",
+"행동 전문가(generator 복사)",
+"매 층 공동 어텐션 · 1스텝 증류"
+],
+[
+"out",
+"관절 상태 오프셋 청크 16",
+"+ 미래 영상"
+]
+],
+"tags": [
+"world action model",
+"공통 해부학적 행동 공간",
+"교차 엠바디먼트",
+"휴머노이드",
+"일관성 증류",
+"flow matching"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"로보틱스 단계·벤치마크 적응 모두 rectified flow 목적함수, 실시간화는 일관성 증류; 강화학습 언급 없음",
+null
+],
+"paper": {
+"k": "논문",
+"id": "2610.18774",
+"t": "GreenWAM: A World Foundation Model for Robotics",
+"u": "https://arxiv.org/abs/2610.18774",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "Green humanoid 상체(팔·정교 손)로 테이블 앞 포장 과제만 수행, 이동 없음; 공통 행동 공간에 다리·베이스 자세·속도 슬롯은 있으나 이동 실험 없음",
+"cat": null
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "We initialize GreenWAM from the released Cosmos 3 Edge 4B checkpoint",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "백본·액션 표현",
+"quote": "During the robotics stage the reasoner and the VAE stay frozen.",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "백본·액션 표현",
+"quote": "layout-specific codecs map native channels to 79 anatomical coordinates, which then pass through one shared input and output projector",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We initialize the action expert by copying the generator tower",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "비고",
+"quote": "The expert adds as many parameters as the generator tower and about 8% to the time of a training step.",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "파라미터",
+"quote": "\"total_parameters\": 4779812623",
+"url": "https://huggingface.co/SberRoboticsCenter/GreenWAM/blob/main/robotwin/model.safetensors.index.json"
+},
+{
+"field": "사전학습 가속기",
+"quote": "With the reasoner and VAE frozen, training runs on 64 H100 GPUs with a global batch of 256 examples.",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "The robotics stage produces GreenWAM after 36 500 optimizer steps, corresponding to 9.34 million sampled examples.",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "데이터 규모",
+"quote": "cutting into atoms yields the admitted corpus of 1.44 million whole-subtask atoms (1 688.5 h)",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "추론",
+"quote": "the distilled policy answers in 35.4 ms, 3.8 times faster than the optimized teacher and 12.3 times faster than the unoptimized policy, at 28.3 Hz.",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "추론",
+"quote": "GreenWAM, its distilled student and the Cosmos 3 Edge policy predict 16 actions per call",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Our RoboTwin policy reaches 86.98% clean and 48.10% randomized success, averaging 67.54%",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "GreenWAM succeeds in 95.6% of ID and 84.0% of OOD trials, ahead of the Cosmos 3 Edge policy (88.9% and 80.0%)",
+"url": "https://arxiv.org/pdf/2610.18774v1"
+},
+{
+"field": "가중치 공개",
+"quote": "The GreenWAM training recipes and data pipelines, the base checkpoint of the robotics stage and the training data are not part of this release.",
+"url": "https://github.com/greenvla/GreenWAM"
+},
+{
+"field": "base",
+"quote": "control 32 DoF of the full upper body (head, torso, dual arms, and dexterous hands) through the unified action interface",
+"url": "https://arxiv.org/pdf/2602.00919"
+}
+]
+},
+{
+"row": {
+"모델": "Open-HumanWAM",
+"구분": "2026 신규",
+"유형": "기타",
+"도메인": "사람 1인칭 영상 사전학습 양팔 매니퓰레이션(world action model) · 시각 목표 조건 모바일 매니퓰레이션",
+"발표": "2026-11",
+"기관": "Peking University (DAGroup-PKU)·NUS·MIT·UCSB·NVIDIA",
+"가중치 공개": "예",
+"아키텍처": "트랜스포머(영상 확산 DiT + 행동 expert Mixture-of-Transformers)",
+"백본·액션 표현": "HumanWAM-Vanilla: Wan2.2-TI2V-5B 영상 DiT(30층 폭 3072) + 같은 깊이 행동 expert(30층 폭 1024)를 Mixture-of-Transformers로 결합, IDM 어텐션으로 미래 영상 잠재를 먼저 생성한 뒤 그 잠재에 조건화해 행동 청크를 디노이징 → 16차원 양팔 EEF(위치 3·쿼터니언 4·그리퍼 1 ×2, 카메라 좌표 절대 자세) 청크 32; HumanWAM-Goal: Cosmos3-Nano-16B(동결 Qwen3-VL 기반 Reasoner + 공유 영상-행동 Generator)에 목표 이미지 토큰을 더해 미래 영상 12프레임과 49차원 혼합 행동(관절 23·베이스 3·EEF·머리 자세 23) 청크 48을 한 번의 rectified flow로 공동 디노이징(UniPC)",
+"핵심 특징": "5개 공개 1인칭 데이터셋을 걸러 손 동작·언어를 같은 양팔 EEF 공간으로 맞춘 5만 시간 Open-HumanWAM-50K로 world action model을 사전학습해, 사전학습 시간과 로봇 성공률 사이의 로그-선형 스케일링을 보인 공개 레시피다. 사람 영상만 쓴 HumanWAM-Vanilla는 RoboTwin 2.0 Clean 92.08%·Random 68.88%를, 로봇 14.6k시간과 사람 영상을 함께 쓴 목표 이미지 조건 HumanWAM-Goal은 사후학습 후 평균 88.65%와 실로봇 20과제 무학습 성공률 30.5%를 냈다.",
+"파라미터": "미공개(총합 미기재; Vanilla는 Wan2.2-TI2V-5B + 30층 폭 1024 행동 expert, 체크포인트 .pt 약 12.0 GB; Goal은 Cosmos3-Nano-16B 기반, transformer bf16 safetensors 약 29.1 GB + Wan2.2 VAE 0.6 GB)",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "Vanilla: 50,000시간 사람 영상 사전학습 100k 스텝 cosine 일정(warmup 5k, AdamW lr 1e-4), 전역 배치 8,192(설정 기울기 누적 16), 공개 체크포인트는 40k 스텝 → EgoPro 다시점 mid-training 10k 스텝; Goal: Cosmos3-Nano-16B에서 사람·로봇 공동 학습 500k 스텝 선형 감쇠 일정(warmup 1k, FusedAdam lr 4e-5), 전역 배치 1,024, Reasoner·VAE 동결, 공개 Base는 168,000 iteration EMA(export.json)",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개)",
+"파인튜닝 가속기·시간": "Vanilla 사후학습 RoboTwin 2.0 시연 2,500개 24k 스텝(배치 512, 공개본 21k 스텝 선택)·RoboDojo 3,500개 50k 스텝(논문) / 60k 스텝(README) A/B·실로봇 과제당 50개 10k 스텝(배치 256); Goal RoboTwin 사후학습 36,000 스텝(전역 배치 256, GPU당 마이크로 배치 16, FSDP2, 예시 명령 torchrun 8프로세스); 장치 기종·시간 미공개",
+"추론": "Vanilla: 영상 디노이징 10스텝 후 행동 디노이징 10스텝, 청크 32 중 24스텝 실행; Goal: UniPC 10스텝(flow shift 2.0)으로 영상·행동 공동 디노이징(2단계 IDM 대비 지연 절반, VAE 디코더 생략 가능), 청크 48(1.6초@30 Hz), RoboTwin은 32스텝마다 재질의; Goal 추론은 Hopper GPU(SM90) 필요, PhyAI 엔진(텐서 병렬 1·2·4장)으로 PyTorch+CUDA Graphs 대비 2.2배 가속; 지연 시간·제어 Hz 수치 미기재",
+"태스크·벤치마크": "RoboTwin 2.0(Aloha-AgileX, Clean 시연만 사후학습): Vanilla Clean 92.08%·Random 68.88%(평균 80.48); Goal 92.70%·84.60%(평균 88.65, 논문) / 92.66%·86.50%(평균 89.58, README·HF) A/B; Goal 무학습 RoboTwin 평균 13.94%(로봇 데이터만 11.48%); RoboDojo Vanilla 평균 성공률 14.17%·진행 점수 19.00; 실로봇 Vanilla 4과제 분포 내 87.5%·분포 밖 67.5%(사람 사전학습 없음 57.5%·2.5%); Goal 실로봇 20과제 무학습 성공률 20.0%(로봇만) → 30.5%(+사람 45.9k시간), 로봇·사람 1:1 배치 시 어려운 과제 19.0% → 27.0%; IDM 사전학습 100 → 50,000시간에서 Scene-OOD 49.1% → 73.2%",
+"로봇·엠바디먼트": "시뮬 RoboTwin 2.0 Aloha-AgileX 양팔·RoboDojo(Isaac Sim); 실로봇 Cobot Magic 양팔(Vanilla), Astribot S1 바퀴형 모바일 매니퓰레이터(관절형 몸통, Goal); 머리 카메라 + 양 손목 카메라",
+"데이터 종류": "사람 영상 / 실로봇 텔레옵 / 시뮬레이션·합성",
+"데이터 규모": "Open-HumanWAM-50K: 5개 원천 104,289시간에서 50,000시간·3,590만 클립 선별(HumanNet 40,744h·EgoSuite-Open100K 7,082h·Gen-HumanEgo 1,815h·EgoDex 335h·EgoVerse 25h); Goal 공동 학습은 로봇 14,618시간(8개 실로봇 도메인, 110만 에피소드 이상) + 사람 15,901h 또는 45,938h(총 약 30.5k·60.6k시간); mid-training EgoPro 약 1,000시간; 사후학습 RoboTwin 2,500개·RoboDojo 3,500개 시연",
+"데이터 시간(h)": 60556,
+"주요 데이터셋": "Open-HumanWAM-50K(HumanNet; EgoSuite-Open100K; EgoDex; Gen-HumanEgo; EgoVerse); EgoPro; RoboTwin 2.0",
+"비고": "변형 2개를 한 레코드로 묶음: HumanWAM-Vanilla(사람 1인칭 영상 5만 시간만 사전학습, Wan2.2-TI2V-5B 기반, 16차원 EEF)와 HumanWAM-Goal(사람·로봇 공동 학습, 목표 이미지 조건, Cosmos3-Nano-16B 기반, 49차원 혼합 행동·베이스 포함). Goal은 목표 이미지만 바꿔 파라미터 갱신 없이 행동을 바꾸는 embodied in-context learning과 사람 손이 보이는 목표 이미지 추종을 보였고, RoboTwin 사후학습 목표 이미지는 GPT Image 2.5로 합성·자동 검토. 공개: 코드 GitHub DAGroup-PKU/HumanNet(Open-HumanWAM 브랜치, Apache-2.0; Goal 추론·평가·사후학습 코드 공개, Vanilla 코드·재현 가이드는 정리 중), HF 가중치 HumanWAM-Goal-Base·HumanWAM-Goal-RoboTwin·HumanWAM-Vanilla-Base(사전학습 40k·mid 10k)·HumanWAM-Vanilla-RoboTwin·HumanWAM-Vanilla-Exploration(스케일링·절제 체크포인트, 업로드 중), RoboDojo 가중치는 아직 없음(README만), 체크포인트 라이선스는 카드에 미기재. 데이터셋 Open-HumanWAM-50K는 HF(Apache-2.0, 업로드 중)·ModelScope로 공개. Vanilla RoboTwin 점수는 과제당 50회 기록(논문은 100회) 차이를 README가 명시. HF Vanilla 카드는 옛 이름 Open-HumanScale을 씀. 학습 GPU 종류·장수 미기재. 기반: Fast-WAM (논문 [67]) — 같은 기본 world action model 구조, 공개 코드 모델 클래스 fastwam_idm(논문·README 명시)",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2611.06817"
+},
+"fields": {
+"v": "동결 Wan2.2 VAE(영상 잠재; Vanilla 머리 256×352·손목 128×176, Goal 224×288 머리·양 손목 + 0.5초/2초 이력 + 목표 이미지)",
+"l": "없음 (영상 확산 백본 Wan2.2-TI2V-5B(Vanilla) / Cosmos3-Nano-16B(Goal); Goal 언어는 동결 Qwen3-VL 기반 Reasoner, Vanilla는 캐시한 텍스트 임베딩)",
+"lb": null,
+"fam": "없음",
+"t": "Mixture-of-Transformers: 영상 DiT 30층(폭 3072) + 행동 expert 30층(폭 1024) 공동 마스크 자기 어텐션(IDM) / Goal은 공유 영상-행동 Generator에서 양방향 공동 자기 어텐션",
+"h": "미래 영상 잠재 + 행동 청크 flow matching 디노이징(Vanilla 영상 10 → 행동 10스텝, Goal UniPC 10스텝 공동)",
+"hk": "영상 world model",
+"ck": "Vanilla 32스텝(24스텝 실행); Goal 48스텝(1.6초@30 Hz, RoboTwin 32스텝 실행)",
+"dep": "Hopper GPU(SM90) 추론 서버(HTTP) – 로봇 클라이언트, PhyAI 텐서 병렬 1·2·4장",
+"inp": "머리·양 손목 RGB · 언어 · 고유감각 · 목표 이미지(Goal)",
+"pipe": [
+[
+"in",
+"머리·손목 RGB · 언어 · 상태",
+"Goal: 목표 이미지 · 0.5/2초 이력"
+],
+[
+"vis",
+"Wan2.2 VAE(동결)",
+"영상 잠재"
+],
+[
+"txt",
+"언어 인코더",
+"Goal: Qwen3-VL Reasoner(동결)"
+],
+[
+"world",
+"Wan2.2-TI2V-5B / Cosmos3-Nano-16B",
+"미래 영상 생성"
+],
+[
+"head",
+"행동 expert flow matching",
+"IDM 10+10 / UniPC 10스텝"
+],
+[
+"out",
+"양팔 EEF 청크(+ 베이스)",
+"16차원×32 / 49차원×48"
+]
+],
+"tags": [
+"world action model",
+"사람 1인칭 영상",
+"스케일링",
+"목표 이미지 조건",
+"오픈 데이터셋",
+"모바일 매니퓰레이션"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"사람 영상 사전학습·사람-로봇 공동 학습·로봇 사후학습 모두 영상·행동 flow matching 모방학습; 강화학습 언급 없음",
+null
+],
+"paper": {
+"k": "논문",
+"id": "2611.06817",
+"t": "Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models",
+"u": "https://arxiv.org/abs/2611.06817",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정",
+"바퀴형"
+],
+"how": "Vanilla는 고정 양팔(RoboTwin Aloha-AgileX·Cobot Magic, 16차원 EEF만); Goal은 Astribot S1에서 49차원 혼합 행동에 베이스 평면 이동·yaw 목표(현재 베이스 자세 기준 상대값 3차원)를 팔 EEF·관절과 함께 청크로 직접 출력해 방 단위 정리 과제 수행",
+"cat": "베이스 속도·자세 직접 출력"
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "The model extends Wan2.2-TI2V-5B [53] with an action expert that has the same depth as the video backbone, forming a Mixture-of-Transformers architecture.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We build HumanWAM-Goal upon the pretrained Cosmos3-Nano-16B backbone [37], which pairs a frozen Qwen3-VL-based Reasoner for language encoding with a shared video-action Generator.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "추론",
+"quote": "10 video denoising steps followed by 10 action denoising steps",
+"url": "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-RoboTwin"
+},
+{
+"field": "추론",
+"quote": "UniPC, 10 steps, flow shift 2.0",
+"url": "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-Base"
+},
+{
+"field": "추론",
+"quote": "Requirements: Python 3.13, CUDA 12.8, a Hopper GPU (SM90), and Linux with GLIBC ≥ 2.34.",
+"url": "https://github.com/DAGroup-PKU/HumanNet/blob/Open-HumanWAM/humanwam_goal/README.md"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "We optimize the model with AdamW [30], setting the global batch size to 8,192 and the weight decay to 0.01.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "and a global batch size of 1,024. The learning rate increases linearly over the first 1,000 steps and subsequently decays linearly over a 500k-step schedule.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "W0 multi-view RoboDojo post-training with OpenWAM-style augmentation, 60k steps",
+"url": "https://github.com/DAGroup-PKU/HumanNet/blob/Open-HumanWAM/humanwam_vanilla/README.md"
+},
+{
+"field": "데이터 규모",
+"quote": "we assemble approximately 14.6k hours of robot pretraining data spanning multiple embodiments.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "HumanWAM-Goal achieves 92.70% on Clean and 84.60% on Random (88.65% Average)",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "(92.66% Clean / 86.50% Random) under the official 10,000-episode protocol.",
+"url": "https://github.com/DAGroup-PKU/HumanNet/blob/Open-HumanWAM/humanwam_goal/README.md"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "On physical robots, adding 45.9k hours of human data to a fixed 14.6k-hour robot corpus increases mean zero-shot success across 20 tasks from 20.0% to 30.5%.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "base",
+"quote": "We conduct physical-robot evaluations on Astribot S1, a wheeled mobile manipulator with an articulated torso.",
+"url": "https://arxiv.org/html/2611.06817"
+},
+{
+"field": "가중치 공개",
+"quote": "we open-source the Open-HumanWAM-50K corpus, data curation and pretraining pipelines, alongside the pretrained and post-trained HumanWAM checkpoints",
+"url": "https://arxiv.org/abs/2611.06817"
+},
+{
+"field": "비고",
+"quote": "The checkpoint entries are intentionally left empty. No model weights have been published in this repository.",
+"url": "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-RoboDojo"
+}
+],
+"_src": "manual_2026-12-07"
 }
 ]
