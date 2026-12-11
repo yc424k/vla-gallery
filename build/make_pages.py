@@ -239,7 +239,8 @@ def pipeline(m, tx):
     if m.get("head"):
         b.append({"k": "ctrl" if m.get("hk") == "RL 정책" else "head", "t": m["head"], "s": "" if m.get("hk") in ("RL 정책", "미공개") else m.get("hk")})
     o = []
-    if not is_na(m.get("chunk")): o.append(tx("청크 {0}").replace("{0}", tx(m["chunk"])))
+    if (m.get("chunk") or "").startswith("없음"): o.append(tx("단일 스텝 행동"))
+    elif not is_na(m.get("chunk")): o.append(tx("청크 {0}").replace("{0}", tx(m["chunk"])))
     if not is_na(m.get("hz")): o.append(tx(m["hz"]))
     b.append({"k": "out", "t": " · ".join(o) if o else "로봇 액션"})
     return b

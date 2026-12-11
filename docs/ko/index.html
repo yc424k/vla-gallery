@@ -1294,7 +1294,9 @@ function wrap(text, font, max){
 /* ---------- pipeline + diagram ---------- */
 function outLabel(m){
   const p = [];
-  if (!isNA(m.chunk)) p.push(T("청크 {0}", tx(m.chunk)));
+  // '없음 (1스텝)'처럼 청크를 쓰지 않는 모델은 "청크 없음 (1스텝)" 대신 단일 스텝으로 적는다
+  if (/^없음/.test(m.chunk || "")) p.push(T("단일 스텝 행동"));
+  else if (!isNA(m.chunk)) p.push(T("청크 {0}", tx(m.chunk)));
   if (!isNA(m.hz)) p.push(tx(m.hz));
   return p.length ? p.join(" · ") : T("로봇 액션");
 }
