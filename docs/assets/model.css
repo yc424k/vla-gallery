@@ -21,7 +21,10 @@
   --k-in:#8A9298; --k-vis:#62A69C; --k-txt:#96A0A9; --k-llm:#8C9DC2; --k-pol:#A598C8; --k-head:#CC9070; --k-world:#C58599; --k-ctrl:#7FA988; --k-out:#E6E8E9;
   --good:#63B57D; --warn:#D9A246; --bad:#E7766A;
   --f-llama:#7C9CD2; --f-gemma:#55AA9F; --f-qwen:#A391D6; --f-intern:#D99566; --f-smol:#D07FA6; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0C0E10;
-  color-scheme:dark }
+  color-scheme:dark;
+}
+/* 한국어·일본어·중국어 화면은 제목도 본문 서체로 쓴다. Space Grotesk에는 한글·가나·한자가 없어 한 제목 안에서 라틴 글자(VLA 등)만 다른 서체로 보였다 */
+:root:lang(ko),:root:lang(ja),:root:lang(zh){--font-display:var(--font-body)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-body);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
