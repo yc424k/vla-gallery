@@ -6,7 +6,7 @@
   --f-llama:#3D6299; --f-gemma:#2A7A70; --f-qwen:#65529E; --f-intern:#A35F33; --f-smol:#97476F; --f-google:#5D6A74; --f-etc:#7D868C; --on-fill:#FFFFFF;
   --font-display:"Space Grotesk","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","Yu Gothic","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  --font-data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-data:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0C0E10; --surface:#14171A; --sunk:#1A1E22; --ink:#E6E8E9; --ink-2:#A1A8AE; --ink-3:#7B848A; --line:#282E33; --grid:rgba(230,232,233,.05);

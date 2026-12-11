@@ -58,7 +58,7 @@ if("IntersectionObserver" in window&&!(window.matchMedia&&matchMedia("(prefers-r
   --f-llama:#3D6299; --f-gemma:#2A7A70; --f-qwen:#65529E; --f-intern:#A35F33; --f-smol:#97476F; --f-google:#5D6A74; --f-etc:#7D868C; --on-fill:#FFFFFF;
   --font-display:"Space Grotesk","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","Yu Gothic","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-  --font-data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --font-data:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0C0E10; --surface:#14171A; --sunk:#1A1E22; --ink:#E6E8E9; --ink-2:#A1A8AE; --ink-3:#7B848A; --line:#282E33; --grid:rgba(230,232,233,.05);
@@ -336,7 +336,7 @@ h1,h2,h3,.lead,.sec-lead,.factor p,.note,.sum,.eyebrow,.chart-cap,footer dd{word
 .hero{position:relative;isolation:isolate;overflow:hidden;padding-block:64px 36px}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;
   -webkit-mask-image:linear-gradient(#000,transparent 70%);mask-image:linear-gradient(#000,transparent 70%)}
-.eyebrow{font-family:var(--font-data);font-size:12px;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.eyebrow{font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
 .eyebrow::before{content:"";flex:none;width:10px;height:10px;background:var(--accent)}
 h1{font-size:clamp(34px,5.6vw,58px);letter-spacing:-.025em;line-height:1.05;margin:.3em 0 .35em}
 h1 .hl{color:inherit}
@@ -516,9 +516,9 @@ main>section,#notes{border-bottom:0;min-height:calc(100vh - 52px);padding-block:
 h1,h2,.ch h3,.toc b,.pager a,.mini span,footer h2,.cmp-figs h3{font-family:var(--font-display)}
 h2{letter-spacing:-.02em}
 .ch h3{letter-spacing:-.01em}
-.sec-no{font-family:var(--font-data);font-size:12px;color:var(--ink);letter-spacing:.03em;border-top:2px solid var(--ink);border-bottom:0;padding:9px 0 0;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.sec-no{font-family:var(--font-body);font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:.02em;border-top:2px solid var(--ink);border-bottom:0;padding:9px 0 0;margin-bottom:16px;display:flex;align-items:center;gap:9px}
 .sec-no::before{content:"";flex:none;width:8px;height:8px;background:var(--ink)}
-.strip-h{font-family:var(--font-data);font-size:12px;letter-spacing:.03em;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
+.strip-h{font-family:var(--font-body);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--ink-2);border-top:1px solid var(--line);padding-top:8px}
 .stats b{font-weight:500;color:var(--ink)}
 .stats li{font-size:12.5px;color:var(--ink-2)}
 .big,.fitsum .k{color:var(--accent)}
@@ -529,9 +529,13 @@ h2{letter-spacing:-.02em}
 .pager a:hover,.mb:hover,.mchip:hover{color:var(--accent);background:transparent}
 thead th{border-bottom:1px solid var(--ink)}
 th{letter-spacing:.01em}
-.fig figcaption{letter-spacing:.02em}
+/* 한글이 섞인 라벨은 모노체로 두면 공백이 고정폭이라 글자 사이가 벌어지므로 본문체 + 고정폭 숫자로 쓴다 */
+.count,.fig figcaption{font-family:var(--font-body)}
+.fig figcaption{font-size:11px}
+/* 구조도 블록도 UI와 같은 직각에 가까운 모서리로 맞춘다 */
+.blk{rx:2px;ry:2px}
 .toc{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:0 0 6px}
-.toc a{background:var(--surface);border-top:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 14px 13px;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:start}
+.toc a{align-content:start;background:var(--surface);border-top:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:11px 14px 13px;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:start}
 .toc a:hover{box-shadow:inset 3px 0 var(--accent)}
 .toc .no{grid-row:1;grid-column:1;font-size:11px;letter-spacing:.03em}
 .toc b{grid-row:2;grid-column:1}
