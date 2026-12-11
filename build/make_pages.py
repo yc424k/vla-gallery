@@ -452,7 +452,7 @@ def build(l):
         base_of(l), e(P("home")), e(P("list")), e(P("list_title", len(D))), e(desc)))
     for g in groups:
         ms = [m for m in D if m["group"] == g]
-        h.append('<section class="grp"><h2>%s<small>%s</small></h2><table>%s</table></section>\n' % (e(tx(g)), e(P("count", len(ms))), "".join(
+        h.append('<section class="grp" id="g%d"><h2>%s<small>%s</small></h2><table>%s</table></section>\n' % (ms[0]["gi"], e(tx(g)), e(P("count", len(ms))), "".join(
             '<tr><td><a href="%sm/%s/">%s</a></td><td class="d">%s</td><td>%s</td></tr>' % (
                 base_of(l), m["id"], e(short(m["name"])[0]), e(m["date"]), e(clip(tx(m.get("summary") or ""), 90))) for m in ms)))
     h.append("</main>\n" + foot)
