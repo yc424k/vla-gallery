@@ -509,8 +509,132 @@ th{letter-spacing:.01em}
 .toc small{grid-row:3;grid-column:1}
 .toc .go{grid-row:1/4;grid-column:2}
 .toc a:hover b,.toc a:hover .go{color:var(--accent)}
+/* ===== 2단계: 정보 위계와 밀도 ===== */
+/* 히어로: 왼쪽 소개·버튼 2개, 오른쪽 구조도 탭과 장치 바 */
+.hero{padding-block:40px 28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:28px 48px;align-items:center;margin-bottom:34px}
+.hero-l h1{margin:.25em 0 .3em}
+.hero .lead{max-width:34em}
+.eyebrow{flex-wrap:wrap;row-gap:4px}
+.eyebrow .tag{font-family:var(--font-data);font-size:11.5px;font-weight:600;color:var(--on-accent);background:var(--accent);padding:1px 7px}
+.eyebrow::before{display:none}
+.hero .btns{margin-top:24px}
+.hero .btn{padding:10px 16px;font-size:14.5px;font-weight:600}
+.qv{border:1px solid var(--ink);background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.pv-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.pv-tabs button{font:inherit;font-family:var(--font-display);font-size:14px;font-weight:600;text-align:left;padding:9px 12px 8px;border:0;border-left:1px solid var(--line);background:var(--sunk);color:var(--ink-2);cursor:pointer;position:relative;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-tabs button:first-child{border-left:0}
+.pv-tabs button small{display:block;font-family:var(--font-data);font-size:11px;font-weight:400;color:var(--ink-3)}
+.pv-tabs button:hover{color:var(--accent)}
+.pv-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.pv-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent)}
+.pv-body{display:grid;grid-template-columns:minmax(0,1fr) 128px;min-height:0}
+.pv-fig{height:clamp(260px,42vh,360px);display:flex;align-items:flex-start;justify-content:center;padding:8px;border-right:1px solid var(--line)}
+.pv-fig svg{width:100%;height:100%}
+.pv-meta{margin:0;padding:10px 12px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.pv-meta dt{font-size:11.5px;color:var(--ink-3)}
+.pv-meta dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.pv-meta dd small{display:block;font-weight:400;color:var(--ink-3);font-size:11px}
+.pv-meta .mono{font-size:15px}
+.pv-go{margin-top:auto}
+.pv-go a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none}
+.pv-go a:hover{text-decoration:underline}
+.pv-dev{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:9px 12px;border-top:1px solid var(--ink);background:var(--sunk);font-size:13px}
+.pv-dev label{font-weight:600;font-size:12.5px}
+.pv-dev select{width:auto;max-width:210px;padding:4px 8px;font-size:13px}
+.pv-out{display:flex;flex-wrap:wrap;gap:4px 14px;margin-left:auto}
+.pv-out a{text-decoration:none;color:var(--ink-2);white-space:nowrap}
+.pv-out a b{font-family:var(--font-data);font-size:16px;color:var(--accent);font-weight:600}
+.pv-out a:hover{color:var(--accent)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.pv-out{margin-left:0}}
+@media (max-width:480px){.pv-body{grid-template-columns:1fr}.pv-fig{border-right:0;border-bottom:1px solid var(--line);height:300px}.pv-meta{flex-direction:row;flex-wrap:wrap;gap:8px 18px}.pv-go{margin-top:0;flex-basis:100%}.pv-dev select{max-width:none;flex:1 1 160px}}
+/* 대표 구조 7선: 구조도 칸 높이를 같게, 이름은 카드 아래에 맞춘다 */
+.mini .fig{aspect-ratio:3/3.7;display:flex;align-items:flex-start;overflow:hidden}
+.mini .fig svg{width:100%;height:auto}
+.mini span{margin-top:auto;border-top:1px solid var(--line)}
+.mini .fig{border-bottom:0}
+/* 갤러리 필터: 기본 4개 + 상세 필터 접힘 */
+.filters{gap:10px}
+.frow.core{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.frow.core{grid-template-columns:1fr 1fr}}
+details.adv{border-top:1px solid var(--line);padding-top:8px}
+details.adv summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);list-style:none;user-select:none;padding:3px 0}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+details.adv[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+details.adv summary:hover{color:var(--accent)}
+details.adv .n:not(:empty){font-family:var(--font-data);font-size:11px;min-width:18px;text-align:center;padding:0 5px;background:var(--accent);color:var(--on-accent)}
+details.adv .frow{margin-top:10px}
+/* 카드 앞면 */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;align-items:stretch}
+/* 구조도 칸은 같은 높이: 블록이 많으면 줄여 넣고, 적으면 위에 붙인다 */
+.card>.fig{aspect-ratio:300/222;overflow:hidden}
+.card>.fig svg{width:100%;height:100%}
+.card>.fig{padding:6px 4px 4px}
+.bl-c{font-size:12px}
+.cb{padding:12px 14px 14px;gap:10px}
+.ch h3{font-size:17px}
+.by{font-size:12.5px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.st{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:2px 0;font-size:12px;color:var(--ink-2)}
+.st .sep::before{content:"·";margin:0 6px;color:var(--ink-3)}
+.od{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.od::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink-3)}
+.od.ok{color:var(--good)} .od.ok::before{background:var(--good)}
+.od.part{color:var(--good)} .od.part::before{background:linear-gradient(90deg,var(--good) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--good)}
+.od.no,.od.na{color:var(--ink-3);font-weight:400}
+.od.na::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.nil{color:var(--ink-3);font-weight:400}
+.kv{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.kv>div{padding:6px 9px 7px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.kv dt{font-size:11px;color:var(--ink-3);line-height:1.3}
+.kv dd{margin:2px 0 0;font-size:13.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.kv dd .mono{font-size:15px;font-weight:500}
+.kv dd small{flex-basis:100%;font-size:11.5px;font-weight:400;color:var(--ink-2)}
+.kv .vd{font-size:11px}
+.kv .fitline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.kv .fitline small{flex-basis:100%}
+@media (max-width:620px){#f-groups{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px;margin-inline:-2px}#f-groups .chip{flex:none}}
+.card .sum{font-size:13.5px;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .acts{margin-top:auto}
+.card .cb{flex:1 1 auto;display:flex;flex-direction:column}
+.mb.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mb.pri:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mb[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+/* 상세 드로어 */
+.drawer{position:fixed;inset:0;z-index:50}
+.drawer[hidden]{display:none}
+.dr-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+.dr-panel{position:absolute;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--surface);border-left:1px solid var(--ink);display:flex;flex-direction:column}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px 0 18px;min-height:48px;border-top:3px solid var(--accent);border-bottom:1px solid var(--ink)}
+.dr-k{margin:0;font-family:var(--font-data);font-size:12px;color:var(--ink-2)}
+.dr-x{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.dr-x:hover{border-color:var(--accent);color:var(--accent)}
+.dr-x svg{width:18px;height:18px}
+.dr-body{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain}
+.dr-body .fig{border-bottom:1px solid var(--line)}
+.dr-body .fig svg{max-width:420px;margin-inline:auto}
+.dr-body .cb{padding:16px 18px 28px}
+.dr-body h2{font-size:24px;margin:0}
+.dr-sub{font-size:13px;margin:8px 0 0;padding-top:10px;border-top:2px solid var(--ink)}
+html.dr-open{overflow:hidden}
+@media (max-width:560px){.dr-body .spec{grid-template-columns:1fr;gap:2px}.dr-body .spec dd{margin-bottom:8px}}
+/* 섹션 리듬: 설명 4칸은 차트·표 아래의 짧은 노트 줄, 도구 설명은 접힘 가이드로 */
+.factors.notes{gap:0;border-top:1px solid var(--ink);margin:16px 0 26px}
+.factors.notes .factor{border-top:0;border-left:1px solid var(--line);padding:10px 14px 4px}
+.factors.notes .factor:first-child{border-left:0;padding-left:0}
+.factors.notes .factor h3{font-size:13px}
+.factors.notes .factor p{font-size:13px;line-height:1.55}
+@media (max-width:620px){.factors.notes .factor{border-left:0;padding-left:0;border-bottom:1px solid var(--line)}}
+details.guide{margin-top:22px;border-top:1px solid var(--ink);padding-top:10px}
+details.guide summary{cursor:pointer;font-size:13.5px;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:8px}
+details.guide summary::-webkit-details-marker{display:none}
+details.guide summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+details.guide[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+details.guide summary:hover{color:var(--accent)}
+details.guide .note{max-width:80ch}
+#fit .fitform,#tune .fitform{margin-top:6px}
 /* 화면 밖 카드는 그리지 않는다(테마 전환·스크롤 부담을 줄임) */
-.card{content-visibility:auto;contain-intrinsic-size:auto 1150px}
+.card{content-visibility:auto;contain-intrinsic-size:auto 600px}
 /* 테마를 바꾸는 순간에는 모든 전환 효과를 끈다 */
 html.theme-x *,html.theme-x *::before,html.theme-x *::after{transition:none!important}
 html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
@@ -543,23 +667,33 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">로봇 Vision-Language-Action(VLA) 모델 비교표 · 2026년 12월 7일 기준</p>
-    <h1>로봇 <span class="hl">VLA</span> 아키텍처 갤러리</h1>
-    <p class="lead">트랜스포머 이후 로봇 제어에 쓰인 VA·VLA 모델, 휴머노이드 전신 제어기, 모바일 매니퓰레이션·내비게이션 모델을 구조도 카드로 모았습니다. 카드마다 논문 링크, 백본 LLM, 액션 헤드, 학습 GPU·시간, 학습 데이터, 추론 장치·속도·메모리, 강화학습, 베이스 제어 방식을 적었습니다.</p>
-    <ul class="stats" id="stats"></ul>
-    <div class="btns">
-      <a class="btn primary" href="#gallery">갤러리 보기</a>
-      <a class="btn" href="#fit">내 장치로 쓸 수 있는 모델</a>
-      <a class="btn" href="#tune">내 장치로 학습할 수 있는 모델</a>
-      <a class="btn" href="#compare">두 모델 비교</a>
-      <a class="btn" href="m/">모델별 사양 페이지</a>
-      <a class="btn star" href="https://github.com/yc424k/vla-gallery" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>GitHub에서 Star 주기</a>
+    <div class="hero-grid">
+      <div class="hero-l">
+        <p class="eyebrow"><span class="tag" id="hero-n"></span>로봇 Vision-Language-Action(VLA) 모델 비교표 · 2026년 12월 7일 기준</p>
+        <h1>로봇 <span class="hl">VLA</span> 아키텍처 갤러리</h1>
+        <p class="lead">로봇 VA·VLA 모델의 구조를 도면처럼 나란히 보고, 내 GPU에서 돌리거나 파인튜닝할 수 있는 모델을 바로 찾습니다.</p>
+        <div class="btns">
+          <a class="btn primary" href="#gallery" id="cta-gal">갤러리 보기</a>
+          <a class="btn" href="#fit">내 GPU로 돌릴 모델 찾기</a>
+        </div>
+      </div>
+      <aside class="qv" aria-label="빠른 탐색">
+        <div class="pv-tabs" role="tablist" aria-label="대표 모델 구조도" id="pv-tabs"></div>
+        <div class="pv-body" role="tabpanel" id="pv-panel">
+          <figure class="fig pv-fig" id="pv-fig"></figure>
+          <dl class="pv-meta" id="pv-meta"></dl>
+        </div>
+        <form class="pv-dev" id="pv-form" autocomplete="off">
+          <label for="pv-dev">내 장치</label><select id="pv-dev"></select>
+          <span class="pv-out"><a href="#fit" id="pv-run"></a><a href="#tune" id="pv-tune"></a></span>
+        </form>
+      </aside>
     </div>
-    <p class="strip-h">페이지</p>
-    <nav class="toc" id="toc" aria-label="페이지 목록"></nav>
     <p class="strip-h">대표 구조 7선</p>
     <div class="strip" id="strip"></div>
     <ul class="legend" id="legend"></ul>
+    <p class="strip-h">페이지</p>
+    <nav class="toc" id="toc" aria-label="페이지 목록"></nav>
     <p class="strip-h">모델별 사양 페이지</p>
     <dl class="mindex">__MODEL_LINKS__</dl>
     <p class="mindex-all"><a href="m/">전체 모델 목록 보기</a></p>
@@ -573,14 +707,14 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <p class="sec-no">01 · 추론 자원</p>
     <h2>추론에 필요한 자원</h2>
     <p class="sec-lead" id="infer-lead"></p>
-    <div class="factors">
+    <div class="chart" id="mem-chart"></div>
+    <p class="chart-cap">출처: 각 모델의 논문·README·모델 카드 보고값(카드의 ‘추론 메모리’). 선은 계산값이며 활성값·KV 캐시는 포함하지 않습니다.</p>
+    <div class="factors notes">
       <div class="factor"><h3>GPU 메모리</h3><p>가중치(파라미터 × 정밀도 바이트)에 활성값·KV 캐시·이미지 토큰이 더해집니다. 보고값은 bf16 가중치 계산값과 같거나 최대 약 4 GB 큽니다.</p></div>
       <div class="factor"><h3>지연 시간</h3><p>VLM 순전파에 액션 생성이 더해집니다. 자기회귀 토큰은 토큰 수만큼(π0-FAST 청크당 약 750 ms), flow·diffusion 헤드는 디노이징 스텝 수만큼(π0 10스텝 73 ms) 걸립니다.</p></div>
       <div class="factor"><h3>제어 주파수</h3><p>액션 청크를 한 번에 내고 나눠 실행해 추론 주기보다 빠르게 제어합니다. π0는 73 ms 추론으로 최대 50 Hz, GR00T N1은 120 Hz, Helix S1은 200 Hz입니다.</p></div>
       <div class="factor"><h3>실행 위치</h3><p>로봇 탑재(Jetson·임베디드 GPU), 로봇 옆 PC(RTX 4090), 원격 서버(A100·H100), 클라우드(TPU·Gemini API)로 나뉩니다. 큰 VLM은 서버에, 빠른 제어기는 로봇에 둡니다.</p></div>
     </div>
-    <div class="chart" id="mem-chart"></div>
-    <p class="chart-cap">출처: 각 모델의 논문·README·모델 카드 보고값(카드의 ‘추론 메모리’). 선은 계산값이며 활성값·KV 캐시는 포함하지 않습니다.</p>
     <h3 class="sub">장치 등급별 보고된 추론 속도</h3>
     <p class="note" id="tier-lead" style="margin:0 0 12px"></p>
     <div class="tbl-wrap"><table id="tier-table"></table></div>
@@ -592,14 +726,14 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <p class="sec-no">02 · 학습 자원</p>
     <h2>학습에 필요한 자원</h2>
     <p class="sec-lead" id="train-lead"></p>
-    <div class="factors">
+    <div class="chart" id="train-chart"></div>
+    <p class="chart-cap">출처: 각 모델의 논문·README·모델 카드. ‘명시’는 원문이 GPU·TPU-시간을 적은 값, ‘환산’은 장수 × 기간을 곱한 값입니다. 가속기 종류를 맞추지 않은 원래 단위이며, 가로축은 로그 눈금입니다.</p>
+    <div class="factors notes">
       <div class="factor"><h3>사전학습 연산</h3><p>대규모 VLA 사전학습은 A100·H100 수십~수백 장으로 1~4주가 흔합니다. OpenVLA는 A100 64장으로 14일(21,500 A100-시간), GR00T N1은 약 50,000 H100-시간을 썼습니다.</p></div>
       <div class="factor"><h3>데이터 규모</h3><p>궤적 수십만~백만 개(OpenVLA 970k 궤적) 또는 텔레옵·사람 영상 수천~수만 시간(GR00T N1 8,375.7시간)입니다. 시간 단위로 밝힌 모델은 아래 표에서 ‘데이터 시간 많은 순’으로 볼 수 있습니다.</p></div>
       <div class="factor"><h3>파인튜닝</h3><p>사전학습보다 훨씬 작아 GPU 1~8장으로 하루 안쪽이 흔합니다. OpenVLA LoRA는 A100 1장으로 10~15시간이고, 공개 모델 다수는 README에 권장 GPU와 스텝 수를 적었습니다.</p></div>
       <div class="factor"><h3>비교할 때 주의</h3><p>GPU 종류(A100·H100·GB200·TPU)가 달라 GPU-시간을 그대로 견줄 수 없습니다. 장수와 기간만 밝힌 모델은 곱해서 환산했고, 산업계 모델은 대부분 학습 자원을 밝히지 않았습니다.</p></div>
     </div>
-    <div class="chart" id="train-chart"></div>
-    <p class="chart-cap">출처: 각 모델의 논문·README·모델 카드. ‘명시’는 원문이 GPU·TPU-시간을 적은 값, ‘환산’은 장수 × 기간을 곱한 값입니다. 가속기 종류를 맞추지 않은 원래 단위이며, 가로축은 로그 눈금입니다.</p>
     <h3 class="sub">GPU 종류·장수·기간으로 분류</h3>
     <p class="note" id="tg-lead" style="margin:0 0 10px"></p>
     <div class="chart" id="tg-chart"></div>
@@ -652,7 +786,6 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
   <div class="wrap">
     <p class="sec-no">04 · 내 장치</p>
     <h2>이 장치에서 쓸 만한 속도로 도는 모델</h2>
-    <p class="sec-lead">장치, 정밀도, 필요한 추론 속도를 고르면 메모리에 올라가고 그 속도를 낼 것으로 보이는 모델을 골라 줍니다. 토큰형 VLA는 행동 하나에 토큰 여러 개를 내야 해서 ‘토큰 속도 ÷ 행동당 토큰 수’가 추론 속도가 되고, flow·diffusion 모델은 백본 1회와 디노이징 여러 번을 더한 시간이 추론 1회입니다.</p>
     <form class="fitform" id="fit-form" autocomplete="off">
       <div class="field"><label for="fit-dev">장치</label><select id="fit-dev"></select></div>
       <div class="field"><label for="fit-prec">정밀도</label><select id="fit-prec"><option value="2">bf16 · fp16</option><option value="1">int8 · fp8</option><option value="0.5">int4</option></select></div>
@@ -671,7 +804,9 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <div id="fit-sum" aria-live="polite"></div>
     <div class="tbl-wrap"><table id="fit-table"></table></div>
     <div id="fit-rest"></div>
-    <p class="note" id="fit-note"></p>
+    <details class="guide"><summary>판정 방식</summary>
+    <p class="note">장치, 정밀도, 필요한 추론 속도를 고르면 메모리에 올라가고 그 속도를 낼 것으로 보이는 모델을 골라 줍니다. 토큰형 VLA는 행동 하나에 토큰 여러 개를 내야 해서 ‘토큰 속도 ÷ 행동당 토큰 수’가 추론 속도가 되고, flow·diffusion 모델은 백본 1회와 디노이징 여러 번을 더한 시간이 추론 1회입니다.</p>
+    <p class="note" id="fit-note"></p></details>
     <details class="more" style="margin-top:12px"><summary>장치 사양과 출처</summary><div class="tbl-wrap" style="margin-top:10px"><table id="fit-devs"></table></div></details>
   </div>
 </section>
@@ -680,13 +815,6 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
   <div class="wrap">
     <p class="sec-no">05 · 내 장치로 학습</p>
     <h2>이 장치에서 파인튜닝할 수 있는 모델</h2>
-    <p class="sec-lead">장치, GPU 수, 학습 방식을 고르면 GPU 메모리에 들어가는 모델과 파인튜닝 1회(1만 스텝 · 배치 32)에 걸릴 시간을 추정합니다. 학습은 가중치 말고도 기울기, 옵티마이저 상태, 활성값을 메모리에 올려야 해서 같은 모델이라도 추론보다 몇 배 큰 메모리가 필요합니다. 사전학습 가중치가 공개된 모델만 ‘학습 가능’으로 셉니다.</p>
-    <div class="factors">
-      <div class="factor"><h3>전체 파인튜닝</h3><p>모든 파라미터를 AdamW와 bf16 혼합 정밀도로 학습합니다. 가중치·기울기·fp32 사본·Adam 상태로 파라미터 1B당 약 16 GB가 들고, GPU가 여러 장이면 FSDP·ZeRO-3로 나눠 담는다고 봤습니다.</p></div>
-      <div class="factor"><h3>LoRA</h3><p>가중치는 bf16으로 고정하고 작은 어댑터(파라미터의 약 1%)만 학습합니다. OpenVLA는 LoRA로 A100 1장(최소 약 27 GB), π0은 RTX 4090 1장(22.5 GB 이상)에서 파인튜닝할 수 있다고 밝혔습니다.</p></div>
-      <div class="factor"><h3>QLoRA (4비트)</h3><p>고정 가중치를 4비트로 양자화해 올리고 LoRA 어댑터만 학습합니다. 메모리는 가장 적지만 VLA 공식 저장소 대부분은 지원하지 않아 직접 붙여야 합니다.</p></div>
-      <div class="factor"><h3>액션 헤드만</h3><p>VLM 백본을 동결하고 flow·diffusion 액션 헤드만 학습합니다. GR00T·SmolVLA·GO-1이 이 방식을 기본이나 저메모리 옵션으로 제공하며, 헤드 크기를 아는 flow·diffusion 모델만 계산합니다.</p></div>
-    </div>
     <form class="fitform" id="tune-form" autocomplete="off">
       <div class="field"><label for="tune-dev">장치</label><select id="tune-dev"></select></div>
       <div class="field"><label for="tune-n">GPU 수</label><select id="tune-n"><option value="1">1장</option><option value="2">2장</option><option value="4">4장</option><option value="8">8장</option></select></div>
@@ -701,7 +829,15 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <div id="tune-sum" aria-live="polite"></div>
     <div class="tbl-wrap"><table id="tune-table"></table></div>
     <div id="tune-rest"></div>
-    <p class="note" id="tune-note"></p>
+    <details class="guide"><summary>학습 방식과 추정 방법</summary>
+    <p class="note">장치, GPU 수, 학습 방식을 고르면 GPU 메모리에 들어가는 모델과 파인튜닝 1회(1만 스텝 · 배치 32)에 걸릴 시간을 추정합니다. 학습은 가중치 말고도 기울기, 옵티마이저 상태, 활성값을 메모리에 올려야 해서 같은 모델이라도 추론보다 몇 배 큰 메모리가 필요합니다. 사전학습 가중치가 공개된 모델만 ‘학습 가능’으로 셉니다.</p>
+    <div class="factors notes">
+      <div class="factor"><h3>전체 파인튜닝</h3><p>모든 파라미터를 AdamW와 bf16 혼합 정밀도로 학습합니다. 가중치·기울기·fp32 사본·Adam 상태로 파라미터 1B당 약 16 GB가 들고, GPU가 여러 장이면 FSDP·ZeRO-3로 나눠 담는다고 봤습니다.</p></div>
+      <div class="factor"><h3>LoRA</h3><p>가중치는 bf16으로 고정하고 작은 어댑터(파라미터의 약 1%)만 학습합니다. OpenVLA는 LoRA로 A100 1장(최소 약 27 GB), π0은 RTX 4090 1장(22.5 GB 이상)에서 파인튜닝할 수 있다고 밝혔습니다.</p></div>
+      <div class="factor"><h3>QLoRA (4비트)</h3><p>고정 가중치를 4비트로 양자화해 올리고 LoRA 어댑터만 학습합니다. 메모리는 가장 적지만 VLA 공식 저장소 대부분은 지원하지 않아 직접 붙여야 합니다.</p></div>
+      <div class="factor"><h3>액션 헤드만</h3><p>VLM 백본을 동결하고 flow·diffusion 액션 헤드만 학습합니다. GR00T·SmolVLA·GO-1이 이 방식을 기본이나 저메모리 옵션으로 제공하며, 헤드 크기를 아는 flow·diffusion 모델만 계산합니다.</p></div>
+    </div>
+    <p class="note" id="tune-note"></p></details>
   </div>
 </section>
 
@@ -724,7 +860,7 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <p class="sec-lead" id="rl-lead"></p>
     <div class="chart" id="rl-chart"></div>
     <p class="chart-cap">‘사용’은 모델 자체를 RL로 학습·개선한 경우, ‘일부’는 하위 제어기·RL 생성 데이터·보상·가치 모델처럼 시스템 일부에만 RL을 쓴 경우입니다. 근거는 논문·공식 블로그 문장이며, 학습 과정을 밝히지 않은 모델은 미공개로 두었습니다.</p>
-    <div class="factors" style="margin-top:26px">
+    <div class="factors notes" style="margin-top:26px">
       <div class="factor"><h3>VLA RL 사후학습</h3><p>모방학습한 VLA·정책을 RL로 한 번 더 개선합니다. 매니퓰레이션은 π*0.6(RECAP)·GR-RL·SyVLA·GEN-1, 내비게이션은 VLN-R1·ABot-N0·LightNav-0(GRPO 계열)과 VLingNav·TIC-VLA·RING·COMPASS(PPO 계열), 사족 VLA는 MoRE(오프라인 RL)가 해당합니다.</p></div>
       <div class="factor"><h3>RL 제어기 학습</h3><p>휴머노이드 전신 제어기와 사족 loco-manipulation 제어기(VBC·RoboDuet·SLIM)를 시뮬레이션에서 PPO 등으로 학습하고 학생 정책으로 증류합니다. GPU 1장으로 1~4일이 흔하고, SONIC은 GPU 128장을 썼습니다.</p></div>
       <div class="factor"><h3>RL 하위 제어기 결합</h3><p>VLA는 모방학습으로 두고 보행·전신 실행을 RL 제어기에 맡깁니다. GR00T N1.5·N1.6(Decoupled WBC), Helix·Helix 02, Ψ0, WholeBodyVLA와 보행 로봇 VLA인 QUAR-VLA·NaVILA가 해당합니다.</p></div>
@@ -739,14 +875,14 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
     <p class="sec-no">08 · 모바일 베이스</p>
     <h2>모바일 베이스를 어떻게 움직이나</h2>
     <p class="sec-lead" id="base-lead"></p>
-    <div class="factors">
+    <div class="tbl-wrap"><table class="bmx" id="base-matrix"></table></div>
+    <p class="chart-cap">칸의 숫자는 그 방식으로 그 종류의 베이스를 움직인 모델 수이고, 색이 진할수록 많습니다. 한 모델이 여러 종류를 움직이면 칸마다 셉니다. ‘기타’는 비행 로봇과 시뮬레이션에서만 베이스를 움직인 경우입니다. 분류 근거는 각 논문·공식 문서의 행동 공간 서술이며, 카드의 ‘베이스 제어’ 항목에 한 줄로 적었습니다.</p>
+    <div class="factors notes">
       <div class="factor"><h3>바퀴형 모바일 매니퓰레이션</h3><p>π0·π0.5·Mobile ALOHA·BRS·AC-DiT·PanoVLA는 베이스 속도(선속도·각속도 또는 x·y·yaw)를 팔 행동과 함께 한 정책에서 직접 냅니다. MoManipVLA는 예외로, 고정 베이스용 VLA는 그대로 두고 베이스 위치를 최적화로 정합니다.</p></div>
       <div class="factor"><h3>내비게이션 VA·VLA</h3><p>대부분 상대 웨이포인트 몇 개를 내고 PD·MPC·pure pursuit 제어기가 속도 명령으로 바꿉니다(ViNT·NoMaD·NavFoM·InternVLA-N1·TrackVLA·ABot-N0). VLM 기반 모델은 VLN-CE 벤치마크 방식대로 ‘25 cm 전진·15°/30° 회전·정지’ 같은 이산 행동을 텍스트로 내는 쪽(NaVid·Uni-NaVid·StreamVLN·FutureNav)과 웨이포인트를 내는 쪽(NavFoM·InternVLA-N1·ABot-N0·LightNav-0)으로 나뉩니다.</p></div>
       <div class="factor"><h3>사족보행</h3><p>사족 모바일 매니퓰레이션은 VLA나 고수준 정책이 몸체 속도·자세 명령만 내고, 다리 관절은 시뮬레이션 RL로 학습한 보행 제어기가 맡습니다(QUAR-VLA·MoRE의 Walk These Ways, VBC, SLIM, UMI on Legs). 사족 내비게이션 모델은 대부분 웨이포인트나 속도 명령만 내고 로봇에 내장된 보행 제어기가 따라가며, NaVILA는 RL 보행 정책을 직접 학습해 붙였습니다. 모방학습 정책이 다리 관절까지 직접 내는 예는 CrossFormer(Go1) 하나입니다.</p></div>
       <div class="factor"><h3>휴머노이드 보행</h3><p>VLA는 보행 명령(vx·vy·yaw)이나 잠재 행동을 내고 RL로 학습한 전신 제어기가 다리를 움직이는 계층 구조가 표준입니다(GR00T N1.6·N1.7, WholeBodyVLA, Ψ0, OpenHLM, ω-0). Atlas LBM은 발 자세를 내서 MPC로 실행하고, Gemini Robotics 2는 별도 보행 제어기를 밝히지 않았습니다.</p></div>
     </div>
-    <div class="tbl-wrap"><table class="bmx" id="base-matrix"></table></div>
-    <p class="chart-cap">칸의 숫자는 그 방식으로 그 종류의 베이스를 움직인 모델 수이고, 색이 진할수록 많습니다. 한 모델이 여러 종류를 움직이면 칸마다 셉니다. ‘기타’는 비행 로봇과 시뮬레이션에서만 베이스를 움직인 경우입니다. 분류 근거는 각 논문·공식 문서의 행동 공간 서술이며, 카드의 ‘베이스 제어’ 항목에 한 줄로 적었습니다.</p>
   </div>
 </section>
 
@@ -768,28 +904,32 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
   <div class="wrap">
     <p class="sec-no">10 · 갤러리</p>
     <h2>모델 갤러리</h2>
-    <p class="sec-lead">분류·발표 시기·크기·백본 LLM·액션 헤드·추론 정보·논문 유무·베이스 종류로 거릅니다. 카드 위쪽의 논문 제목을 누르면 arXiv 원문이 열리고, ‘자세히’에서 태스크·데이터·학습 설정을 확인합니다.</p>
+    <p class="sec-lead">분류 칩과 백본·헤드·가중치 공개로 좁히고, 카드의 ‘상세 보기’에서 논문·학습·추론·강화학습·베이스 사양 전체를 확인합니다.</p>
     <div class="filters" role="search">
       <div class="field" style="margin:0"><label for="f-q">검색 (모델·기관·백본·헤드·태그)</label><input id="f-q" type="search" placeholder="예: Qwen, flow matching, Jetson, 휴머노이드"></div>
       <div class="chips" id="f-groups" aria-label="분류"></div>
-      <div class="frow">
-        <div class="field"><label for="f-type">유형</label><select id="f-type"><option value="">전체</option><option>VA</option><option>VLA</option><option>기타</option></select></div>
-        <div class="field"><label for="f-year">발표</label><select id="f-year"><option value="">전체</option><option value="2023">2023 이전</option><option>2024</option><option>2025</option><option>2026</option></select></div>
-        <div class="field"><label for="f-size">총 파라미터</label><select id="f-size"><option value="">전체</option><option value="s1">1B 미만</option><option value="s2">1–4B</option><option value="s3">4–10B</option><option value="s4">10B 이상</option><option value="s0">미공개</option></select></div>
+      <div class="frow core">
         <div class="field"><label for="f-fam">백본 LLM 계열</label><select id="f-fam"></select></div>
         <div class="field"><label for="f-hk">액션 헤드</label><select id="f-hk"></select></div>
         <div class="field"><label for="f-open">가중치 공개</label><select id="f-open"><option value="">전체</option><option>예</option><option>일부</option><option>아니오</option><option>미확인</option><option value="hf">Hugging Face 공개</option></select></div>
+        <div class="field"><label for="f-sort">정렬</label><select id="f-sort"><option value="group">분류순</option><option value="new">발표 최신순</option><option value="old">발표 오래된순</option><option value="big">파라미터 큰순</option><option value="small">가중치 메모리 작은순</option><option value="name">이름순</option></select></div>
+      </div>
+      <details class="adv" id="f-adv"><summary>상세 필터<span class="n" id="f-adv-n"></span></summary>
+        <div class="frow">
+        <div class="field"><label for="f-type">유형</label><select id="f-type"><option value="">전체</option><option>VA</option><option>VLA</option><option>기타</option></select></div>
+        <div class="field"><label for="f-year">발표</label><select id="f-year"><option value="">전체</option><option value="2023">2023 이전</option><option>2024</option><option>2025</option><option>2026</option></select></div>
+        <div class="field"><label for="f-size">총 파라미터</label><select id="f-size"><option value="">전체</option><option value="s1">1B 미만</option><option value="s2">1–4B</option><option value="s3">4–10B</option><option value="s4">10B 이상</option><option value="s0">미공개</option></select></div>
         <div class="field"><label for="f-inf">추론 정보</label><select id="f-inf"><option value="">전체</option><option value="hw">장치·속도 공개</option><option value="mem">메모리 보고값 있음</option><option value="edge">임베디드·탑재 실행</option></select></div>
         <div class="field"><label for="f-rl">강화학습</label><select id="f-rl"></select></div>
         <div class="field"><label for="f-fit">내 장치 기준 <small id="f-fit-dev" style="color:var(--ink-3)"></small></label><select id="f-fit"><option value="">전체</option><option value="ok">사용 가능 모델만</option><option value="fit">메모리에 올라가는 모델</option></select></div>
         <div class="field"><label for="f-base">베이스</label><select id="f-base"></select></div>
         <div class="field"><label for="f-paper">논문</label><select id="f-paper"></select></div>
-        <div class="field"><label for="f-sort">정렬</label><select id="f-sort"><option value="group">분류순</option><option value="new">발표 최신순</option><option value="old">발표 오래된순</option><option value="big">파라미터 큰순</option><option value="small">가중치 메모리 작은순</option><option value="name">이름순</option></select></div>
-      </div>
+        </div>
+      </details>
       <div class="fbar"><span class="count" id="f-count"></span>
         <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <button class="mb" type="button" id="f-reset">필터 초기화</button>
-          <span class="viewseg" role="group" aria-label="보기"><button type="button" id="v-detail" aria-pressed="true">자세히</button><button type="button" id="v-compact" aria-pressed="false">간단히</button></span>
+          <span class="viewseg" role="group" aria-label="보기"><button type="button" id="v-detail" aria-pressed="true">카드</button><button type="button" id="v-compact" aria-pressed="false">표</button></span>
         </span>
       </div>
     </div>
@@ -822,6 +962,13 @@ html:is(:lang(ja),:lang(zh)) *{word-break:normal!important;line-break:strict}
   </div>
 </footer>
 </main>
+<div class="drawer" id="drawer" hidden>
+  <div class="dr-bg" data-close></div>
+  <div class="dr-panel" role="dialog" aria-modal="true" aria-labelledby="dr-title">
+    <div class="dr-head"><p class="dr-k">모델 상세</p><button type="button" class="dr-x" id="dr-x" data-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dr-body" id="dr-body"></div>
+  </div>
+</div>
 <button type="button" class="to-top" id="to-top" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script id="vla-data" type="application/json">__DATA__</script>
@@ -911,8 +1058,9 @@ function pipeline(m){
   b.push({k: "out", t: outLabel(m)});
   return b;
 }
-function diagram(m, W){
+function diagram(m, W, compact){
   W = W || 300;
+  if (compact) return diagramC(m, W);
   const bx = 8, bw = W - 16, inner = bw - 20;
   let y = 6; const parts = [];
   const blocks = pipeline(m);
@@ -937,6 +1085,24 @@ function diagram(m, W){
   });
   const H = y + 6;
   return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + T("{0} 구조도", esc(shortName(m.name).s)) + '">' + parts.join("") + "</svg>";
+}
+
+/* 카드 앞면용 짧은 구조도: 블록마다 한 줄(색이 블록 종류), 넘치는 글자는 말줄임, 전체 이름은 title로 */
+function diagramC(m, W){
+  const bx = 8, bw = W - 16, inner = bw - 20, h = 26, gap = 9;
+  let y = 6; const parts = [];
+  const blocks = pipeline(m);
+  cv.font = "600 12px " + FONT;
+  const fit = t => { if (cv.measureText(t).width <= inner) return t; let a = 0, b = t.length; while (a < b){ const c = (a + b + 1) >> 1; if (cv.measureText(t.slice(0, c) + "…").width <= inner) a = c; else b = c - 1; } return t.slice(0, a).trimEnd() + "…"; };
+  blocks.forEach((b, i) => {
+    const full = tx(b.t), cls = "blk" + (b.k === "in" ? " blk-in" : "") + (b.k === "out" ? " blk-out" : "");
+    parts.push('<g class="k-' + b.k + '"><title>' + esc(KIND[b.k] + " · " + full) + '</title><rect class="' + cls + '" x="' + bx + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="2"/>' +
+      (b.k !== "in" && b.k !== "out" ? '<rect x="' + bx + '" y="' + y + '" width="4" height="' + h + '" fill="var(--kc)"/>' : "") +
+      '<text class="bl bl-c" x="' + (bx + 12) + '" y="' + (y + 17) + '">' + esc(fit(full)) + "</text></g>");
+    y += h;
+    if (i < blocks.length - 1){ const cx = W / 2; parts.push('<path class="arr" d="M' + cx + " " + y + "V" + (y + gap) + '"/>'); y += gap; }
+  });
+  return '<svg viewBox="0 0 ' + W + " " + (y + 6) + '" preserveAspectRatio="xMidYMin meet" role="img" aria-label="' + T("{0} 구조도", esc(shortName(m.name).s)) + '">' + parts.join("") + "</svg>";
 }
 
 /* ---------- helpers for cards ---------- */
@@ -966,7 +1132,7 @@ function openPill(m){
 }
 const RLC = {"사용": "u", "일부": "p", "미사용": "n", "미공개": "x"};
 const usesRL = m => m.rl === "사용" || m.rl === "일부";
-function rlPill(m){ return '<span class="rlp ' + RLC[m.rl] + '">' + esc(m.rl) + "</span>"; }
+function rlPill(m){ return usesRL(m) ? '<span class="rlp ' + RLC[m.rl] + '">' + esc(m.rl) + "</span>" : '<span class="nil">' + esc(m.rl) + "</span>"; }
 function rlCell(m){ return rlPill(m) + (usesRL(m) ? ' <span class="famtag">' + esc(m.rlcat) + "</span>" : "") + '<span class="clamp rlw">' + esc(m.rlwhere) + "</span>"; }
 function famTag(m){ return (m.fam === "없음" || m.fam === "미공개") ? "" : '<span class="famtag">' + esc(m.fam) + "</span>"; }
 const ext = (u, inner, cls, tip) => '<a' + (cls ? ' class="' + cls + '"' : "") + (tip ? ' title="' + esc(tip) + '"' : "") + ' href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + "</a>";
@@ -1015,15 +1181,46 @@ const BDESC = {"베이스 속도·자세 직접 출력": T("정책 행동에 베
   "전신 관절·자세 직접 출력": T("모방학습 정책이 다리 관절·발 자세까지 직접 낸다"),
   "계획·최적화로 이동 결정": T("학습 정책 대신 최적화나 world model 계획이 베이스 이동을 정한다"),
   "형식 미기재": T("베이스를 움직이지만 명령 형식을 밝히지 않았다")};
-const isMobile = m => m.base.types.some(t => t !== "고정");
 function basePills(m){
   const ts = m.base.types.filter(t => t !== "고정");
-  if (!ts.length) return '<span class="bp fx">' + T('고정') + '</span>';
+  if (!ts.length) return '<span class="nil">' + T('고정') + '</span>';
   return ts.map(t => '<span class="bp' + (t === "시뮬 전용" ? " sim" : "") + '">' + esc(t) + "</span>").join("");
 }
 function baseCell(m){ return basePills(m) + (m.base.cat ? '<span class="famtag" style="margin-left:0">' + esc(m.base.cat) + "</span>" : "") + '<span class="clamp rlw">' + esc(m.base.how) + "</span>"; }
 function baseText(m){ const ts = m.base.types.filter(t => t !== "고정"); return (ts.length ? ts.map(tx).join("·") + (m.base.cat ? " (" + tx(m.base.cat) + ")" : "") : tx("고정")) + " · " + tx(m.base.how); }
+// 카드 앞면: 짧은 구조도, 이름·기관·연월·가중치 공개 상태, 계측 4칸, 두 줄 요약, 버튼 3개. 나머지는 상세 드로어로 옮겼다
+const NIL = '<span class="nil">—</span>';
+const nilIf = (v, more) => (isNA(v) || (more || []).includes(v)) ? NIL : esc(v);
+const sizeT = m => m.pb == null ? NIL : (m.pb >= 1 ? fmt(m.pb, m.pb >= 10 ? 0 : 1) + "B" : fmt(m.pb * 1000, 0) + "M");
+// 추론 장치·속도 원문에서 첫 속도 값(Hz·ms·초·FPS)만 뽑아 보여 준다. 없으면 제어 주기, 그것도 없으면 —
+function speedT(m){
+  const s = String(m.infer || ""), r = /(\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?)\s*(Hz|ms|초|FPS|it\/s|s\b)/.exec(isNA(s) ? "" : s);
+  if (r) return '<span class="mono" title="' + esc(s) + '">' + r[1].replace(/\s+/g, "") + " " + (r[2] === "초" ? "s" : r[2]) + "</span>";
+  if (!isNA(m.hz)){ const h = /(\d+(?:\.\d+)?(?:\s*[–-]\s*\d+(?:\.\d+)?)?)\s*Hz/.exec(m.hz); if (h) return '<span class="mono" title="' + esc(m.hz) + '">' + h[1].replace(/\s+/g, "") + " Hz</span><small>" + T("제어") + "</small>"; }
+  return NIL;
+}
+function openDot(m){
+  if (m.open === "예") return '<span class="od ok">' + T('가중치 공개') + '</span>';
+  if (m.open === "일부") return '<span class="od part">' + T('가중치 일부 공개') + '</span>';
+  if (m.open === "아니오") return '<span class="od no">' + T('비공개') + '</span>';
+  return '<span class="od na">' + T('공개 여부 미확인') + '</span>';
+}
 function card(m){
+  const nm = shortName(m.name), p = m.paper;
+  const cell = (k, v) => "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>";
+  return '<article class="card" id="m-' + m.id + '" data-id="' + m.id + '">' +
+    '<figure class="fig">' + diagram(m, 300, true) + "</figure>" +
+    '<div class="cb"><header class="ch"><h3><a href="#m-' + m.id + '">' + esc(nm.s) + "</a></h3>" +
+    '<p class="by">' + esc(m.org) + ' · <span class="mono">' + esc(m.date) + "</span></p>" +
+    '<p class="st">' + openDot(m) + '<span class="sep">' + esc(m.type) + "</span>" + '<span class="sep">' + esc(m.group) + "</span></p></header>" +
+    '<dl class="kv">' + cell(T("파라미터"), '<span class="mono">' + sizeT(m) + "</span>") + cell(T("액션 헤드"), nilIf(m.hk)) + cell(T("추론 속도"), speedT(m)) +
+    cell(T("내 장치"), '<span class="fitline" data-fit="' + m.id + '"></span>') + "</dl>" +
+    '<p class="sum">' + esc(m.summary) + "</p>" +
+    '<div class="acts"><button type="button" class="mb pri" data-open="' + m.id + '">' + T("상세 보기") + '</button><button type="button" class="mb" data-cmp="add" data-id="' + m.id + '" aria-pressed="false">' + T("비교 담기") + "</button>" +
+    (p.u ? ext(p.u, esc(p.k) + " ↗", "mb") : "") + "</div></div></article>";
+}
+
+function drawerHtml(m){
   const nm = shortName(m.name);
   const spec = [
     [T("규모"), esc(m.params)],
@@ -1037,7 +1234,7 @@ function card(m){
     [T("강화학습"), rlCell(m)],
     [T("추론 장치·속도"), '<span class="clamp">' + esc(m.infer || "미공개") + "</span>"],
     [T("추론 메모리"), esc(m.mem || "미공개") + wBadge(m)],
-    [T("내 장치 추정"), '<span class="fitline" data-fit="' + m.id + '"></span>']
+    [T("내 장치 추정"), '<span class="fitline full" data-fit="' + m.id + '">' + (FIT[m.id] ? fitLine(FIT[m.id]) : "") + "</span>"]
   ];
   const more = [
     [T("태스크·평가"), m.tasks], [T("로봇"), m.robots], [T("사전학습"), [m.pre_hw, m.pre_time, m.pre_steps].filter(v => !isNA(v)).map(tx).join(" · ") || "미공개"],
@@ -1047,9 +1244,8 @@ function card(m){
     [T("강화학습"), tx(m.rl) + (usesRL(m) ? " · " + tx(m.rlcat) : "") + " · " + tx(m.rlwhere)], [T("강화학습 근거"), m.rlsrc], [T("베이스 제어"), baseText(m)],
     [T("추론 전체"), m.infer], [T("실행 위치"), m.dep || "미공개"], [T("구조 원문 요약"), m.backbone_text], [T("핵심 특징"), m.feature], [T("비고"), m.note], [T("검증"), m.verify]
   ];
-  return '<article class="card" id="m-' + m.id + '" data-id="' + m.id + '">' +
-    '<figure class="fig">' + diagram(m) + "<figcaption>" + T("구조 요약 · ") + esc(m.hk) + (usesRL(m) ? " · RL: " + esc(m.rlcat) : "") + "</figcaption></figure>" +
-    '<div class="cb"><header class="ch"><h3><a href="#m-' + m.id + '">' + esc(nm.s) + "</a></h3>" + (nm.full ? '<p class="full">' + esc(nm.full) + "</p>" : "") +
+  return '<figure class="fig dr-fig">' + diagram(m, 380) + "<figcaption>" + T("구조 요약 · ") + esc(m.hk) + (usesRL(m) ? " · RL: " + esc(m.rlcat) : "") + "</figcaption></figure>" +
+    '<div class="cb"><header class="ch"><h2 id="dr-title">' + esc(nm.s) + "</h2>" + (nm.full ? '<p class="full">' + esc(nm.full) + "</p>" : "") +
     '<p class="by">' + esc(m.org) + " · " + esc(m.date) + "</p>" +
     '<div class="pills"><span class="pill type">' + esc(m.type) + '</span><span class="pill">' + esc(m.group) + "</span>" + openPill(m) +
     (String(m.arch).includes(T("비트랜스포머")) ? '<span class="pill cmp">' + T('비교용 비트랜스포머') + '</span>' : "") + "</div></header>" +
@@ -1060,24 +1256,35 @@ function card(m){
     '<div class="acts"><button type="button" class="mb" data-cmp="a" data-id="' + m.id + T('">비교 A') + '</button><button type="button" class="mb" data-cmp="b" data-id="' + m.id + T('">비교 B') + '</button>' +
     (m.pb != null ? '<button type="button" class="mb" data-calc="' + m.id + T('">메모리 계산') + '</button>' : "") +
     paperBtns(m) + '<a class="mb" href="m/' + m.id + '/">' + T("모델 페이지") + "</a></div>" +
-    '<details class="more"><summary>' + T('자세히') + '</summary><dl class="spec">' + more.filter(r => r[1] != null && r[1] !== "").map(r => "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl></details>" +
-    "</div></article>";
+    '<h3 class="dr-sub">' + T('세부 사양') + '</h3><dl class="spec">' + more.filter(r => r[1] != null && r[1] !== "").map(r => "<dt>" + r[0] + "</dt><dd>" + (isNA(r[1]) ? '<span class="nil">' + esc(r[1]) + "</span>" : esc(r[1])) + "</dd>").join("") + "</dl>" +
+    "</div>";
 }
 
 /* ---------- hero ---------- */
-const nLLM = D.filter(m => m.fam !== "없음" && m.fam !== "미공개").length;
-const nInf = D.filter(hasInfer).length;
-const nMem = D.filter(m => m.mem).length;
-const nRL = D.filter(m => m.rl === "사용" || m.rl === "일부").length;
-const nPaper = D.filter(m => m.paper.k === "논문").length;
-const nMob = D.filter(isMobile).length;
-document.getElementById("stats").innerHTML = [[D.length, T("모델")], [nPaper, T("논문 링크")], [nLLM, T("백본 LLM 확인")], [nInf, T("추론 장치·속도 공개")], [nMem, T("추론 메모리 보고")], [nRL, T("강화학습 사용·일부")], [nMob, T("모바일 베이스 제어")]]
-  .map(x => '<li><b class="mono" data-count="' + x[0] + '">' + x[0] + "</b>" + x[1] + "</li>").join("");
+document.getElementById("hero-n").textContent = T("모델 {0}종", D.length);
+document.getElementById("cta-gal").textContent = T("갤러리 {0}종 보기", D.length);
+const isMobile = m => m.base.types.some(t => t !== "고정");
 const STRIP = ["rt-2","openvla","pi0","gr00t-n1","figure-helix","navila","dreamzero"];
 document.getElementById("strip").innerHTML = STRIP.map(id => {
   const m = byId[id]; if (!m) return "";
   return '<a class="mini" href="#m-' + id + '"><div class="fig">' + diagram(m) + "</div><span>" + esc(shortName(m.name).s) + "<small>" + esc(m.date) + " · " + esc(m.params.split(/[;(]/)[0].trim()) + "</small></span></a>";
 }).join("");
+/* 히어로 오른쪽: 대표 모델 3종 구조도 탭 */
+const PV = ["rt-2","pi0","gr00t-n1-7"].filter(id => byId[id]);
+const pvTabs = document.getElementById("pv-tabs");
+pvTabs.innerHTML = PV.map((id, i) => '<button type="button" role="tab" id="pv-t-' + id + '" aria-controls="pv-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i ? -1 : 0) + '" data-pv="' + id + '">' + esc(shortName(byId[id].name).s) + "<small>" + esc(byId[id].date) + "</small></button>").join("");
+let pvCur = PV[0];
+function renderPv(){
+  const m = byId[pvCur];
+  document.getElementById("pv-fig").innerHTML = diagram(m, 340);
+  document.getElementById("pv-meta").innerHTML = [[T("파라미터"), '<span class="mono">' + sizeT(m) + "</span>"], [T("액션 헤드"), nilIf(m.hk)], [T("추론 속도"), speedT(m)]].map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("") +
+    '<div class="pv-go"><a href="#m-' + m.id + '">' + T("상세 사양 →") + "</a></div>";
+  document.getElementById("pv-panel").setAttribute("aria-labelledby", "pv-t-" + m.id);
+  pvTabs.querySelectorAll("[data-pv]").forEach(b => { const on = b.dataset.pv === pvCur; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+}
+pvTabs.addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (!b) return; pvCur = b.dataset.pv; renderPv(); });
+pvTabs.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const i = (PV.indexOf(pvCur) + (e.key === "ArrowRight" ? 1 : PV.length - 1)) % PV.length; pvCur = PV[i]; renderPv(); pvTabs.querySelector('[data-pv="' + pvCur + '"]').focus(); });
+renderPv();
 document.getElementById("legend").innerHTML = [["in",T("입력")],["vis",T("비전 인코더")],["txt",T("텍스트·토큰 인코더")],["llm",T("백본 LLM·VLM")],["pol",T("정책 트랜스포머")],["head",T("액션 헤드")],["world","영상 world model"],["ctrl",T("저수준 제어기")]]
   .map(k => '<li class="k-' + k[0] + '"><span class="sw' + (k[0] === "in" ? " in" : "") + '"></span>' + esc(k[1]) + "</li>").join("");
 
@@ -1583,6 +1790,8 @@ function flip(mutate){
 function renderGallery(){
   const list = D.filter(match).sort(SORTS[st.sort]);
   document.getElementById("f-count").textContent = T("{0}개 모델 / 전체 {1}", list.length, D.length);
+  const nAdv = ["type","year","size","inf","rl","fit","base","paper"].filter(k => st[k]).length;
+  document.getElementById("f-adv-n").textContent = nAdv ? String(nAdv) : "";
   document.getElementById("empty").hidden = list.length > 0;
   const compact = st.view === "compact";
   grid.hidden = compact; document.getElementById("compact").hidden = !compact || !list.length;
@@ -1595,7 +1804,7 @@ function renderGallery(){
   } else {
     document.getElementById("ctable").innerHTML = '<colgroup><col style="width:150px"><col style="width:84px"><col style="width:176px"><col style="width:130px"><col style="width:150px"><col style="width:170px"><col style="width:120px"><col style="width:190px"><col style="width:220px"><col style="width:146px"><col style="width:170px"><col style="width:176px"></colgroup>' +
       "<thead><tr><th>" + T("모델") + "</th><th>" + T("발표") + "</th><th>" + T("논문") + "</th><th>" + T("분류") + "</th><th>" + T("파라미터") + "</th><th>" + T("백본 LLM") + "</th><th>" + T("액션 헤드") + "</th><th>" + T("사전학습 GPU·기간") + "</th><th>" + T("추론 장치·속도") + "</th><th>" + T("추론 메모리") + "</th><th>" + T("강화학습") + "</th><th>" + T("베이스") + "</th></tr></thead><tbody>" +
-      list.map(m => '<tr><td><a href="#m-' + m.id + '" data-open="' + m.id + '">' + esc(shortName(m.name).s) + '</a></td><td class="num">' + esc(m.date) + "</td><td>" + paperCell(m) + "</td><td>" + esc(m.group) + '</td><td><span class="c2">' + esc(m.params.split(";")[0]) + '</span></td><td><span class="c2">' + esc(m.llm) +
+      list.map(m => '<tr><td><a href="#m-' + m.id + '">' + esc(shortName(m.name).s) + '</a></td><td class="num">' + esc(m.date) + "</td><td>" + paperCell(m) + "</td><td>" + esc(m.group) + '</td><td><span class="c2">' + esc(m.params.split(";")[0]) + '</span></td><td><span class="c2">' + esc(m.llm) +
         "</span></td><td>" + esc(m.hk) + '</td><td><span class="c2">' + esc(preText(m)) + '</span></td><td><span class="c2">' + esc(m.infer || "미공개") + '</span></td><td><span class="c2">' + esc(m.mem || "미공개") + '</span></td><td>' + rlPill(m) + (usesRL(m) ? '<span class="c2" style="margin-top:3px;font-size:12.5px;color:var(--ink-2)">' + esc(m.rlcat) + "</span>" : "") + "</td><td>" + basePills(m) + (m.base.cat ? '<span class="c2" style="margin-top:3px;font-size:12.5px;color:var(--ink-2)">' + esc(m.base.cat) + "</span>" : "") + "</td></tr>").join("") + "</tbody>";
   }
 }
@@ -1686,6 +1895,13 @@ function fitLine(r){
   if (r.v === "oom") return '<span class="vd oom">' + T('메모리 부족') + '</span> ' + T("필요 약 {0} GB", fmt(r.mem, 0));
   return '<span class="vd ' + r.v + '">' + VDL[r.v] + "</span> " + T("약 {0} Hz", hzT(r.hz)) + " · " + fmt(r.mem, 1) + " GB · " + (r.basis === T("추정") ? T("추정") : r.basis);
 }
+// 카드 계측 칸용 짧은 판정: 판정 + 속도(또는 필요 메모리)
+function fitShort(r){
+  if (!r) return "";
+  if (r.v === "na") return '<span class="nil" title="' + esc(r.why || "") + '">' + T('판정 불가') + "</span>";
+  if (r.v === "oom") return '<span class="vd oom">' + T('메모리 부족') + '</span><small class="mono">' + fmt(r.mem, 0) + " GB</small>";
+  return '<span class="vd ' + r.v + '">' + VDL[r.v] + '</span><small class="mono">' + T("약 {0} Hz", hzT(r.hz)) + "</small>";
+}
 const TIERORD = ["임베디드","노트북","데스크톱","워크스테이션","데이터센터"];
 fitDev.innerHTML = TIERORD.map(t => { const ds = DEVICES.filter(d => d.tier === t); if (!ds.length) return "";
   return '<optgroup label="' + esc(t) + '">' + ds.map(d => '<option value="' + d.id + '">' + esc(d.name) + " · " + d.mem_gb + " GB</option>").join("") + "</optgroup>"; }).join("") +
@@ -1714,7 +1930,7 @@ function renderFit(){
     na.map(m => '<a class="mchip" href="#m-' + m.id + '">' + esc(shortName(m.name).s) + "</a>").join("") + "</div>";
   document.getElementById("fit-go").addEventListener("click", () => { document.getElementById("f-fit").value = "ok"; st.fit = "ok"; if (st.view === "compact") setView("compact"); else renderGallery(); go("gallery"); });
   if (prevK.length) document.querySelectorAll("#fit-sum .k").forEach((k, i) => tween(k, prevK[i], +k.dataset.v, v => fmt(v, 0)));
-  document.querySelectorAll(".fitline").forEach(el => { el.innerHTML = fitLine(FIT[el.dataset.fit]); });
+  document.querySelectorAll(".fitline").forEach(el => { el.innerHTML = el.classList.contains("full") ? fitLine(FIT[el.dataset.fit]) : fitShort(FIT[el.dataset.fit]); });
   document.getElementById("f-fit-dev").textContent = "· " + dev.name + " · " + PREC[b] + " · " + thr + " Hz";
   document.getElementById("fit-note").textContent = T("추정 방법: 메모리는 파라미터 × 정밀도 바이트에 1 GB와 파라미터 1B당 0.3 GB(활성값·KV 캐시·비전 인코더)를 더했고, Jetson은 CPU와 메모리를 나눠 쓰므로 75%만 쓸 수 있다고 봤습니다. 속도는 가중치를 메모리에서 한 번 읽는 시간과 연산 시간 중 큰 쪽(roofline)으로 백본 순전파 1회, 토큰 디코딩, 디노이징 횟수를 더해 계산했습니다. 실측이 있는 모델({0}개)은 가장 가까운 장치의 실측값을 두 장치의 추정 비율로 환산했습니다. TensorRT·torch.compile·양자화 커널 같은 최적화 여부에 따라 실제 속도는 2배 넘게 달라질 수 있고, int8·int4는 그 정밀도로 돌릴 수 있는 공개 구현이 있다는 전제입니다.", new Set(ANCHORS.map(a => a[0])).size);
   if (st.fit) renderGallery();
@@ -1802,9 +2018,52 @@ function renderTune(){
 document.getElementById("tune-form").addEventListener("submit", e => e.preventDefault());
 renderTune();
 
+/* 히어로 장치 바: 장치를 바꾸면 bf16·5 Hz 이상 실행 가능 수와 LoRA(1장·3일 이내) 학습 가능 수를 바로 센다 */
+const pvDev = document.getElementById("pv-dev");
+pvDev.innerHTML = fitDev.innerHTML; pvDev.querySelector('option[value="custom"]').parentElement.remove();
+pvDev.value = DEVBY[fitState.dev] ? fitState.dev : "rtx-4090";
+function renderPvDev(){
+  const dev = DEVBY[pvDev.value];
+  const nRun = D.filter(m => fitOf(m, dev, 2, 5).v === "ok").length, nTune = D.filter(m => tuneOf(m, dev, 1, "lora", "n", 72).v === "ok").length;
+  document.getElementById("pv-run").innerHTML = T("5 Hz 이상 실행 <b>{0}</b>개", nRun) + " →";
+  document.getElementById("pv-tune").innerHTML = T("LoRA 학습 <b>{0}</b>개", nTune) + " →";
+}
+pvDev.addEventListener("change", renderPvDev);
+document.getElementById("pv-form").addEventListener("submit", e => e.preventDefault());
+document.getElementById("pv-run").addEventListener("click", e => { e.preventDefault(); fitDev.value = pvDev.value; fitPrec.value = "2"; fitHz.value = "5"; renderFit(); go("fit"); });
+document.getElementById("pv-tune").addEventListener("click", e => { e.preventDefault(); tuneDev.value = pvDev.value; tuneN.value = "1"; tuneM.value = "lora"; tuneBs.value = "n"; tuneH.value = "72"; renderTune(); go("tune"); });
+renderPvDev();
+
+/* ---------- 상세 드로어: #m-<id>로 열고, 닫으면 #gallery로 돌아간다 ---------- */
+const drawer = document.getElementById("drawer"), drBody = document.getElementById("dr-body");
+let drId = null, drFrom = null;
+function openDrawer(id){
+  const m = byId[id]; if (!m) return;
+  if (drawer.hidden) drFrom = document.activeElement;
+  drId = id; drBody.innerHTML = drawerHtml(m); drBody.scrollTop = 0;
+  drawer.hidden = false; root.classList.add("dr-open");
+  if (MOTION) drawer.querySelector(".dr-panel").animate([{transform: "translateX(24px)", opacity: 0}, {transform: "none", opacity: 1}], {duration: 220, easing: EASE});
+  document.getElementById("dr-x").focus({preventScroll: true});
+}
+function closeDrawer(fromRoute){
+  if (drawer.hidden) return;
+  drawer.hidden = true; root.classList.remove("dr-open");
+  if (!fromRoute && location.hash.startsWith("#m-")) history.replaceState(null, "", "#gallery");
+  if (drFrom && drFrom.focus && document.contains(drFrom)) drFrom.focus({preventScroll: true});
+  drId = null;
+}
+drawer.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeDrawer(); });
+document.addEventListener("keydown", e => {
+  if (drawer.hidden) return;
+  if (e.key === "Escape"){ closeDrawer(); return; }
+  if (e.key === "Tab"){ const f = [...drawer.querySelectorAll('a[href],button,select,input,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a){ e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z){ e.preventDefault(); a.focus(); } }
+});
 function goCard(id, jump){
-  if (st.view === "compact") setView("detail");
   const el = cardEl[id]; if (!el) return;
+  openDrawer(id);
+  if (st.view === "compact") return;
   if (el.hidden){ document.getElementById("f-reset").click(); }
   // 화면 밖 카드는 높이를 어림값으로 두므로(content-visibility) 도착한 뒤 실제 위치로 다시 맞춘다
   const settle = () => { let n = 0; const fix = () => { const d = el.getBoundingClientRect().top - 60; if (Math.abs(d) > 3) scrollBy({top: d, behavior: "instant"}); if (++n < 12) requestAnimationFrame(fix); }; requestAnimationFrame(fix); };
@@ -1815,19 +2074,31 @@ function goCard(id, jump){
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
   el.addEventListener("animationend", function f(e){ if (e.target === el){ el.classList.remove("flash"); el.removeEventListener("animationend", f); } });
 }
+let cmpQ = [];
+function markCmp(){ grid.querySelectorAll('[data-cmp="add"]').forEach(b => { const on = cmpQ.includes(b.dataset.id); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? T("담김 · 하나 더 고르기") : T("비교 담기"); }); }
 document.addEventListener("click", e => {
   const a = e.target.closest('a[href^="#m-"]');
   if (a){ e.preventDefault(); const id = a.getAttribute("href").slice(3); if (location.hash === "#m-" + id) goCard(id); else location.hash = "m-" + id; return; }
+  const o = e.target.closest("[data-open]");
+  if (o){ const id = o.dataset.open; if (location.hash === "#m-" + id) goCard(id, true); else location.hash = "m-" + id; return; }
   const c = e.target.closest("[data-cmp]");
-  if (c){ (c.dataset.cmp === "a" ? selA : selB).value = c.dataset.id; renderCompare(); go("compare"); return; }
+  if (c && c.dataset.cmp === "add"){
+    // 비교 담기: 두 개가 모이면 비교 페이지로 간다. 하나만 담겼으면 버튼에 표시만 한다
+    const id = c.dataset.id; cmpQ = cmpQ.filter(x => x !== id); if (c.getAttribute("aria-pressed") === "true") { markCmp(); return; } cmpQ.push(id);
+    if (cmpQ.length >= 2){ selA.value = cmpQ[0]; selB.value = cmpQ[1]; cmpQ = []; markCmp(); renderCompare(); go("compare"); } else markCmp();
+    return;
+  }
+  if (c){ closeDrawer(true); (c.dataset.cmp === "a" ? selA : selB).value = c.dataset.id; renderCompare(); go("compare"); return; }
   const k = e.target.closest("[data-calc]");
-  if (k){ calcSel.value = k.dataset.calc; calcIn.value = ""; renderCalc(); go("calc"); }
+  if (k){ closeDrawer(true); calcSel.value = k.dataset.calc; calcIn.value = ""; renderCalc(); go("calc"); }
 });
 
 /* re-draw diagrams once web fonts are in, so wrapped labels use the final metrics */
 if (document.fonts && document.fonts.ready){
   document.fonts.ready.then(() => {
-    grid.querySelectorAll(".card").forEach(el => { const fig = el.querySelector(".fig"); const cap = fig.querySelector("figcaption"); fig.innerHTML = diagram(byId[el.dataset.id]) + cap.outerHTML; });
+    grid.querySelectorAll(".card").forEach(el => { el.querySelector(".fig").innerHTML = diagram(byId[el.dataset.id], 300, true); });
+    renderPv();
+    if (drId){ const f = drBody.querySelector(".dr-fig"); const cap = f.querySelector("figcaption"); f.innerHTML = diagram(byId[drId], 380) + cap.outerHTML; }
     document.querySelectorAll("#strip .mini").forEach((a, i) => { a.querySelector(".fig").innerHTML = diagram(byId[STRIP[i]]); });
     renderCompare();
   });
@@ -1862,6 +2133,7 @@ function route(){
   closeNav();
   document.title = page === "home" ? BASE_TITLE : PBY[page][1] + " · " + BASE_TITLE;
   if (h.startsWith("m-")){ goCard(h.slice(2), changed); return; }
+  closeDrawer(true);
   if (!changed || first) return;
   scrollTo({top: 0, behavior: "instant"});
   const el = page === "home" ? document.querySelector(".hero") : document.getElementById(page);
