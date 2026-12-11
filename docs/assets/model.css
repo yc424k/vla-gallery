@@ -1,26 +1,26 @@
 :root{
-  --bg:#F2F3EF; --surface:#FFFFFF; --sunk:#E9EBE6; --ink:#15181A; --ink-2:#535B61; --ink-3:#7A8389; --line:#D3D7D1; --grid:rgba(21,24,26,.06);
-  --focus:#2E58D0; --accent:#2E58D0;
-  --k-in:#6A737A; --k-vis:#0B8478; --k-txt:#6F7C88; --k-llm:#2E58D0; --k-pol:#7748C6; --k-head:#C8561F; --k-world:#B4366F; --k-ctrl:#2A8042; --k-out:#15181A;
-  --good:#2A7A3E; --warn:#A16A0F; --bad:#B0372B;
-  --f-llama:#2F69B3; --f-gemma:#138276; --f-qwen:#6B4CC0; --f-intern:#B85A24; --f-smol:#AE3A75; --f-google:#5D6A74; --f-etc:#7D868C; --on-fill:#FFFFFF;
-  --font-display:"Hahmlet","Noto Serif KR","Hiragino Mincho ProN","Noto Serif JP","Songti SC","Noto Serif SC",Georgia,serif;
+  --bg:#F4F5F2; --surface:#FFFFFF; --sunk:#EBEDEA; --ink:#111315; --ink-2:#4D545A; --ink-3:#737B81; --line:#D3D7D6; --grid:rgba(17,19,21,.055);
+  --focus:#1438A6; --accent:#1438A6; --on-accent:#FFFFFF;
+  --k-in:#6B7278; --k-vis:#2F756D; --k-txt:#6C7680; --k-llm:#4A5F86; --k-pol:#685A92; --k-head:#9E5D3A; --k-world:#924C69; --k-ctrl:#47704F; --k-out:#111315;
+  --good:#2A7240; --warn:#9A6514; --bad:#A8382D;
+  --f-llama:#3D6299; --f-gemma:#2A7A70; --f-qwen:#65529E; --f-intern:#A35F33; --f-smol:#97476F; --f-google:#5D6A74; --f-etc:#7D868C; --on-fill:#FFFFFF;
+  --font-display:"Space Grotesk","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --font-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP","Yu Gothic","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --font-data:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0F1112; --surface:#16191B; --sunk:#1D2124; --ink:#E6E8E4; --ink-2:#A3AAAF; --ink-3:#7F888D; --line:#2B3135; --grid:rgba(230,232,228,.055);
-  --focus:#7C9DFF; --accent:#7C9DFF;
-  --k-in:#8C959B; --k-vis:#37B6AA; --k-txt:#98A4AF; --k-llm:#7C9DFF; --k-pol:#AB89F2; --k-head:#EF8653; --k-world:#E46A9F; --k-ctrl:#5BBD76; --k-out:#E6E8E4;
-  --good:#5EC07A; --warn:#E3A43C; --bad:#F06C5F;
-  --f-llama:#6E9DE6; --f-gemma:#3DB5A8; --f-qwen:#A58AF0; --f-intern:#EE9257; --f-smol:#E56BA9; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0F1112;
+  --bg:#0C0E10; --surface:#14171A; --sunk:#1A1E22; --ink:#E6E8E9; --ink-2:#A1A8AE; --ink-3:#7B848A; --line:#282E33; --grid:rgba(230,232,233,.05);
+  --focus:#7C98F2; --accent:#7C98F2; --on-accent:#0C0E10;
+  --k-in:#8A9298; --k-vis:#62A69C; --k-txt:#96A0A9; --k-llm:#8C9DC2; --k-pol:#A598C8; --k-head:#CC9070; --k-world:#C58599; --k-ctrl:#7FA988; --k-out:#E6E8E9;
+  --good:#63B57D; --warn:#D9A246; --bad:#E7766A;
+  --f-llama:#7C9CD2; --f-gemma:#55AA9F; --f-qwen:#A391D6; --f-intern:#D99566; --f-smol:#D07FA6; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0C0E10;
   color-scheme:dark }}
 :root[data-theme="dark"]{
-  --bg:#0F1112; --surface:#16191B; --sunk:#1D2124; --ink:#E6E8E4; --ink-2:#A3AAAF; --ink-3:#7F888D; --line:#2B3135; --grid:rgba(230,232,228,.055);
-  --focus:#7C9DFF; --accent:#7C9DFF;
-  --k-in:#8C959B; --k-vis:#37B6AA; --k-txt:#98A4AF; --k-llm:#7C9DFF; --k-pol:#AB89F2; --k-head:#EF8653; --k-world:#E46A9F; --k-ctrl:#5BBD76; --k-out:#E6E8E4;
-  --good:#5EC07A; --warn:#E3A43C; --bad:#F06C5F;
-  --f-llama:#6E9DE6; --f-gemma:#3DB5A8; --f-qwen:#A58AF0; --f-intern:#EE9257; --f-smol:#E56BA9; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0F1112;
+  --bg:#0C0E10; --surface:#14171A; --sunk:#1A1E22; --ink:#E6E8E9; --ink-2:#A1A8AE; --ink-3:#7B848A; --line:#282E33; --grid:rgba(230,232,233,.05);
+  --focus:#7C98F2; --accent:#7C98F2; --on-accent:#0C0E10;
+  --k-in:#8A9298; --k-vis:#62A69C; --k-txt:#96A0A9; --k-llm:#8C9DC2; --k-pol:#A598C8; --k-head:#CC9070; --k-world:#C58599; --k-ctrl:#7FA988; --k-out:#E6E8E9;
+  --good:#63B57D; --warn:#D9A246; --bad:#E7766A;
+  --f-llama:#7C9CD2; --f-gemma:#55AA9F; --f-qwen:#A391D6; --f-intern:#D99566; --f-smol:#D07FA6; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0C0E10;
   color-scheme:dark }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-body);-webkit-text-size-adjust:100%}
