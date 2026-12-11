@@ -109,6 +109,10 @@
 ## 모델별 페이지 (검색 노출용)
 - 주소: 영어 `/m/<모델 id>/`, 다른 언어 `/<lang>/m/<모델 id>/`(`/ko/m/…` 등), 모델 목록 `/m/`·`/<lang>/m/`. `build/make_pages.py`가 `data.json`에서 JS 없는 정적 HTML로 만든다.
 - 내용: 개요·구조·학습·추론·강화학습·베이스·비고 표, 논문·공식 페이지 링크, 같은 분류 모델, 이전·다음 모델. 페이지마다 canonical·hreflang·Open Graph·JSON-LD(TechArticle·BreadcrumbList)가 들어간다.
+- 머리: 메인 메뉴와 같은 키 컬러 띠·브랜드 마크, 모델 목록·갤러리 링크, 언어 선택, GitHub 링크, 테마 버튼(`localStorage` `vla-theme`를 메인과 함께 쓴다).
+- 2단 머리(820px 미만은 1단): 왼쪽은 이름·기관·분류 태그·데이터시트 사양 셀 4칸(파라미터·액션 헤드·제어 주기·가중치 공개, `spec()`)·요약·버튼, 오른쪽은 JS 없이 보이는 정적 SVG 구조도.
+  - 구조도는 template.html의 `pipeline()`·`diagram()`을 `make_pages.py`로 옮긴 것이다. 둘 중 하나를 고치면 다른 쪽도 같이 고친다.
+  - 글자 줄바꿈은 canvas 대신 글자 폭 표(`CW`, IBM Plex Sans KR과 대체 글꼴 중 큰 폭)로 계산한다. 블록 색은 `--k-*`·`--surface`·`--ink` 변수를 그대로 써서 테마를 따라 바뀐다.
 - 표 항목명과 데이터 값은 갤러리와 같은 번역 사전(`i18n/<lang>.json`)으로 바꾼다. 이 페이지에만 쓰는 문구는 `make_pages.py`의 `PL`에 4개 언어로 있다.
 - 색·글꼴은 template.html의 `:root` 토큰을 가져와 `docs/assets/model.css`에 쓴다.
 - 갤러리 카드의 '모델 페이지' 버튼과 표기 기준의 '모델별 사양 페이지 목록'이 이 페이지로 연결된다.
