@@ -21,7 +21,8 @@
   --k-in:#8A9298; --k-vis:#62A69C; --k-txt:#96A0A9; --k-llm:#8C9DC2; --k-pol:#A598C8; --k-head:#CC9070; --k-world:#C58599; --k-ctrl:#7FA988; --k-out:#E6E8E9;
   --good:#63B57D; --warn:#D9A246; --bad:#E7766A;
   --f-llama:#7C9CD2; --f-gemma:#55AA9F; --f-qwen:#A391D6; --f-intern:#D99566; --f-smol:#D07FA6; --f-google:#93A0AA; --f-etc:#8E979C; --on-fill:#0C0E10;
-  color-scheme:dark }
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font-body);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
 a{color:var(--accent)}
