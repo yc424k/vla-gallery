@@ -505,5 +505,17 @@
  ],
  "open-humanwam": [
   "https://github.com/DAGroup-PKU/HumanNet"
+ ],
+ "xr-1": [
+  "https://github.com/Open-X-Humanoid/XR-1"
+ ],
+ "lda-1b": [
+  "https://github.com/jiangranlv/latent-dynamics-action"
+ ],
+ "openflyv2": [
+  "https://github.com/SHAILAB-IPEC/OpenFlyV2"
+ ],
+ "psi0-1": [
+  "https://github.com/physical-superintelligence-lab/Psi01-ImgWM"
  ]
 }

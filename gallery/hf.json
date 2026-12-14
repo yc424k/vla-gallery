@@ -401,5 +401,19 @@
   "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-Base",
   "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-RoboTwin",
   "https://huggingface.co/DAGroup-PKU/HumanWAM-Vanilla-Exploration"
+ ],
+ "xr-1": [
+  "https://huggingface.co/X-Humanoid/XR-1-Stage2",
+  "https://huggingface.co/X-Humanoid/XR-1-Stage1-UVMC"
+ ],
+ "lda-1b": [
+  "https://huggingface.co/Wayer2/LDA-pretrain",
+  "https://huggingface.co/Wayer2/LDA-robocasa"
+ ],
+ "openflyv2": [
+  "https://huggingface.co/IPEC-COMMUNITY/AeroBrain"
+ ],
+ "psi0-1": [
+  "https://huggingface.co/USC-PSI-Lab/psix-model"
  ]
 }
