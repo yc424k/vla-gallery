@@ -10947,5 +10947,530 @@ null
 "url": "https://arxiv.org/html/2612.06431"
 }
 ]
+},
+{
+"row": {
+"모델": "Helix 2.5",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "휴머노이드 전신 로코매니퓰레이션(가정: 거실 정리·수건 개기·침대 정리)",
+"발표": "2026-09",
+"기관": "Figure AI",
+"가중치 공개": "아니오",
+"아키텍처": "미공개(신경망 구조·계층 구성 미기재)",
+"백본·액션 표현": "미공개; 사전학습된 VLM에서 시작한 Helix 02와 달리 무작위 초기화에서 Index(사람 행동 영상)만으로 사전학습한 단일 파운데이션 모델 → 과제 지정 로봇 데이터로 행동별 파인튜닝(과제마다 고정 체크포인트 1개) → 보행·자세 변경·양손 조작을 포함한 전신 행동; 입력·액션 표현·청크·제어 주기 미기재",
+"핵심 특징": "Figure의 사람 행동 데이터셋 Index로 무작위 초기화부터 사전학습한 뒤 거실 정리·수건 개기·침대 정리 세 전신 행동으로 파인튜닝한 휴머노이드 정책이다. 데이터를 전혀 모으지 않은 Bay Area 30가구에서 zero-shot 성공률 56%(Index 사전학습 없이 9%)를 냈고, Index 데이터를 8배까지 늘린 4개 모델로 사람→휴머노이드 전이 스케일링 법칙을 측정했다.",
+"파라미터": "미공개",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "미공개",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개; Helix 학습에 연산 $3.5B 투입 약정만 기재)",
+"파인튜닝 가속기·시간": "가속기·시간 미공개; 행동 3종별 과제 지정 데이터로 파인튜닝(평가 가정·물체 미포함), 대표 Helix 02 행동 대비 과제별 데이터 절반",
+"추론": "미공개(Helix 공식 페이지는 온보드 실시간 제어라고만 기술)",
+"태스크·벤치마크": "처음 보는 Bay Area 30가구 zero-shot(과제당 140회, 부분 점수 없음): 수건 개기 62%(87/140)·거실 장난감 정리 40%(56/140)·침대 정리 67%(94/140), 합산 56%(237/420); 같은 조건에서 Index 사전학습 없이 무작위 초기화 9%(본문) / 8%(그림 합산 35/420, A/B); Helix 02 정책과 같은 성공률을 과제 데이터 절반으로 달성; 표준 벤치마크 없음",
+"로봇·엠바디먼트": "Figure 03(2차, 공식 글 본문에 기종명 미기재) 휴머노이드 전신",
+"데이터 종류": "사람 영상 / 실로봇 데이터(과제 지정용, 수집 방식 미기재)",
+"데이터 규모": "Index 사전학습 총량 미공개(1,000시간당 과제 373종·물체 1,146종·환경 116곳, 현재 초당 약 35분의 사람 경험 생성; 평가 과제 하나가 사전학습 데이터의 1.90% 이하); 과제 지정 로봇 데이터 규모 미공개(대표 Helix 02 행동의 절반)",
+"데이터 시간(h)": null,
+"주요 데이터셋": "Index(Figure 자체 사람 행동 영상 데이터셋, 비공개); 과제 지정 로봇 데이터(비공개)",
+"비고": "공개일 Figure 2026-09-17. 스케일링 법칙: Index 중첩 부분집합 4개(8배 범위)로 모델 크기·하위 학습 고정, 작은 실행만으로 최대 실행의 테스트 손실을 소수 넷째 자리까지 예측(오차는 전 범위 변동의 0.54%). Index는 2026-08-25 공개(앱 26.4만 다운로드·108개국, 영상 1,600만 개 이상); 전작 Project Go-Big(2025-09)은 1인칭 사람 영상만으로 내비게이션 전이. 전작 대비: Figure Helix(2025-02)는 7B 오픈 VLM S2 + 80M S1 상체 제어, Helix 02(2026-01)는 사전학습 VLM 기반 S2·S1 + 10M S0 전신 제어기로 평가 환경에서 모은 데이터로 학습; Helix 2.5는 사전학습 VLM 없이 Index로 처음부터 사전학습하고 처음 보는 가정에서 zero-shot 평가(S0·S1·S2 구성 유지 여부 미기재).",
+"검증": "확인",
+"1차 출처 URL": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+"fields": {
+"v": "미공개",
+"l": "없음(사전학습 VLM 미사용, 무작위 초기화에서 Index로 사전학습)",
+"lb": null,
+"fam": "없음",
+"t": "미공개",
+"h": "미공개",
+"hk": "미공개",
+"ck": "미공개",
+"dep": "미공개(Helix 공식 페이지: 온보드 실시간)",
+"inp": "미공개(카메라 영상 기반, 세부 미기재)",
+"pipe": [
+[
+"in",
+"카메라 영상",
+"입력 세부 미공개"
+],
+[
+"llm",
+"Helix 2.5 파운데이션 모델",
+"Index 사전학습 · 무작위 초기화"
+],
+[
+"head",
+"행동별 파인튜닝",
+"정리·수건·침대 3종 · 형식 미공개"
+],
+[
+"out",
+"Figure 03 전신 보행·조작",
+"출력 형식 미공개"
+]
+],
+"tags": [
+"전신 제어",
+"사람 영상 사전학습",
+"zero-shot 가정 일반화",
+"스케일링 법칙"
+]
+},
+"rl": [
+"미공개",
+"미공개",
+"공식 글에 학습 방식 세부 미기재(Index 사전학습 + 과제 데이터 파인튜닝만 기술, RL 언급 없음; Helix 02의 RL 학습 S0 사용 여부 미기재)",
+null
+],
+"paper": {
+"k": "없음",
+"id": null,
+"t": null,
+"u": null,
+"n": "공식 블로그로만 공개('Helix 2.5: Zero-Shot 30-Home Generalization')"
+},
+"prel": null,
+"base": {
+"types": [
+"휴머노이드 보행"
+],
+"how": "단일 정책이 물체를 찾아 걷고, 자세를 바꿔 손을 뻗고, 침대 주위를 돌며 전신으로 작업(원문 'whole-body'); 보행 명령 형식·하위 전신 제어기 여부 미기재",
+"cat": "형식 미기재"
+},
+"evidence": [
+{
+"field": "발표",
+"quote": "September 17, 2026",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "백본·액션 표현",
+"quote": "Helix 2.5 was itself pretrained from random initialization entirely on Index, unlike Helix 02, which started from a pretrained vision-language model.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "데이터 종류",
+"quote": "we pretrained Helix 2.5 on Index, Figure's global-scale dataset of human behavior.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "핵심 특징",
+"quote": "From that single foundation model, we produced three behaviors: tidying living rooms, folding towels, and making beds.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "In blind evaluations, the policy trained from scratch succeeded on 9% of zero-shot trials. The Index-pretrained policy succeeded on 56% - over 6x higher",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Each task used a single fixed checkpoint across all 30 homes. No weights were adapted to evaluation homes or objects",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "Helix 2.5 used half as much task-specific data as a representative Helix 02 behavior",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "데이터 규모",
+"quote": "No single evaluation task makes up more than 1.90% of the Index pretraining dataset",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "데이터 규모",
+"quote": "Per 1,000 hours collected, Index contains 373 unique tasks, 1,146 unique manipulated objects, and 116 unique environments.",
+"url": "https://www.figure.ai/news/introducing-index"
+},
+{
+"field": "비고",
+"quote": "We trained four models on nested subsets of Index spanning an 8× increase in pretraining data, holding model size and downstream training fixed.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "시간 근거·단위",
+"quote": "we have committed $3.5B of compute to training Helix.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "base",
+"quote": "The robot may need to walk to find an object, then shift its stance to reach it. Perception, locomotion, and manipulation can't be solved separately.",
+"url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+},
+{
+"field": "추론",
+"quote": "Helix controls the full loop: perception, movement, and reasoning, on board and in real time.",
+"url": "https://www.figure.ai/helix"
+},
+{
+"field": "로봇·엠바디먼트(2차, 사진 설명)",
+"quote": "Figure 03 humanoid robot tidying a living room with Helix 2.5",
+"url": "https://www.unite.ai/figure-introduces-helix-2-5-tested-zero-shot-in-30-unseen-homes/"
+}
+]
+},
+{
+"row": {
+"모델": "GO-3 Preview",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "범용 양팔 매니퓰레이션(가정·주방·다중 로봇 협업·정교 조작, 편의점 현장 배치) — world reasoning action model",
+"발표": "2026-10",
+"기관": "AgiBot(智元)",
+"가중치 공개": "아니오",
+"아키텍처": "트랜스포머(VLM + 제어 지향 오토인코더 + 단일 스텝 미래 예측 DiT + 역동역학 행동 모델)",
+"백본·액션 표현": "WRAM(World Reasoning Action Model): 입력단에서 VLM 추론과 CoAE(Control-Oriented Autoencoder) 제어 지향 인코딩을 두 갈래로 처리(시각 토큰을 DINOv3의 1/16로 압축, 행동 복원 오차 35%↓) → SVP(Single-step Visual Planner)가 관측·과제 조건으로 완전한 미래 상태를 한 번에 예측 → IDM 모듈이 현재→예측 상태로 가는 행동 생성; KASO(Knowledge-Aligned Selective Optimization)가 후보 미래 4개 중 실제 행동과 맞는 것 하나만 골라 공동 학습. 같은 구성의 GE-Act 2.0 논문·GO-3 Nano Preview 공개 어댑터 기준: 동결 Qwen3.5-2B(머리 시점 1장 + 지시문 192토큰, 25층 텍스트 상태 게이트 융합) + CoAE(DC-AE 구조, 64× 공간 압축·512채널, 256×384 프레임당 24토큰) + SVP DiT(36블록·폭 2048, conditional MeanFlow 1스텝) + IDM(28블록·폭 1152, flow matching 5 Euler 스텝) → 절대 관절 위치 청크 52(30 Hz)",
+"핵심 특징": "작업 이해·미래 상태 예측·행동 생성을 WRAM 한 구조로 묶어, 단일 스텝으로 예측한 미래 상태를 역동역학 모듈이 행동으로 바꾸고 KASO로 예측과 행동을 맞추는 AgiBot의 GO-1·GO-2 후속 기반 모델이다. 사전학습 뒤 실로봇 100대·물리 시뮬·world model을 묶은 Genie Evolver 사후학습과 Genie Master 배치 후 학습으로 이어지며, AgiBot은 RoboDojo·RoboTwin·RoboColiseum 세 리더보드 1위를 보고했다.",
+"파라미터": "미공개(GO-3 Preview); 같은 구성의 GE-Act 2.0 논문 기준 학습 구성요소 SVP flow generator 2.51B + IDM 0.56B, 동결 VLM Qwen3.5-2B 2.72B 별도, CoAE 크기 미기재",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "미공개(GO-3 Preview); GE-Act 2.0 논문: SVP 처음부터 학습 lr 1e-4(warmup 20,000)·GPU당 배치 8→12, IDM GPU당 배치 16·lr 1e-4(warmup 5,000), KASO 공동 학습 GPU당 배치 16·lr 1e-4(warmup 5,000), bf16·DeepSpeed ZeRO-2; 총 스텝·GPU 수 미기재",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개)",
+"파인튜닝 가속기·시간": "Genie Evolver 분산 혼합 환경 사후학습(실로봇 100대 + 물리 시뮬레이션 Genie Sim + world model Genie Envisioner 2.0, CEL 집단 경험 학습); 테이블 컬링 4시간 온라인 반복; 가속기·스텝 미공개. GO-3 Nano Preview RoboTwin SFT 공개 레시피: lr 1e-5(IDM 1e-4)·GPU당 배치 16·gradient accumulation 3, GPU 수·시간 미기재",
+"추론": "미공개(GO-3 Preview 지연·장치 미기재); GE-Act 2.0·Nano 어댑터: SVP 1회 전방 패스로 미래 잠재 생성 + IDM flow 5 Euler 스텝(guidance 없음), 청크 52 중 앞 30개를 제어 주기로 실행 후 재예측, RGB 3시점 256×384, websocket 정책 서버",
+"태스크·벤치마크": "AgiBot 발표: RoboDojo 과제 성공률·과정 점수 1위, RoboTwin 종합 1위, RoboColiseum 종합 1위(점수 미공개); RoboTwin 2.0 공식 리더보드 'GO-3 Nano Preview'(AGIBOT 제출, 2026-10-25 등재, co-train) Clean→Clean 88.54%·Clean→Random 81.48%(평균 85.01%, 등재 시점 1위, 2026-12-21 기준 5위); 편의점 G2 전체 작업 흐름 성공률 첫날 28.6% → 5일 후 85.7%(Genie Master), 고리 걸기 단일 과제 SFT 대비 +17.7%p; 테이블 컬링 4시간 온라인 반복 뒤 피험자 평균 초과; 레고 조립(미세조정)·젠빙(煎饼果子) 만들기 장기 과제·블록 빼기 시연",
+"로봇·엠바디먼트": "AgiBot Genie G2(편의점 배치); GO-3 Preview 시연 로봇 기종 미기재. GE-Act 2.0 학습 G1-OP·G2-OP·G2-90D(평가 G1-OP·G2-90D); RoboTwin 2.0 Aloha-AgileX 양팔(시뮬)",
+"데이터 종류": "사람 영상 / 실로봇 텔레옵 / 시뮬레이션·합성 / 실로봇 자율 실행 로그",
+"데이터 규모": "미공개(GO-3 Preview: 사람 1인칭 영상 + 로봇 궤적이라고만 기술); GE-Act 2.0 논문: SVP 사전학습 39,000 h(사람·ego 영상 3k h 포함)·IDM 사전학습 32,000 h(롤아웃·실패 2k h 포함)·KASO 공동 학습 30,000 h(G1-OP 18.5k·G2-OP 9k·G2-90D 0.5k·시뮬 1k·오픈소스 1k h)",
+"데이터 시간(h)": null,
+"주요 데이터셋": "미공개(GO-3 Preview); GE-Act 2.0: AgiBot G1-OP·G2-OP·G2-90D 자체 데이터, 시뮬레이션, 오픈소스 로봇 데이터, ego·사람 조작 영상",
+"비고": "2026-10-29 상하이 AGIBOT Innovation Day 발표(영문 보도자료 2026-10-29, 중문 2026-10-30, PR Newswire 전재 11-03). '2026년 말 전면 오픈소스' 예정이나 2026-12-21 확인 시 HF agibot-world·GitHub에 GO-3 가중치·저장소 없음; 기술 보고서·arXiv 없음. WRAM 구성요소 CoAE·SVP·IDM·KASO는 AgiBot Research 논문 GE-Act 2.0(arXiv 2609.05588)과 같고, XPolicyLab에 AgiBot Research가 기여한 'GO-3 Nano Preview' 어댑터(MIT, 추론·SFT 코드, 가중치 링크 없음)가 이 논문을 method reference로 지정하며 RoboTwin 수치(88.54/81.48)도 논문 GE-Act 2.0 값과 같다 — 본판 GO-3 Preview 크기·구성이 Nano와 같은지는 미공개. 전작 대비: GO-1은 InternVL2.5-2B + 잠재 액션 플래너 + diffusion Action Expert(ViLLA, 가중치 공개), GO-2는 Action CoT + 비동기 이중 시스템(구조 미공개) → GO-3는 VLM 옆에 제어 지향 시각 인코더와 단일 스텝 미래 예측(world model)을 두고 역동역학으로 행동을 내는 world action model로 전환. Genie Master는 EEP(능력·안내·피드백·연속성 인터페이스)로 경험을 장기 기억·정책 개선으로 바꾸는 에이전트 프레임워크로 함께 연말 오픈소스 예정. 블록 5개 연속 빼기는 (2차, Interesting Engineering).",
+"검증": "부분 확인",
+"1차 출처 URL": "https://agibot.com/article/231/detail/133.html"
+},
+"fields": {
+"v": "CoAE(제어 지향 오토인코더, DC-AE 구조 64× 압축·512채널, 프레임당 24토큰; 보도자료: 시각 토큰을 DINOv3의 1/16로) — 3시점 256×384",
+"l": "VLM(GO-3 Preview 본판 미명시; GE-Act 2.0·GO-3 Nano Preview 어댑터는 동결 Qwen3.5-2B)",
+"lb": null,
+"fam": "미공개",
+"t": "SVP flow generator(36블록 DiT, 폭 2048) — VLM 텍스트 상태 교차 어텐션, conditional MeanFlow로 미래 다시점 잠재를 1스텝 생성",
+"h": "IDM(28블록, 폭 1152): 현재·예측 미래 시각 잠재에 교차 어텐션해 행동을 flow matching(5 Euler 스텝)으로 생성; KASO가 후보 미래 4개 중 행동과 맞는 1개로 공동 학습",
+"hk": "미공개",
+"ck": "52스텝(30 Hz, 1.73초) 중 앞 30개 실행(GE-Act 2.0·Nano 어댑터)",
+"dep": "미공개(GO-3 Preview); Nano 어댑터는 websocket 정책 서버 – 시뮬 클라이언트",
+"inp": "RGB 3시점(머리·양 손목) · 관절·그리퍼 상태 · 언어 지시",
+"pipe": [
+[
+"in",
+"RGB 3시점 · 상태 · 언어",
+"256×384"
+],
+[
+"vis",
+"CoAE 제어 지향 인코더",
+"프레임당 24토큰"
+],
+[
+"llm",
+"VLM 추론",
+"Nano: Qwen3.5-2B 동결"
+],
+[
+"world",
+"SVP 단일 스텝 미래 예측",
+"MeanFlow DiT · KASO 선택"
+],
+[
+"head",
+"IDM 역동역학",
+"flow matching 5스텝"
+],
+[
+"out",
+"관절 위치 청크 52",
+"앞 30개 실행"
+]
+],
+"tags": [
+"world action model",
+"미래 예측",
+"역동역학(IDM)",
+"사람 영상 활용",
+"온라인 사후학습",
+"flow matching"
+]
+},
+"rl": [
+"미공개",
+"미공개",
+"Genie Evolver가 실로봇 100대·물리 시뮬·world model에서 성공 궤적과 실패 맥락을 모아(CEL) 온라인 반복 학습한다고만 기술(테이블 컬링 4시간 온라인 반복, 고리 걸기 SFT 대비 +17.7%p); 강화학습 여부·알고리즘 미기재",
+null
+],
+"paper": {
+"k": "논문",
+"id": "2609.05588",
+"t": "GE-Act 2.0: Pretraining and Scaling a World-Action Model for Robotic Manipulation",
+"u": "https://arxiv.org/abs/2609.05588",
+"n": "GO-3 Preview 자체 보고서 없음; WRAM 구성요소(CoAE·SVP·IDM·KASO)가 같은 AgiBot Research 논문으로, GO-3 Nano Preview 공개 어댑터가 method reference로 지정(논문 본문에 GO-3 이름은 없음)"
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "탁상 양팔 조작 위주; 편의점 Genie G2 배치에서 섀시 이동 여부·이동 행동 출력 미기재, 행동은 관절 위치(GE-Act 2.0)",
+"cat": null
+},
+"evidence": [
+{
+"field": "유형",
+"quote": "AGIBOT today unveiled GO-3 Preview, an embodied foundation model that supports large-scale learning across the full lifecycle of pre-training, post-training and post-deployment.",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "백본·액션 표현",
+"quote": "WRAM connects task understanding, future-state prediction and action generation within a unified architecture.",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "백본·액션 표현",
+"quote": "输入端，VLM推理与CoAE控制向编码，兵分两路，视觉输入的token压到DINOv3的十六分之一、动作恢复误差降低35%；",
+"url": "https://www.agibot.com.cn/article/315/detail/260.html"
+},
+{
+"field": "백본·액션 표현",
+"quote": "决策端，单步预测未来——先预测后果，再通过IDM模块生成动作；",
+"url": "https://www.agibot.com.cn/article/315/detail/260.html"
+},
+{
+"field": "데이터 종류",
+"quote": "Human first-person videos provide rich examples of object interactions and task execution,",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "GO-3 Preview ranks first on three major embodied AI benchmarks: RoboDojo, RoboTwin and RoboColiseum.",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "가중치 공개",
+"quote": "will be fully open-sourced by the end of 2026",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "Genie Evolver, a distributed hybrid-environment training system that combines a fleet of 100 physical robots",
+"url": "https://agibot.com/article/231/detail/133.html"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "机器人完整任务流程成功率从首日28.6%，5天后稳定至85.7%。",
+"url": "https://www.agibot.com.cn/article/315/detail/260.html"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "桌面冰壶中，经过4 小时在线迭代，它的性能超过被测人类平均水平",
+"url": "https://www.agibot.com.cn/article/315/detail/260.html"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "\"name\":\"GO-3 Nano Preview\",\"setting\":\"cotrain\",\"easy_mean\":88.54,\"hard_mean\":81.48",
+"url": "https://robotwin-platform.github.io/leaderboard"
+},
+{
+"field": "백본·액션 표현",
+"quote": "**Contributor:** AgiBot Research | **Paper (method reference):** [GE-Act 2.0]",
+"url": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/README.md"
+},
+{
+"field": "파라미터",
+"quote": "Parameter counts are read from the final co-trained checkpoint; the frozen Qwen3.5-2B VLM (2.72 B parameters) is excluded.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "데이터 규모",
+"quote": "the SVP, pretrained on 39,000 hours of instruction–video data, and the IDM, pretrained on 32,000 hours of action-labeled trajectories.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "추론",
+"quote": "the IDM integrates its action flow with five Euler steps without guidance. The first 30 actions of the dense chunk are executed at the control rate before the next prediction.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+}
+]
+},
+{
+"row": {
+"모델": "π1",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "매니퓰레이션·모바일 매니퓰레이션(가정·조리·산업 조립, 장기 과제)",
+"발표": "2026-12",
+"기관": "Physical Intelligence",
+"가중치 공개": "아니오",
+"아키텍처": "트랜스포머(Mixture-of-Transformers: 이해 백본 + 생성 전문가 + 가치 전문가)†",
+"백본·액션 표현": "언어 전용 Qwen3 8B LLM에서 초기화(VLM 아님)한 이해 백본 + 처음부터 학습한 비전 인코더(π1 ViT)† → 과제 수준 추론(다음 하위목표, 1~2초마다)·동작 수준 추론(움직임 서술, 약 250 ms마다) 2단 비동기 추론† → 생성 전문가가 flow matching으로 연속 행동(관절 각·그리퍼·베이스 속도, 2차)과 미래 영상 잠재를 함께 학습(추론 때 행동은 영상 토큰에 의존하지 않아 영상 생성 불필요)† + 가치 전문가(가치·Q 함수 → advantage 조건)†; 행동 청크 길이·디노이징 스텝 미확인",
+"핵심 특징": "사전학습된 VLM을 가져다 쓰던 π0 계열과 달리 로봇 행동을 이미지·영상·텍스트와 같은 1급 모달리티로 처음부터 함께 사전학습한 action-native 다중모달 모델이다. 자체 지표인 물리 과제 지평(전문 조작자 소요 시간 기준 진척 50% 지점)이 6분 53초로 π0.7(39초)의 약 10배이고, 요리·장보기 정리·와이어 하네스 조립 같은 장기 과제를 수행한다.",
+"파라미터": "총계 미확인; 이해 백본 8B(Qwen3 8B 초기화)†, 생성·가치 전문가·비전 인코더 크기 미확인",
+"파라미터(B)": null,
+"사전학습 가속기": "미확인",
+"사전학습 기간": "미확인",
+"사전학습 스텝·배치": "미확인",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미확인, 기술 보고서 원문 접근 실패)",
+"파인튜닝 가속기·시간": "미확인(공개 모델은 과제별 파인튜닝 없는 범용 평가가 중심†; Pi API 베타에서 파트너 데이터로 호스팅 파인튜닝 제공, 2차)",
+"추론": "과제 수준 추론 약 1~2초마다·동작 수준 추론 약 250 ms마다 비동기 실행, 행동 전문가는 최신 추론 결과로 비동기 생성†; 현재 다시점 이미지 + 직전 5개 관측(1 Hz) 입력†; 추론 장치·지연·제어 Hz 미확인(보고서에 중앙값 지연 그림이 있으나 수치 미확인)",
+"태스크·벤치마크": "물리 과제 지평 6분 53초(π0.7 39초·π0.5 8초, 약 10.6배)†; 프론티어 모델 비교 GPT-6.2 Astra 32초·Fable 5.2 20초(2차); 평가 8개 미지 환경·합성 과제 프롬프트 300개 이상, 에피소드 1만 회 이상·600시간 이상†; 절제: 시간당 성공 수 π1 9.8 vs Qwen3-VL 백본 3.4 vs 추론 끔 6.5(2차); 미학습 엠바디먼트 시뮬 8종 평균 진척 π0.7 5% → π1 60%(추론 켬 70%), 실로봇 Dexmate Vega-1P 94%·FANUC CRX-30iA 96%(2차); 요리, 장보기 정리, 빨래 정리, 에스프레소 맞추기, 와이어 하네스 제작",
+"로봇·엠바디먼트": "자체 다기종 고정·모바일 매니퓰레이터(기종 미확인); 제로샷 실로봇 Dexmate Vega-1P(바퀴형 모바일 매니퓰레이터)·FANUC CRX-30iA 산업용 팔(2차); 시뮬 미학습 로봇 8종",
+"데이터 종류": "실로봇 텔레옵 / 실로봇 자율 수집(롤아웃) / 사람 영상(1인칭) / 웹 비전-언어",
+"데이터 규모": "미확인(인터넷·1인칭 사람 영상·로봇 데이터 공동 학습만 확인†; 시간·에피소드·혼합 비율 미확인)",
+"데이터 시간(h)": null,
+"주요 데이터셋": "자체 다기종 로봇 데이터(비공개); 1인칭 사람 영상; 인터넷 멀티모달 데이터(구성 미확인)",
+"비고": "π0.7과 차이: π0.7은 Gemma3 4B VLM + 860M flow 전문가에 하위목표 이미지(BAGEL 14B 세계모델) 조건을 붙였고 RL은 π*0.6 데이터 증류만 했으나, π1은 언어 전용 Qwen3 8B + 새 비전 인코더로 행동·영상을 사전학습부터 함께 학습하고 가치 전문가로 RL(π*0.6 RECAP식 advantage 조건)을 사전학습에 통합하며 2단 비동기 추론을 더함†. 블로그 2026-12-16, 기술 보고서 'Action-native pre-training for long-horizon reasoning and dexterous control'(pi.website PDF; alphaXiv 등재 2026-12-17). 가중치 공개 없음(openpi·HF에 π1 체크포인트 없음, 2차), 파트너용 Pi API 베타(대기자 신청, 2026-10 개시)로만 제공, 가격 미공개(2차). 지평은 신뢰도가 아닌 능력 지표라고 회사가 밝힘(2차). pi.website(블로그·PDF)가 접속 차단(HTTP 429)으로 원문을 직접 읽지 못해 공식 페이지 값은 검색 색인 발췌·alphaXiv 초록 페이지로만 확인(†).",
+"검증": "부분 확인",
+"1차 출처 URL": "https://www.pi.website/blog/pi1"
+},
+"fields": {
+"v": "π1 ViT(처음부터 학습한 자체 비전 인코더)†",
+"l": "Qwen3 8B(언어 전용 LLM에서 초기화)†",
+"lb": 8,
+"fam": "Qwen",
+"t": "Mixture-of-Transformers(이해 백본 + 생성 전문가 + 가치 전문가)†",
+"h": "생성 전문가 flow matching(연속 행동 + 미래 영상 잠재 공동 학습, 추론 시 영상 생략)† + 가치 전문가(advantage 조건)",
+"hk": "flow matching",
+"ck": "미확인",
+"dep": "자체 서버 → Pi API 베타 호스팅 게이트웨이(2차); 장치 미확인",
+"inp": "다시점 RGB(현재 + 직전 5개 관측, 1 Hz) · 언어 프롬프트 · 고유감각†",
+"pipe": [
+[
+"in",
+"다시점 RGB · 언어 · 상태",
+"직전 5개 관측"
+],
+[
+"vis",
+"π1 ViT",
+"처음부터 학습"
+],
+[
+"llm",
+"Qwen3 8B 이해 백본",
+"과제·동작 2단 추론"
+],
+[
+"head",
+"생성 전문가 flow matching",
+"행동 + 미래 영상 잠재"
+],
+[
+"head",
+"가치 전문가",
+"advantage 조건 RL"
+],
+[
+"out",
+"관절·그리퍼·베이스 속도",
+"비동기 실행"
+]
+],
+"tags": [
+"action-native 사전학습",
+"장기 과제",
+"flow matching",
+"RL 사전학습 통합",
+"계층 추론",
+"API 전용"
+]
+},
+"rl": [
+"사용",
+"VLA RL 사후학습",
+"가치 전문가가 가치·Q 함수를 예측해 행동에 advantage 조건을 붙이는 π*0.6(RECAP)식 RL을 사전학습에 통합, 준최적 시연·자율 롤아웃에서 학습†(세부 방법 미확인)",
+"https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon"
+],
+"paper": {
+"k": "보고서",
+"id": null,
+"t": "Action-native pre-training for long-horizon reasoning and dexterous control",
+"u": "https://www.pi.website/download/pi1.pdf",
+"n": "블로그 'π1: Expanding the Horizon of Physical Autonomy'(2026-12-16); arXiv 미등재, alphaXiv 등재. 원문 PDF는 접속 차단(429)으로 직접 대조 못 함"
+},
+"prel": null,
+"base": {
+"types": [
+"고정",
+"바퀴형"
+],
+"how": "행동 전문가가 관절 각·그리퍼 명령과 함께 베이스 속도를 출력(2차); 제로샷 평가에 바퀴형 모바일 매니퓰레이터 Dexmate Vega-1P 포함(2차)",
+"cat": "베이스 속도·자세 직접 출력"
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "π1 is pre-trained with robot actions as a first-class modality alongside images, video and text.",
+"url": "https://www.pi.website/blog/pi1"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "The final π_1 model attains a physical task horizon of just under 7 minutes. π_0.7, our model from 8 months ago, has a physical task horizon of 39 seconds, and π_0.5 has a task horizon of 8 seconds.",
+"url": "https://www.pi.website/blog/pi1"
+},
+{
+"field": "파라미터",
+"quote": "pairs the 8-billion-parameter Qwen3 language-only model with a vision encoder trained from scratch",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "파라미터",
+"quote": "core understanding component has 8 billion parameters",
+"url": "https://fortune.com/2026/12/16/physical-intelligence-unveils-a-new-robot-brain-as-openais-skydive-fuels-talk-of-a-chatgpt-moment-for-robotics/"
+},
+{
+"field": "데이터 종류",
+"quote": "jointly trains on internet data, egocentric human video and robot data.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "백본·액션 표현",
+"quote": "Its generation expert learns continuous robot actions and future-video prediction.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "rl",
+"quote": "A separate value expert scores how preferable an action is in a given situation, producing advantage estimates.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "추론",
+"quote": "example rates of every 1–2 seconds for task reasoning and roughly every 250 milliseconds for motion reasoning.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "a physical task horizon of 6 minutes 53 seconds for π1, compared with 39 seconds for π0.7 and 8 seconds for π0.5.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "more than 10,000 evaluation episodes totaling over 600 hours across π1, its development versions and comparison models.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "백본·액션 표현",
+"quote": "8-billion-parameter understanding backbone",
+"url": "https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon"
+},
+{
+"field": "가중치 공개",
+"quote": "making our models available to partners",
+"url": "https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon"
+},
+{
+"field": "가중치 공개",
+"quote": "Partner access to the company's models is through an API, with early access handled by a beta application.",
+"url": "https://www.unite.ai/pi-1-puts-robot-actions-at-the-center-of-foundation-model-training/"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "remains a difficult problem",
+"url": "https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon"
+}
+]
 }
 ]
