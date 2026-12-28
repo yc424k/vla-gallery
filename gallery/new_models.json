@@ -11472,5 +11472,550 @@ null
 "url": "https://www.humanoidsdaily.com/news/physical-intelligence-pi1-physical-task-horizon"
 }
 ]
+},
+{
+"row": {
+"모델": "GE-Act 2.0",
+"구분": "2026 신규",
+"유형": "기타",
+"도메인": "범용 양팔 테이블 매니퓰레이션(100개 원자 과제·20개 기술 그룹 제로샷 OOD) — world-action model",
+"발표": "2026-09",
+"기관": "AgiBot Research Team(AgiBot, 智元)",
+"가중치 공개": "아니오",
+"아키텍처": "트랜스포머(제어 지향 오토인코더 + 단일 스텝 미래 예측 DiT + 역동역학 모델, 분리형 2단 world-action model)",
+"백본·액션 표현": "CoAE(Control-Oriented Autoencoder, DC-AE 구조 프레임 단위 2D, 64× 공간 압축·512채널, 256×384 프레임당 4×6=24토큰; 재구성 + SigLIP 2·V-JEPA 2.1·DINOv3 3개 동결 교사 정렬, 학습 후 동결) → SVP(Single-step Visual Planner): 동결 Qwen3.5-2B가 머리 시점 1장(시각 96토큰)+지시문(192토큰 창)을 처리해 25층 텍스트 상태를 입력 의존 게이트로 융합 → 36블록 DiT(폭 2048, 공유 20 + 평균 속도 헤드 8 + 순간 속도 헤드 8)가 교차 어텐션해 conditional MeanFlow로 다시점 미래 잠재(시점당 조건 1 + 예측 6프레임, dense 4·sparse 2)를 1회 전방 패스로 완성 → IDM(28블록, 폭 1152)이 현재·예측 잠재에 교차 어텐션하고 고유수용 상태(MLP)·로봇별 임베딩을 받아 flow matching으로 dense 52스텝 + sparse 2스텝 행동(32차원 절대 관절 위치, 로봇 간 0 패딩) 생성; KASO(Knowledge-Aligned Selective Optimization)가 후보 미래 4개 중 기록 행동과 가장 맞는 1개로만 공동 학습. 생성·행동 구성요소는 모두 처음부터 학습",
+"핵심 특징": "제어 지향 오토인코더로 압축한 잠재 공간에서 단일 스텝 시각 계획기가 완성된 미래를 한 번에 예측하고 역동역학 모델이 행동으로 바꾸는 구조라, 행동 없는 영상과 지시문 없는 궤적으로 두 모듈을 따로 사전학습한 뒤 KASO로 묶는 world-action model이다. 공동 학습 데이터를 300시간에서 30,000시간으로 늘리자 과제별 파인튜닝 없는 100과제 제로샷 OOD 성공률이 G1-OP 17.1%→44.1%, 데이터 비중 2% 미만인 G2-90D 13.4%→31.1%로 올랐다.",
+"파라미터": "5.79B(학습 구성요소 SVP flow generator 2.51B + IDM 0.56B, 최종 공동 학습 체크포인트 기준 + 동결 Qwen3.5-2B VLM 2.72B 합산); CoAE 크기 미기재(별도)",
+"파라미터(B)": 5.79,
+"사전학습 가속기": "미공개(GPU 기종·장수 미기재; bf16 혼합 정밀도·DeepSpeed ZeRO-2)",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "3단계: CoAE 학습 후 동결 → SVP 처음부터 학습(lr 1e-4, warmup 20,000, GPU당 배치 8→12, 데이터 소스 단계적 투입, lr 선형 감소) · IDM 별도 사전학습(GPU당 배치 16, lr 1e-4, warmup 5,000) → KASO 공동 학습(GPU당 배치 16, lr 1e-4, warmup 5,000, 손실 계수 SVP 1·IDM 0.1·E2E 1, 그룹 N=4·k=1; VLM·CoAE 동결); AdamW β(0.9, 0.95)·wd 1e-5; 총 스텝·GPU 수 미기재(각 데이터 규모 모델은 1 epoch 또는 계산 예산 한도까지)",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기 장수·기간 미공개)",
+"파인튜닝 가속기·시간": "주 실험은 과제별 SFT 없음(사전학습 체크포인트 그대로 평가); 시뮬 벤치마크만 각 벤치마크 지정 학습 조건으로 SFT(RoboTwin clean 과제당 시연 50개, GenieSim-Instruction 공개 학습 시연, 표준 LIBERO); 가속기·스텝·시간 미공개",
+"추론": "SVP 1회 전방 패스((r, t)=(0, 1))로 미래 잠재 생성 + IDM flow 5 Euler 스텝(guidance 없음) → dense 청크 52(30 Hz, 1.73초) 중 앞 30개를 제어 주기로 실행 후 재예측; 입력 RGB 3시점 256×384 + 고유수용 상태 + 지시문; 추론 장치·지연 미공개",
+"태스크·벤치마크": "실로봇 100개 원자 과제·20개 기술 그룹 제로샷 OOD(과제당 10회, 장면·배경·조명·물체 미학습): G1-OP 17.1%(300 h)→22.6%(1,200 h)→27.3%(5,000 h)→44.1%(30,000 h), G2-90D 13.4%→21.0%→23.5%→31.1%; 기술 그룹별 데이터 시간과 성공률 상관 Pearson r 0.80·Spearman ρ 0.85; 지시 대상 지칭(물체·색·형태·위치) 90% 이상 그라운딩; KASO 통제 실험(300 h 정렬) 단일 물체 집기 12%→40%(E2E 대비), 4물체 매크로 집기 27.5%→37.5%; 시뮬(SFT 후 OOD): RoboTwin 2.0 Clean→Clean 88.54%·Clean→Random 81.48%(Qwen-RM 84.70·69.40), GenieSim-Instruction 평균 0.770(ACoT-VLA 0.757, π0.5 0.746), LIBERO-Plus 전체 80.4%(π0.5 84.4%, StarVLA 74.1%)",
+"로봇·엠바디먼트": "실로봇 평가: G1-OP(공동 학습 데이터 50% 이상)·G2-90D(2% 미만), AgiBot 양팔 로봇(논문 표기, 세부 구성 미기재; 기본 오른팔, 과제별 한 팔·양팔); 학습: G1-OP·G2-OP·G2-90D·시뮬레이션·오픈소스 로봇 데이터·1인칭/사람 영상; 시뮬 RoboTwin 2.0·GenieSim-Instruction·LIBERO-Plus",
+"데이터 종류": "실로봇 텔레옵 / 사람 영상 / 시뮬레이션·합성 / 오픈소스 로봇 데이터 / 실로봇 배치 롤아웃·실패 궤적",
+"데이터 규모": "단계별 혼합: SVP 사전학습 39,000 h(G1-OP 18.5k·G2-OP 9k·G2-90D 0.5k·시뮬 1k·오픈소스 7k·1인칭/사람 영상 3k), IDM 사전학습 32,000 h(오픈소스 1k, 롤아웃·실패 2k 포함), 공동 학습 30,000 h(G1-OP 61.7%·G2-OP 30.0%·G2-90D 1.7%); 스케일링 실험은 공동 학습 300·1,200·5,000·30,000 h 중첩 풀",
+"데이터 시간(h)": 30000,
+"주요 데이터셋": "AgiBot 사내 G1-OP·G2-OP·G2-90D 데이터; 오픈소스 로봇 데이터셋(이름 미기재); 1인칭·사람 조작 영상; 시뮬레이션",
+"비고": "GE-Act 1.0(Genie Envisioner, 2025-08)은 영상 생성 백본(GE-Base) 옆의 병렬 행동 분기였으나, 2.0은 사전학습 영상 생성기를 물려받지 않고 생성·행동 구성요소를 모두 처음부터 학습하며 '완성된 미래'를 별도 사전학습한 IDM과의 인터페이스로 쓴다(논문 명시). KASO는 후보 미래 중 행동과 맞는 것만 학습해 행동 다양성을 보존하고 이후 강화학습 등 사후학습의 행동 공간 범위를 넓히려는 목적. 시스템 1(저수준 제어)만 다루며 시스템 2 결합은 향후 과제. 공식 코드는 프로젝트 페이지에 'Code · Coming soon'(2026-12-28 확인), 가중치 미공개. AgiBot GO-3 Preview(2026-10)의 RoboTwin 제출판 GO-3 Nano Preview 어댑터(XPolicyLab, AgiBot Research 기여)가 이 논문을 method reference로 지정하며, 논문 RoboTwin 값(88.54·81.48)이 리더보드 GO-3 Nano Preview 값과 같다. 파라미터(B)는 표 6 학습 구성요소 2개와 동결 VLM의 합(CoAE 제외).",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2609.05588"
+},
+"fields": {
+"v": "CoAE(DC-AE 구조, 64× 압축·512채널, 프레임당 24토큰; SigLIP 2·V-JEPA 2.1·DINOv3 정렬, 동결) — 3시점 256×384",
+"l": "Qwen3.5-2B(동결, 머리 시점 1장 + 지시문, 25층 텍스트 상태 게이트 융합)",
+"lb": 2,
+"fam": "Qwen",
+"t": "SVP flow generator(36블록 DiT, 폭 2048) — VLM 텍스트 상태 교차 어텐션, conditional MeanFlow로 다시점 미래 잠재를 1스텝 생성",
+"h": "IDM(28블록, 폭 1152, 0.56B): 현재·예측 미래 잠재에 교차 어텐션해 dense 52 + sparse 2 행동을 flow matching(5 Euler 스텝)으로 생성; KASO 후보 4개 중 1개 선택 공동 학습",
+"hk": "flow matching",
+"ck": "52스텝(30 Hz, 1.73초) 중 앞 30개 실행",
+"dep": "미공개(추론 장치·지연 미기재)",
+"inp": "RGB 3시점(머리·양 손목) 256×384 · 고유수용 상태 · 언어 지시",
+"pipe": [
+[
+"in",
+"RGB 3시점 · 상태 · 언어",
+"256×384"
+],
+[
+"vis",
+"CoAE 제어 지향 인코더",
+"프레임당 24토큰 · 동결"
+],
+[
+"llm",
+"Qwen3.5-2B",
+"동결 · 층 게이트 융합"
+],
+[
+"world",
+"SVP 단일 스텝 미래 예측",
+"MeanFlow DiT 2.51B"
+],
+[
+"head",
+"IDM 역동역학",
+"0.56B · flow 5스텝"
+],
+[
+"out",
+"관절 위치 청크 52",
+"앞 30개 실행"
+]
+],
+"tags": [
+"world action model",
+"단일 스텝 미래 예측",
+"역동역학(IDM)",
+"제로샷 OOD",
+"데이터 스케일링",
+"flow matching"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"CoAE·SVP·IDM 사전학습과 KASO 공동 학습 모두 재구성·MeanFlow·flow matching 목적함수; 강화학습은 KASO가 행동 다양성을 보존해 줄 후속 사후학습 후보로만 언급",
+null
+],
+"paper": {
+"k": "논문",
+"id": "2609.05588",
+"t": "GE-Act 2.0: Pretraining and Scaling a World-Action Model for Robotic Manipulation",
+"u": "https://arxiv.org/abs/2609.05588",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "양팔로 테이블 앞 원자 과제만 수행(G1-OP·G2-90D), 이동 베이스 제어 없음",
+"cat": null
+},
+"evidence": [
+{
+"field": "백본·액션 표현",
+"quote": "GE-Act 2.0 combines a control-oriented autoencoder (CoAE), a single-step visual planner (SVP), and an inverse dynamics model (IDM).",
+"url": "https://arxiv.org/abs/2609.05588"
+},
+{
+"field": "백본·액션 표현",
+"quote": "CoAE uses a 64× spatial downsampling factor. At the 256×384 frame resolution used by the SVP (Section 3.3), this maps each input frame to a 4×6 grid of 512-channel latents, corresponding to 24 tokens per frame.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We instantiate this component with Qwen3.5 (Qwen Team, 2026). Only the text-span states hℓ [T ] are passed to the flow generator",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "파라미터",
+"quote": "Parameter counts are read from the final co-trained checkpoint; the frozen Qwen3.5-2B VLM (2.72 B parameters) is excluded.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "파라미터",
+"quote": "SVP flow generator 2.51 B parameters. A 36-block diffusion transformer of width 2048 (32 heads)",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "파라미터",
+"quote": "IDM 0.56 B parameters. 28 transformer blocks of width 1152 (16 heads)",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "추론",
+"quote": "The SVP produces the future latents in one forward pass at (r, t) = (0, 1), and the IDM integrates its action flow with five Euler steps without guidance. The first 30 actions of the dense chunk are executed at the control rate before the next prediction.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "추론",
+"quote": "The defaults of Eq. (3) are (Nd , Ns , H) = (4, 2, 52) frames at 30 Hz, to which all sources are aligned, so H covers 1.73 s.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "Unless stated otherwise, all stages use bf16 mixed precision with DeepSpeed ZeRO stage 2",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "데이터 규모",
+"quote": "The three stages contain 39,000, 32,000, and 30,000 hours, respectively.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Scaling co-training data from 300 to 30,000 hours raises success from 17.1% to 44.1% on G1-OP and from 13.4% to 31.1% on G2-90D.",
+"url": "https://arxiv.org/abs/2609.05588"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "Under domain randomization, it reaches 81.48% success, 12.08 percentage points above the strongest baseline, Qwen-RM at 69.40%.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "비고",
+"quote": "This differs from the parallel action branch of GE-Act 1.0 and allows the generator and IDM to pretrain on distinct data before end-to-end co-training.",
+"url": "https://arxiv.org/pdf/2609.05588v3"
+},
+{
+"field": "가중치 공개",
+"quote": "Code · Coming soon",
+"url": "https://ge-act-v2.github.io/"
+},
+{
+"field": "비고",
+"quote": "Paper (method reference): GE-Act 2.0",
+"url": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/README.md"
+}
+]
+},
+{
+"row": {
+"모델": "IronMind",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "휴머노이드 정교 손 매니퓰레이션(1인칭 사람 영상 사전학습)",
+"발표": "2026-09",
+"기관": "XPENG Robotics (World Model Team)",
+"가중치 공개": "아니오",
+"아키텍처": "트랜스포머(Mixture-of-Transformers: 이해 전문가 + 행동 전문가)",
+"백본·액션 표현": "사전학습 VLM에서 초기화한 이해 전문가(머리 카메라 RGB 1장 + 언어 지시, 모델명 미기재)와 DiT 계열 flow matching 행동 전문가를 Mixture-of-Transformers로 분리하고 선택한 층에서만 공유 어텐션으로 연결 → 상태 토큰·잡음 행동 청크 조건 벡터장 적분(스텝 수 미기재) → 카메라 좌표계 손목·손가락 궤적 청크; 사람 손과 로봇 행동 차원을 의미 기준으로 정렬한 통합 행동 공간(Qwen-RobotManip, arXiv 2606.17846 방식), 로봇 궤적은 외부 보정으로 머리 카메라 좌표계로 변환; 선택적 world prior: 학습 가능한 query 토큰이 DINOv3 의미 특징·Depth-Anything-3-Base 깊이·동결 Wan2.2 영상 생성기의 0.4초 뒤 VAE 잠재를 예측하는 보조 헤드를 사전학습 때만 쓰고 추론 때 제거",
+"핵심 특징": "1인칭 사람 영상과 이종 로봇 데이터 1만 시간 이상을 몸 리타기팅 없이 카메라 좌표계 행동으로 묶어 사전학습한 XPENG의 휴머노이드 정교 매니퓰레이션 VLA다. 사전학습 250~1만 시간 범위에서 검증 손실이 로그 선형으로 줄고, IRON-R01 실로봇 OOD 6과제 성공률은 1만 시간 모델 55.0%로 5,000시간 이하 모델(최대 11.7%)과 몸통 좌표계 기준 모델(26.7%)을 넘었다.",
+"파라미터": "미공개(이해 전문가 VLM·행동 전문가 크기 모두 미기재)",
+"파라미터(B)": null,
+"사전학습 가속기": "미공개",
+"사전학습 기간": "미공개",
+"사전학습 스텝·배치": "글로벌 배치 1,024, AdamW, 코사인 LR(최고값의 10%까지 감소); 스텝 미기재",
+"사전학습 GPU·TPU-시간": null,
+"시간 근거·단위": "산출 불가 (가속기·기간 미공개)",
+"파인튜닝 가속기·시간": "IRON-R01 텔레옵 약 40,000 에피소드(필터 후)로 두 전문가 모두 사후학습, 카메라 좌표계 행동 공간 유지; 가속기·스텝·시간 미공개",
+"추론": "IRON-R01 실로봇 폐루프 10 Hz; 추론 장치·지연 미기재; world prior 보조 헤드는 추론 때 실행하지 않아 지연 변화 없음(프로젝트 페이지)",
+"태스크·벤치마크": "IRON-R01 실로봇 OOD 6과제(의미·affordance·추론, 과제당 10회) 성공률 55.0%·진행도 71.3%(몸통 좌표계 26.7%·46.2%, world prior 사용 31.7%·53.3%, 같은 데이터로 사후학습한 InternVLA-A1.5 30.0%·47.8%); 사전학습 예산별 실로봇 성공률 5,000시간 이하 최대 11.7%, 사전학습 없음 5.0%; 개방 루프 접근 970케이스 1만 시간 d_p10 25.8 cm·진행도 44.9%(250시간 37.8 cm·14.7%), 정책 루프 3청크 14.6 cm·49.3%; 사용자 선호 1만 시간 대 250시간 승률 67.1%; 검증 손실 로그 선형 기울기 10배당 -0.058",
+"로봇·엠바디먼트": "XPENG IRON-R01 휴머노이드(정교 손, 머리 카메라; 자유도 미기재); 사전학습 로봇 데이터는 대상이 아닌 이종 엠바디먼트(기종 미기재)",
+"데이터 종류": "사람 영상 / 실로봇 텔레옵",
+"데이터 규모": "사전학습 1인칭 사람 영상 + 이종 로봇 데이터 합계 1만 시간 이상(규모 실험 250·500·2,000·5,000·10,000시간, 로봇 데이터 혼합은 고정하고 사람 영상 비율만 늘림; IRON-R01 데이터 미포함); 사후학습 IRON-R01 텔레옵 약 40,000 에피소드",
+"데이터 시간(h)": 10000,
+"주요 데이터셋": "자체 수집·정제 1인칭 사람 영상 코퍼스(가정·주방·실험실·작업장 등, 이름 미기재); 이종 로봇 텔레옵 데이터(출처 미기재); IRON-R01 텔레옵(사내)",
+"비고": "정제 파이프라인: 규칙 기반 필터(카메라 내부 파라미터·비정상 손 자세 제거) → Qwen3.6-35B-A3B로 단일 의도 원자 과제 재캡션(경계 행동 손실 마스킹) → 사람 손 속도를 텔레옵 속도로 시간 재조정 → 프레임별 품질 가중 샘플링(유효 샘플 크기 51%, 프로젝트 페이지); 손 자세는 MHR로 카메라 좌표계에서 추출. world prior 3종은 개방 루프 지표를 높였지만(d_p10 27.6→22.6 cm) 실로봇에서는 오히려 성공률이 낮아(31.7% 대 55.0%) 규모 실험·주 결과는 world prior 없이 학습. 코드·가중치·데이터 공개 언급 없음(2026-12-28 확인 시 GitHub·HF 저장소 없음). arXiv v1 2026-09-30, 프로젝트 페이지 표기 'XPENG Technical Report'. 기반: InternVLA-A1.5 (arXiv 2607.04988) — latent query world prior·MoT 공유 어텐션 설계를 따름(논문 명시, 가중치 초기화 아님)",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2609.39403"
+},
+"fields": {
+"v": "이해 전문가(사전학습 VLM) 내장 비전 인코더(모델명 미기재)",
+"l": "사전학습 vision-language 백본(이름·크기 미기재)",
+"lb": null,
+"fam": "미공개",
+"t": "Mixture-of-Transformers(이해 전문가 + DiT 행동 전문가, 선택 층 공유 어텐션); 사전학습 때만 world query 토큰 + 의미·깊이·미래 프레임 보조 헤드",
+"h": "DiT 변형 flow matching 행동 전문가(상태 토큰·잡음 청크 조건, 적분 스텝 수 미기재)",
+"hk": "flow matching",
+"ck": "미기재(프로젝트 페이지: world prior 0.4초 지평이 '대략 행동 청크 1개' 길이)",
+"dep": "IRON-R01 실로봇 폐루프 10 Hz(연산 장치 미기재)",
+"inp": "머리 카메라 RGB 1장 · 언어 지시 · 로봇 상태",
+"pipe": [
+[
+"in",
+"머리 카메라 RGB · 언어 · 상태",
+""
+],
+[
+"vis",
+"VLM 비전 인코더",
+"이름 미기재"
+],
+[
+"llm",
+"이해 전문가(VLM)",
+"world query 토큰 · 학습 때만 보조 헤드"
+],
+[
+"head",
+"DiT flow matching 행동 전문가",
+"선택 층 공유 어텐션"
+],
+[
+"out",
+"카메라 좌표계 손목·손가락 궤적 청크",
+"10 Hz"
+]
+],
+"tags": [
+"휴머노이드",
+"1인칭 사람 영상",
+"카메라 좌표계 행동",
+"flow matching",
+"스케일링",
+"world prior"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"사전학습·사후학습 모두 flow matching 모방학습(선택적 보조 예측 손실); 강화학습은 향후 과제로만 언급",
+"https://arxiv.org/html/2609.39403"
+],
+"paper": {
+"k": "논문",
+"id": "2609.39403",
+"t": "IronMind: Scaling Humanoid Dexterous Manipulation via Camera-Space Ego-Centric Pretraining",
+"u": "https://arxiv.org/abs/2609.39403",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "IRON-R01 휴머노이드의 머리 카메라 좌표계 손목·손가락 궤적만 출력해 탁상 조작 과제 수행; 원문에 보행·이동 행동 없음",
+"cat": null
+},
+"evidence": [
+{
+"field": "기관",
+"quote": "World Model Team XPENG Robotics",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "유형",
+"quote": "We introduce IronMind, a vision-language-action (VLA) model that uses egocentric human video and heterogeneous robot data to pretrain policies for humanoid dexterous manipulation.",
+"url": "https://arxiv.org/abs/2609.39403"
+},
+{
+"field": "백본·액션 표현",
+"quote": "IronMind uses a Mixture-of-Transformers policy that couples vision-language understanding with a flow-matching action expert.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "백본·액션 표현",
+"quote": "Initialized from a pretrained vision-language backbone, the understanding expert processes the head-camera RGB image and the natural-language instruction.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "백본·액션 표현",
+"quote": "Implemented as a Diffusion Transformer (DiT) variant trained with a flow-matching objective",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "백본·액션 표현",
+"quote": "The three priors are the semantic, depth, and dynamics branches described in Section 3.2.2, supervised by DINOv3, Depth-Anything-3-Base, and the frozen Wan2.2 video generator, respectively.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "데이터 규모",
+"quote": "we curate a pretraining corpus totaling more than 10,000 hours of egocentric human video and heterogeneous robot data",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "All IronMind models are trained with AdamW using a global batch size of 1024 and a cosine learning-rate schedule that decays to 10% of the peak rate.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "Post-training uses approximately 40,000 filtered teleoperated episodes collected on IRON-R01.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "추론",
+"quote": "We evaluate IronMind in closed loop on IRON-R01 at 10 Hz.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "the 10,000-hour model achieves a 55.0% success rate, compared with at most 11.7% for every pretraining budget up to 5,000 hours and 5.0% without pretraining",
+"url": "https://arxiv.org/abs/2609.39403"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "InternVLA-A1.5 (public weights) 30.0% 47.8%",
+"url": "https://xpeng-robotics.github.io/ironmind/"
+},
+{
+"field": "비고",
+"quote": "caption each segment using a vision-language model (Qwen3.6-35B-A3B) to describe the objects and actions involved",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "rl",
+"quote": "Future work will scale data and embodiments and explore longer-horizon tasks, reinforcement learning, and human intervention.",
+"url": "https://arxiv.org/html/2609.39403"
+},
+{
+"field": "base",
+"quote": "Real-Robot Deployment: Closed-loop policy execution on IRON-R01.",
+"url": "https://arxiv.org/html/2609.39403"
+}
+]
+},
+{
+"row": {
+"모델": "CogACT2",
+"구분": "2026 신규",
+"유형": "VLA",
+"도메인": "매니퓰레이션(교차 엠바디먼트 단팔·양팔·덱스터러스 손)",
+"발표": "2026-11",
+"기관": "Microsoft Research Asia·Peking University·Tsinghua University·Eastern Institute of Technology, Ningbo",
+"가중치 공개": "일부",
+"아키텍처": "트랜스포머(VLM + 액션 트랜스포머)",
+"백본·액션 표현": "RynnBrain1.1-2B(Qwen3.5-2B 기반 VLM)가 이미지 4장·명령문을 인코딩 → 최종층 VL 토큰 전체를 투영해 액션 트랜스포머(공개 config DiT-L)에 넣고 행동·상태·선택적 박스 토큰과 full self-attention으로 함께 처리(상태·카메라 FOV·flow 시간은 공유 AdaLN 조건) → flow matching(x0 예측, 추론 10스텝)으로 카메라 좌표 EEF 행동 청크 출력(기본 T=30; 그리퍼 팔당 위치 3+6D 회전+개폐 1, 양팔 20차원 / 손은 손목 9+MANO 손가락 15관절×3, 양손 108차원, 통합 128차원+가용 마스크)",
+"핵심 특징": "VLM과 액션 트랜스포머만 단순하게 이은 2.4B VLA로, 이종 로봇 시연을 카메라 보정으로 카메라 좌표 EEF 행동에 통일하고 정지 이미지의 장면 기하로 가상 로봇 행동 목표를 만드는 ImageAct와 1인칭 사람 손 데이터를 더해 사전학습했다. LIBERO 99.4%·LIBERO-Plus 94.6%·LIBERO-Pro 63.2%, RoboTwin 2.0 clean-to-random 74.0%를 내 비교 모델 중 가장 높았다.",
+"파라미터": "2.4B(VLM + 액션 트랜스포머, 추론에 필요한 학습 모듈 전체 기준); VLM·액션 트랜스포머 분할 수치 논문 미기재(VLM RynnBrain1.1-2B HF 2,213,241,664개, 액션 트랜스포머 공개 config DiT-L)",
+"파라미터(B)": 2.4,
+"사전학습 가속기": "NVIDIA B200 32장",
+"사전학습 기간": "약 6일",
+"사전학습 스텝·배치": "150K 스텝 EMA 체크포인트, 배치 2,048(AdamW β=(0.9,0.95), 최고 lr VLM 1e-5·액션 1e-4, 처음 5,000 스텝 VLM 동결, BF16, 샘플당 noise·flow 시간 16개)",
+"사전학습 GPU·TPU-시간": 4608,
+"시간 근거·단위": "환산(약) · B200-시간 (32장 × 약 6일 = 144시간)",
+"파인튜닝 가속기·시간": "벤치마크별 파인튜닝 B200 8장, 데이터 크기에 따라 보통 1~2일(VLM 동결·액션 warmup 1,000 스텝, EMA 평가); 실로봇은 비교 모델과 같은 데이터·같은 학습 샘플 수로 파인튜닝",
+"추론": "flow matching 10스텝; RTX 5090 1장에서 청크당 지연 중앙값 93 ms(FlashAttention·CUDA graph); 공개 cogact-infer HTTP 서버, LIBERO 공개판은 오른팔 목표 16개 반환; 제어 Hz 미기재",
+"태스크·벤치마크": "LIBERO 99.4%·LIBERO-Plus 94.6%·LIBERO-Pro 63.2%(5회 평균); RoboTwin 2.0 clean-only 학습 Clean 90.4%·Random 74.0%, clean+random 학습 평균 95.3%; RoboDojo SR 26.53%·점수 32.24(InternW0-Δ 23.91·VPP2 32.26); 신규 RoboTwin-Instr 평균 61.2%(VLAct 57.5%); AGIBOT G1 Pick–Place 미지 E2E 60.0%·Pick–Pass–Place 보기 90.0%·Pour Tea 93.3%(π0.5 6.7%); AGIBOT G2 Laundry unloading 100.0%·Workpiece loading 86.7%; WUJI-1 손 Bottle-cap unscrewing 53.3%·Playing-card pickup 60.0%(사전학습 없으면 0.0%)",
+"로봇·엠바디먼트": "AGIBOT G1(주 실험), AGIBOT G2(OmniPicker·DH 그리퍼), WUJI-1 덱스터러스 손 + Tianji Marvin 팔; 사전학습 데이터 AGIBOT G1·ALOHA·ARX5·Franka Panda·UR5·AgileX 등; 시뮬 LIBERO·RoboTwin 2.0·RoboDojo; 카메라 주 카메라(현재·1초 전)·좌우 손목",
+"데이터 종류": "실로봇 텔레옵 / 시뮬레이션·합성 / 사람 영상",
+"데이터 규모": "로봇 시연 약 9.8K시간·2.5M 에피소드(표 1 합계 2,496,452 에피소드·9,844시간: AgiBotWorldBeta 2,376h, InternData-A1 3,131h, RoboCasa365 2,215h, InternData-M1 1,618h 등); ImageAct 이미지 약 24M장·물체 78M개(CA1M·Objects365·ScanNet++·MesaTask); 1인칭 사람 영상 약 2.5K시간(프로젝트 페이지); 사전학습 샘플 비율 로봇:ImageAct:사람 = 15:3:1",
+"데이터 시간(h)": 9844,
+"주요 데이터셋": "AgiBotWorldBeta; RoboChallenge; RoboCOIN; RoboMIND; RoboMIND2.0; InternData-A1; InternData-M1; RoboCasa365; CA1M; Objects365; ScanNet++; MesaTask; VITRA 처리 1인칭 사람 손 데이터",
+"비고": "데이터 시간(h)은 로봇 시연만(사람 영상 약 2.5K시간 별도); 보정 못 한 데이터(로봇 데이터 21%, 약 2K시간)를 로봇 좌표로 섞으면 성능 하락; ImageAct 학습 때 액션 트랜스포머가 대상 2D·3D 박스를 보조 예측(추론 때는 안 씀); VLM 비교 RynnBrain1.1-2B가 Qwen3.5-2B보다 RT-Random 64.4% vs 61.5%; 코드 MIT, 2026-11-26 핵심 코드·파인튜닝 체크포인트 4개(HF CogACT2-LIBERO·RoboTwin-Clean·RoboTwin-CleanRandom·RoboDojo, weights_ema.pt 약 12.2 GB) 공개, 사전학습 모델·파인튜닝 코드는 2026-12 공개 예정(2026-12-28 기준 HF 미공개), ImageAct 코드·데이터와 카메라 보정 데이터도 예정; arXiv v1 2026-11-27(CC BY 4.0). 전작: CogACT (arXiv 2411.19650) — VLM + 별도 액션 생성 모듈 설계를 잇되(논문 명시), Prismatic-7B cognition token 1개 + DiT 확산(7.6B, OXE 단팔) 대신 2.4B VLM 최종층 토큰 전체를 액션 트랜스포머가 self-attention으로 함께 처리하는 flow matching으로 바꾸고 양팔·덱스터러스 손까지 카메라 좌표 행동으로 통일",
+"검증": "확인",
+"1차 출처 URL": "https://arxiv.org/abs/2611.37948"
+},
+"fields": {
+"v": "RynnBrain1.1-2B 내장 비전 인코더(Qwen3.5 계열)",
+"l": "RynnBrain1.1-2B (Qwen3.5-2B 기반, HF 2.21B)",
+"lb": 2,
+"fam": "Qwen",
+"t": "VLM 최종층 VL 토큰 전체 투영 + 액션 트랜스포머 full self-attention(VL 토큰도 층마다 갱신)",
+"h": "액션 트랜스포머 flow matching(x0 예측, 10스텝, 공유 AdaLN으로 상태·FOV·시간 조건, 공개 config DiT-L)",
+"hk": "flow matching",
+"ck": "30스텝(기본, 통합 128차원; LIBERO 공개판 16)",
+"dep": "RTX 5090 1장(청크당 93 ms), HTTP 추론 서버(cogact-infer)",
+"inp": "RGB 4장(주 카메라 현재·1초 전, 좌우 손목) · 언어 · 상태 · 카메라 FOV",
+"pipe": [
+[
+"in",
+"RGB 4장 · 언어 · 상태·FOV",
+""
+],
+[
+"vis",
+"RynnBrain 비전",
+""
+],
+[
+"llm",
+"RynnBrain1.1-2B",
+"최종층 토큰 전체 전달"
+],
+[
+"head",
+"액션 트랜스포머 flow matching",
+"10스텝, full self-attention"
+],
+[
+"out",
+"카메라 좌표 EEF·손 행동 청크",
+"양팔 20·양손 108차원"
+]
+],
+"tags": [
+"ImageAct",
+"카메라 좌표 행동",
+"flow matching",
+"교차 엠바디먼트",
+"덱스터러스 손"
+]
+},
+"rl": [
+"미사용",
+"미사용",
+"사전학습·파인튜닝 모두 flow matching 모방학습; RL 언급 없음",
+"https://arxiv.org/abs/2611.37948"
+],
+"paper": {
+"k": "논문",
+"id": "2611.37948",
+"t": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+"u": "https://arxiv.org/abs/2611.37948",
+"n": null
+},
+"prel": null,
+"base": {
+"types": [
+"고정"
+],
+"how": "베이스 제어 없음 (행동은 카메라 좌표 양팔 EEF·그리퍼·손 자세만; AGIBOT G1·G2도 탁상 조작만 평가)",
+"cat": null
+},
+"evidence": [
+{
+"field": "파라미터",
+"quote": "Our model combines a vision-language model with an action transformer and contains only 2.4B total parameters.",
+"url": "https://arxiv.org/abs/2611.37948"
+},
+{
+"field": "파라미터",
+"quote": "we report model size as the total number of parameters in all learned modules required for action inference, including frozen components",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "백본·액션 표현",
+"quote": "We use RynnBrain1.1-2B [37] as the pretrained VLM",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "백본·액션 표현",
+"quote": "All final-layer vision-language tokens are jointly processed with action and state tokens through full self-attention, with state, camera, and flow-time conditioning.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "백본·액션 표현",
+"quote": "model_type: DiT-L",
+"url": "https://huggingface.co/microsoft/CogACT2-LIBERO/blob/main/config.yaml"
+},
+{
+"field": "추론",
+"quote": "At inference, we use 10 flow-matching steps to transform the initial noise into an action chunk",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "추론",
+"quote": "Our model achieves a median inference latency of 93 ms per action chunk on a single NVIDIA GeForce RTX 5090 GPU",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "데이터 규모",
+"quote": "The resulting corpus contains about 9.8K hours of demonstrations spanning 2.5M episodes.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "데이터 규모",
+"quote": "these sources provide approximately 24M images and 78M object annotations.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "데이터 규모",
+"quote": "~2.5K hours of egocentric human videos.",
+"url": "https://microsoft.github.io/CogACT2/"
+},
+{
+"field": "사전학습 가속기",
+"quote": "Pretraining takes approximately 6 days on 32 NVIDIA B200 GPUs.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "사전학습 스텝·배치",
+"quote": "We use a batch size of 2,048 and the exponential moving average (EMA) checkpoint at 150K steps to initialize the fine-tuning runs.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "파인튜닝 가속기·시간",
+"quote": "Fine-tuning time varies with dataset size and typically ranges from one to two days on 8 NVIDIA B200 GPUs for the evaluated benchmarks.",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "태스크·벤치마크",
+"quote": "It achieves 99.4%, 94.6%, and 63.2% success on LIBERO, LIBERO-Plus, and LIBERO-Pro, respectively, leading all three comparisons",
+"url": "https://arxiv.org/html/2611.37948"
+},
+{
+"field": "가중치 공개",
+"quote": "We released the CogACT2 core codebase, fine-tuned models, and evaluation pipelines",
+"url": "https://raw.githubusercontent.com/microsoft/cogact2/main/README.md"
+},
+{
+"field": "가중치 공개",
+"quote": "Pretrained model and fine-tuning code. [2026-12]",
+"url": "https://raw.githubusercontent.com/microsoft/cogact2/main/README.md"
+},
+{
+"field": "비고",
+"quote": "coupling pretrained vision-language understanding with a dedicated action-generation module, as exemplified by CogACT [40]",
+"url": "https://arxiv.org/html/2611.37948"
+}
+]
 }
 ]

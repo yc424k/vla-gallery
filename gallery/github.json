@@ -517,5 +517,8 @@
  ],
  "psi0-1": [
   "https://github.com/physical-superintelligence-lab/Psi01-ImgWM"
+ ],
+ "cogact2": [
+  "https://github.com/microsoft/cogact2"
  ]
 }
