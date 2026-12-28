@@ -415,5 +415,11 @@
  ],
  "psi0-1": [
   "https://huggingface.co/USC-PSI-Lab/psix-model"
+ ],
+ "cogact2": [
+  "https://huggingface.co/microsoft/CogACT2-LIBERO",
+  "https://huggingface.co/microsoft/CogACT2-RoboTwin-Clean",
+  "https://huggingface.co/microsoft/CogACT2-RoboTwin-CleanRandom",
+  "https://huggingface.co/microsoft/CogACT2-RoboDojo"
  ]
 }
